@@ -3,6 +3,7 @@ import "../../../styles/buddies.css";
 import AgentIcon from "../../AgentIcon.astro";
 import { buddy, type BuddyState } from "../../../lib/buddies";
 import { faceOf } from "../../../lib/showcase-buddies";
+import wisteriaWallpaper from "../../../assets/revamp/wisteria-wallpaper.webp";
 import "./app.css";
 
 const task = "Add dark mode to settings";
@@ -49,7 +50,7 @@ const twinkles = [
     <div class="laptop-crop">
     <div class="laptop" data-laptop>
     <div class="mac">
-        <div class="screen">
+        <div class="screen" style={`--wisteria:url(${wisteriaWallpaper.src})`}>
             <div class="desk">
             <div class="menubar">
                 <span class="left"><svg width="14" height="16" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788 341c-6 4-108 62-108 190 0 149 130 201 134 203-1 3-21 72-69 142-43 62-88 123-156 123s-85-40-164-40c-76 0-104 41-166 41s-105-57-155-127C47 791 0 663 0 542c0-194 126-298 251-298 66 0 121 44 163 44 39 0 101-46 176-46 29 0 131 3 198 99zM554 159c31-37 53-88 53-139 0-7-1-14-2-20-51 2-111 34-147 76-29 32-55 84-55 135 0 8 1 15 2 18 3 0 8 1 13 1 46 0 103-31 136-71z"></path></svg><b>Figma</b><span>File</span><span>Edit</span><span>View</span></span>
@@ -353,9 +354,9 @@ const twinkles = [
     }
     :global(:root[data-theme="dark"]) .screen {
         background:
-            radial-gradient(1200px 700px at 30% 120%, #5b3bb8 0%, transparent 60%),
-            radial-gradient(900px 600px at 85% 10%, #33307a 0%, transparent 60%),
-            linear-gradient(160deg, #1d1736, #151229);
+            linear-gradient(180deg, rgba(6, 6, 7, 0.56) 0%, rgba(6, 6, 7, 0.34) 45%, rgba(6, 6, 7, 0.68) 100%),
+            var(--wisteria) 50% 42% / cover no-repeat,
+            #060607;
     }
     .desk {
         position: absolute;

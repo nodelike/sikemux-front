@@ -981,20 +981,32 @@ img {
     padding: 14px var(--pad) 30px 32px;
 }
 .build {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) auto;
-    gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 10px 14px;
     padding: 14px 0;
     border-top: 1px solid var(--line);
 }
 .build:first-child {
     border-top: 0;
 }
-.build > .ico,
-.build > .ico-svg {
-    font-size: 17px;
-    color: var(--ink-2);
+.build-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.build-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin-top: 1px;
+}
+.build-os {
+    min-width: 0;
 }
 .build-os b {
     display: block;
@@ -1012,6 +1024,9 @@ img {
     gap: 6px;
     flex-wrap: wrap;
     justify-content: flex-end;
+    flex: 0 1 auto;
+    max-width: 260px;
+    margin-left: auto;
 }
 .build-files a {
     display: inline-flex;
@@ -1436,11 +1451,14 @@ img {
         padding-right: 8px;
     }
     .build {
-        grid-template-columns: 18px minmax(0, 1fr);
+        align-items: flex-start;
     }
     .build-files {
-        grid-column: 2;
+        flex: 1 1 100%;
+        max-width: none;
         justify-content: flex-start;
+        padding-left: 32px;
+        margin-left: 0;
     }
     .faq summary {
         font-size: 16px;
