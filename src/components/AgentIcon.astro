@@ -39,6 +39,7 @@ const { agent, size = 20 } = Astro.props;
     </svg>
 )}
 {agent === "omp" && <img src="/omp.svg" width={size} height={size} alt="" aria-hidden="true" />}
+{agent === "muse" && <img src="/icons/agents/muse.svg" width={size} height={size} alt="" aria-hidden="true" />}
 {
     agent === "grok" && (
         <svg width={size} height={size} viewBox="-72 -72 1168 1168" fill="currentColor" aria-hidden="true">

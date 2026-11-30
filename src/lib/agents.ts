@@ -1,4 +1,4 @@
-export type AgentIconId = "claude" | "codex" | "antigravity" | "hermes" | "pi" | "opencode" | "omp" | "grok";
+export type AgentIconId = "claude" | "codex" | "antigravity" | "hermes" | "pi" | "opencode" | "omp" | "grok" | "muse";
 
 export interface AgentPage {
     slug: string;
@@ -126,6 +126,20 @@ export const AGENTS: AgentPage[] = [
         plan: "your own provider accounts",
         runs: "Pi runs in its own terminal inside the project, where you use it as you would anywhere else. If Pi crashes, Sikemux starts it again on the same session.",
         chat: false,
+        accounts: false,
+    },
+    {
+        slug: "muse",
+        icon: "muse",
+        name: "Muse",
+        maker: "Meta",
+        color: "var(--brand-muse, #0082fb)",
+        command: "muse",
+        install: "# Install Muse Code following Meta's instructions",
+        signIn: "# Sign in to Muse Code following Meta's instructions",
+        plan: "your Meta Muse Code account",
+        runs: "A chat talks to muse serve --trust-workspace, Muse's own JSON-RPC session protocol. The folder's own rules and skills load automatically.",
+        chat: true,
         accounts: false,
     },
 ];

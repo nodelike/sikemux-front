@@ -1,32 +1,46 @@
 ---
-import Home from "../../layouts/Home.astro";
-import Nav from "./Nav.astro";
-import Hero from "./Hero.astro";
-import Hub from "./Hub.astro";
-import Features from "./Features.astro";
-import Beliefs from "./Beliefs.astro";
-import Numbers from "./Numbers.astro";
-import Downloads from "./Downloads.astro";
-import Closing from "./Closing.astro";
-import Faq from "./Faq.astro";
-import { faqStructuredData } from "../../lib/faq";
-import { copyFor } from "../../i18n";
-import Footer from "./Footer.astro";
-import Play from "./Play.astro";
+import Obsidian from "../../layouts/Obsidian.astro";
 import LiveRelease from "../LiveRelease.astro";
-import { getImage } from "astro:assets";
-import hero from "../../assets/hero/hero.png";
-import { APP_STORE_URL, DISCORD_URL, X_URL, formatSize, latestRelease, REPO_URL } from "../../lib/release";
+import { faqStructuredData } from "../../lib/faq";
+import { LANGUAGES, copyFor } from "../../i18n";
+import { downloadLink } from "../../lib/download";
+import { APPLE } from "../../lib/marks";
+import {
+    APP_STORE_URL,
+    BREW_COMMAND,
+    DISCORD_URL,
+    INSTALL_COMMAND,
+    RELEASES_URL,
+    REPO_URL,
+    SCOOP_COMMAND,
+    X_URL,
+    formatSize,
+    latestRelease,
+} from "../../lib/release";
+
+import wisteriaWallpaper from "../../assets/revamp/wisteria-wallpaper.webp";
+import heroDark from "../../assets/revamp/hero-dark.webp";
+import fleetShot from "../../assets/revamp/fleet.webp";
+import tuiShot from "../../assets/revamp/tui.webp";
+import handoffShot from "../../assets/revamp/handoff.webp";
+import vaultArt from "../../assets/revamp/vault-zero-trust.webp";
+import browserDark from "../../assets/revamp/browser-dark.webp";
+import vaultShot from "../../assets/revamp/vault.webp";
+import ecoArt from "../../assets/revamp/ecosystem-multi-host.webp";
+import notchShot from "../../assets/revamp/notch.webp";
+import phonesShot from "../../assets/revamp/phones.webp";
+import speedArt from "../../assets/revamp/native-speed-precision.webp";
+import limitsShot from "../../assets/revamp/limits.webp";
+import connectorsShot from "../../assets/revamp/connectors.webp";
+import artifactsShot from "../../assets/revamp/artifacts.webp";
 
 const release = await latestRelease();
-
 const copy = copyFor(Astro.currentLocale);
-const { description } = copy.home;
-
-const screenshot = await getImage({ src: hero, width: 1560, format: "png" });
+const others = LANGUAGES.filter((language) => language.lang !== copy.lang);
 const origin = Astro.site!.href.replace(/\/$/, "");
 const orgId = "https://sikemux.com/#organization";
 const appId = "https://sikemux.com/#app";
+const { description } = copy.home;
 
 const structuredData = [
     {
@@ -64,7 +78,7 @@ const structuredData = [
         description,
         url: "https://sikemux.com/",
         image: "https://sikemux.com/og.jpg",
-        screenshot: `${origin}${screenshot.src}`,
+        screenshot: `${origin}${heroDark.src}`,
         featureList: copy.home.featureList,
         applicationCategory: "DeveloperApplication",
         operatingSystem: copy.home.operatingSystem,
@@ -95,21 +109,819 @@ const structuredData = [
     },
     faqStructuredData(copy.faq.entries),
 ];
+
+const installTabs = [
+    { key: "brew", cmd: BREW_COMMAND },
+    { key: "curl", cmd: INSTALL_COMMAND },
+    { key: "scoop", cmd: SCOOP_COMMAND },
+];
+
+const agentTiles = [
+    { slug: "claude-code", name: "Claude Code", icon: "/icons/agents/claude.svg", color: "#d97757" },
+    { slug: "codex", name: "Codex", icon: "/icons/agents/codex.svg", color: "#7a9dff" },
+    { slug: "antigravity", name: "Antigravity", icon: "/icons/agents/antigravity.svg", color: "#3186ff" },
+    { slug: "opencode", name: "OpenCode", icon: "/icons/agents/opencode-dark.svg", color: "#8b5cf6" },
+    { slug: "grok", name: "Grok", icon: "/icons/agents/grok-dark.svg", color: "#f2f2f2" },
+    { slug: "hermes", name: "Hermes", icon: "/icons/agents/hermes-dark.svg", color: "#e0a050" },
+    { slug: "pi", name: "Pi", icon: "/icons/agents/pi-dark.svg", color: "#38bdf8" },
+    { slug: "omp", name: "OMP", icon: "/icons/agents/omp.svg", color: "#f97316" },
+    { slug: "muse", name: "Muse", icon: "/icons/agents/muse.svg", color: "#0082fb" },
+];
+
+const workShots = [fleetShot, tuiShot, handoffShot];
+const browserShots = [browserDark, vaultShot];
+const pocketShots = [notchShot, phonesShot];
+const workbenchShots = [limitsShot, connectorsShot, artifactsShot];
+
+const availMeta = [
+    { icon: "laptop", href: "#download" },
+    { icon: "apple", href: APP_STORE_URL },
+    { icon: "android", href: "/phone" },
+    { icon: "server", href: "#download" },
+];
+
+const ownBytes = release.dmgBytes ?? 31_890_082;
+const largestBytes = 302_990_563;
+const benchRows = [
+    { name: "Sikemux", bytes: ownBytes, us: true },
+    { name: "Ghostty", bytes: 34_084_491, us: false },
+    { name: "Zed", bytes: 88_653_699, us: false },
+    { name: "T3 Code", bytes: 195_374_334, us: false },
+    { name: "Paradev", bytes: 250_250_275, us: false },
+    { name: "Orca", bytes: 282_164_836, us: false },
+    { name: "Cursor", bytes: largestBytes, us: false },
+];
+
+const connectors: Array<{ name: string; icon?: string; src?: string }> = [
+    { name: "GitHub", icon: "github" },
+    { name: "GitLab", src: "/icons/connectors/gitlab.svg" },
+    { name: "Bitbucket", src: "/icons/connectors/bitbucket.svg" },
+    { name: "Linear", icon: "linear" },
+    { name: "Jira", src: "/icons/connectors/jira.svg" },
+    { name: "Slack", src: "/icons/connectors/slack.svg" },
+    { name: "AWS", src: "/icons/connectors/aws.svg" },
+    { name: "Cloudflare", src: "/icons/connectors/cloudflare.svg" },
+    { name: "Vercel", icon: "vercel" },
+    { name: "SigNoz", src: "/icons/connectors/signoz.svg" },
+    { name: "Rundeck", src: "/icons/connectors/rundeck.svg" },
+    { name: "Databases", src: "/icons/connectors/database.svg" },
+    { name: "Bruno", src: "/bruno.svg" },
+];
+
+const terminalCommands = [
+    { comment: copy.get.comments.brew, cmd: BREW_COMMAND },
+    { comment: copy.get.comments.curl, cmd: INSTALL_COMMAND },
+    { comment: copy.get.comments.scoop, cmd: SCOOP_COMMAND },
+    { comment: copy.get.comments.host, cmd: `${INSTALL_COMMAND} -s -- --host` },
+];
+
+const buildBySuffix = (suffix: string) => release.builds.find((b) => b.suffix === suffix);
+const macDmg = buildBySuffix("_aarch64.dmg");
+const linuxDeb = buildBySuffix("_amd64.deb");
+const linuxAppImage = buildBySuffix("_amd64.AppImage");
+const linuxDebArm = buildBySuffix("_arm64.deb");
+const linuxAppImageArm = buildBySuffix("_arm64.AppImage");
+const winX64 = buildBySuffix("_x64-setup.exe");
+const winArm64 = buildBySuffix("_arm64-setup.exe");
+
+const downloadLabelsJson = JSON.stringify(copy.download);
 ---
 
-<Home title={copy.home.title} description={description} shareAlt={copy.home.shareAlt} structuredData={structuredData} lang={copy.lang}>
-    <Nav release={release} overArt />
-    <main>
-        <Hero release={release} />
-        <Hub />
-        <Features />
-        <Numbers release={release} />
-        <Beliefs />
-        <Downloads release={release} />
-        <Faq />
-    </main>
-    <Closing release={release} />
-    <Footer release={release} />
+<Obsidian title={copy.home.title} description={description} shareAlt={copy.home.shareAlt} structuredData={structuredData} lang={copy.lang}>
+    <div class="site">
+        <div class="dA">
+            <header class="nav">
+                <div class="nav-in">
+                    <a class="nav-logo" href={copy.root} aria-label={copy.nav.home}>
+                        <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
+                    </a>
+                    <nav class="nav-links" aria-label={copy.nav.main}>
+                        <a href="#work">{copy.nav.features}</a>
+                        <a href="/agents">{copy.nav.agents}</a>
+                        <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+                        <a href="/vs">{copy.nav.compare}</a>
+                        <a href="/changelog">{copy.nav.changelog}</a>
+                    </nav>
+                    <div class="nav-right">
+                        <span class="nav-lang" role="group" aria-label={copy.nav.languages}>
+                            {
+                                others.map((language, index) => (
+                                    <>
+                                        {index > 0 && <i aria-hidden="true">·</i>}
+                                        <a href={language.root} lang={language.lang} hreflang={language.lang}>
+                                            {language.langName}
+                                        </a>
+                                    </>
+                                ))
+                            }
+                        </span>
+                        <a class="nav-gh" href={REPO_URL} aria-label="GitHub">
+                            <i class="ico ico-github" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a class="btn btn-primary btn-sm" {...downloadLink(release)}>{copy.nav.download}</a>
+                        <button
+                            type="button"
+                            class="nav-menu-btn"
+                            aria-expanded="false"
+                            aria-controls="obsidian-nav-menu"
+                            aria-label={copy.nav.menu}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <nav class="nav-sheet" id="obsidian-nav-menu" aria-label={copy.nav.menu} hidden>
+                    <a href="#work">{copy.nav.features}</a>
+                    <a href="/agents">{copy.nav.agents}</a>
+                    <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+                    <a href="/vs">{copy.nav.compare}</a>
+                    <a href="/changelog">{copy.nav.changelog}</a>
+                    <a href={REPO_URL}>GitHub</a>
+                    {
+                        others.map((language) => (
+                            <a href={language.root} lang={language.lang} hreflang={language.lang}>
+                                {language.langName}
+                            </a>
+                        ))
+                    }
+                </nav>
+            </header>
+
+            <main>
+                <section class="sec hero" id="top">
+                    <div class="hero-copy">
+                        <p class="pill">
+                            v<span data-release-version>{release.version}</span> · {copy.hero.pillMeta}
+                        </p>
+                        <h1>
+                            {copy.hero.h1Lead}<span class="hl">{copy.hero.h1Highlight}</span>
+                        </h1>
+                        <p class="lede">{copy.hero.sub}</p>
+                        <div class="cta">
+                            <a class="btn btn-primary" {...downloadLink(release)} data-labels={downloadLabelsJson}>
+                                <svg class="ico-svg" viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true">
+                                    <path d={APPLE.path}></path>
+                                </svg>
+                                <span>{copy.download.mac}</span>
+                            </a>
+                            <a class="btn btn-ghost" href={REPO_URL}>
+                                <i class="ico ico-github" aria-hidden="true"></i>
+                                <span>{copy.hero.star}</span>
+                            </a>
+                        </div>
+                        <div class="install tabset" data-install-bar>
+                            <div class="install-tabs" role="tablist">
+                                {
+                                    installTabs.map((item, index) => (
+                                        <button
+                                            type="button"
+                                            class="tab"
+                                            role="tab"
+                                            aria-selected={index === 0 ? "true" : "false"}
+                                            data-tab={String(index)}
+                                            data-install-key={item.key}>
+                                            {item.key}
+                                        </button>
+                                    ))
+                                }
+                            </div>
+                            <div class="install-cmds">
+                                {
+                                    installTabs.map((item, index) => (
+                                        <div class="pane install-cmd" data-pane={String(index)} hidden={index !== 0}>
+                                            <span class="prompt" aria-hidden="true">$</span>
+                                            <code>{item.cmd}</code>
+                                        </div>
+                                    ))
+                                }
+                            </div>
+                            <button type="button" class="copy" data-copy-pane aria-label={copy.hero.copyLabel}>
+                                <i class="ico ico-copy" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <ul class="trust">
+                            {copy.hero.trust.map((item) => <li>{item}</li>)}
+                        </ul>
+                    </div>
+                    <div class="hero-stage">
+                        <img
+                            class="art"
+                            src={wisteriaWallpaper.src}
+                            width={wisteriaWallpaper.width}
+                            height={wisteriaWallpaper.height}
+                            alt=""
+                            aria-hidden="true"
+                            loading="eager"
+                            decoding="async"
+                        />
+                        <div class="win">
+                            <img
+                                src={heroDark.src}
+                                width={heroDark.width}
+                                height={heroDark.height}
+                                alt={copy.hero.alt}
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sec agents" id="agents">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.agents.eyebrow}</p>
+                            <h2>{copy.agents.heading}</h2>
+                        </div>
+                        <p class="body">{copy.agents.body}</p>
+                    </div>
+                    <div class="agent-grid">
+                        {
+                            agentTiles.map((agent) => (
+                                <a class="agent" href={`/agents/${agent.slug}`} style={`--bc:${agent.color}`}>
+                                    <img src={agent.icon} alt="" width="30" height="30" loading="lazy" />
+                                    <span>{agent.name}</span>
+                                </a>
+                            ))
+                        }
+                        <span class="agent agent-any">
+                            <span>{copy.agents.any}</span>
+                        </span>
+                    </div>
+                    <p class="cap-row">
+                        {copy.agents.caption.map((item) => <span>{item}</span>)}
+                    </p>
+                </section>
+
+                <section class="sec row tabset" id="work">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.work.eyebrow}</p>
+                            <h2 set:html={copy.work.heading} />
+                        </div>
+                        <p class="body" set:html={copy.work.body} />
+                    </div>
+                    <div class="tabs" role="tablist" aria-label={copy.work.tabsLabel}>
+                        {
+                            copy.work.tabs.map((tab, index) => (
+                                <button
+                                    type="button"
+                                    class="tab"
+                                    role="tab"
+                                    aria-selected={index === 0 ? "true" : "false"}
+                                    data-tab={String(index)}>
+                                    <span set:html={tab.label} />
+                                </button>
+                            ))
+                        }
+                    </div>
+                    <div class="stage">
+                        <div class="panes">
+                            {
+                                copy.work.tabs.map((tab, index) => {
+                                    const shot = workShots[index];
+                                    return (
+                                        <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
+                                            <div class="shot">
+                                                <img
+                                                    src={shot.src}
+                                                    width={shot.width}
+                                                    height={shot.height}
+                                                    alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                />
+                                            </div>
+                                            <figcaption set:html={tab.caption} />
+                                        </figure>
+                                    );
+                                })
+                            }
+                        </div>
+                    </div>
+                    <div class="cells cells-3 pills">
+                        {copy.work.pills.map((pill) => <span set:html={pill} />)}
+                    </div>
+                </section>
+
+                <section class="sec row tabset" id="browser">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.browser.eyebrow}</p>
+                            <h2>{copy.browser.heading}</h2>
+                        </div>
+                        <p class="body" set:html={copy.browser.body} />
+                    </div>
+                    <div class="tabs" role="tablist" aria-label={copy.browser.tabsLabel}>
+                        {
+                            copy.browser.tabs.map((tab, index) => (
+                                <button
+                                    type="button"
+                                    class="tab"
+                                    role="tab"
+                                    aria-selected={index === 0 ? "true" : "false"}
+                                    data-tab={String(index)}>
+                                    <span set:html={tab.label} />
+                                    {tab.nightly && <span class="nightly">{copy.browser.nightly}</span>}
+                                </button>
+                            ))
+                        }
+                    </div>
+                    <div class="stage stage-split">
+                        <div class="plate">
+                            <img
+                                src={vaultArt.src}
+                                width={vaultArt.width}
+                                height={vaultArt.height}
+                                alt=""
+                                aria-hidden="true"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                        <div class="panes">
+                            {
+                                copy.browser.tabs.map((tab, index) => {
+                                    const shot = browserShots[index];
+                                    return (
+                                        <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
+                                            <div class:list={["shot", { "shot-browser": index === 0 }]}>
+                                                <img
+                                                    src={shot.src}
+                                                    width={shot.width}
+                                                    height={shot.height}
+                                                    alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                />
+                                            </div>
+                                            <figcaption set:html={tab.caption} />
+                                        </figure>
+                                    );
+                                })
+                            }
+                        </div>
+                    </div>
+                    <div class="cells cells-3 points">
+                        {
+                            copy.browser.points.map((point) => (
+                                <div class="point">
+                                    <h3>
+                                        {point.title}
+                                        {point.nightly && <span class="nightly">{copy.browser.nightly}</span>}
+                                    </h3>
+                                    <p set:html={point.body} />
+                                </div>
+                            ))
+                        }
+                    </div>
+                </section>
+
+                <section class="sec row" id="pocket">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.pocket.eyebrow}</p>
+                            <h2>{copy.pocket.heading}</h2>
+                        </div>
+                        <p class="body">{copy.pocket.body}</p>
+                    </div>
+                    <div class="plate plate-wide">
+                        <img
+                            src={ecoArt.src}
+                            width={ecoArt.width}
+                            height={ecoArt.height}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </div>
+                    <div class="duo">
+                        {
+                            copy.pocket.shots.map((item, index) => {
+                                const shot = pocketShots[index];
+                                return (
+                                    <figure>
+                                        <div class="shot">
+                                            <img
+                                                src={shot.src}
+                                                width={shot.width}
+                                                height={shot.height}
+                                                alt={item.alt}
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        </div>
+                                        <figcaption>{item.title}</figcaption>
+                                    </figure>
+                                );
+                            })
+                        }
+                    </div>
+                    <div class="cells cells-4 avail">
+                        {
+                            copy.pocket.avail.map((item, index) => {
+                                const meta = availMeta[index];
+                                return (
+                                    <a class="avail-item" href={meta.href}>
+                                        <i class={`ico ico-${meta.icon}`} aria-hidden="true"></i>
+                                        <h3>{item.title}</h3>
+                                        <p set:html={item.body} />
+                                    </a>
+                                );
+                            })
+                        }
+                    </div>
+                </section>
+
+                <section class="sec row" id="speed">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.speed.eyebrow}</p>
+                            <h2>{copy.speed.heading}</h2>
+                        </div>
+                        <p class="body">{copy.speed.body}</p>
+                    </div>
+                    <div class="speed-split">
+                        <div class="speed-bench">
+                            <p class="note">{copy.speed.benchNote}</p>
+                            <div class="bench" role="img" aria-label={copy.speed.benchLabel} data-largest={String(largestBytes)}>
+                                {
+                                    benchRows.map((row) => (
+                                        <div class:list={["bench-row", { "is-us": row.us }]}>
+                                            <span class="bench-name">{row.name}</span>
+                                            <span class="bench-track">
+                                                <span
+                                                    class="bench-bar"
+                                                    data-release-bar={row.us ? "" : undefined}
+                                                    style={`--share:${Math.min(row.bytes / largestBytes, 1).toFixed(4)}`}
+                                                />
+                                            </span>
+                                            <span class="bench-val" data-release-size={row.us ? "" : undefined}>
+                                                {formatSize(row.bytes)}
+                                            </span>
+                                        </div>
+                                    ))
+                                }
+                            </div>
+                        </div>
+                        <div class="plate">
+                            <img
+                                src={speedArt.src}
+                                width={speedArt.width}
+                                height={speedArt.height}
+                                alt=""
+                                aria-hidden="true"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+                    <div class="cells cells-3 metrics">
+                        {
+                            copy.speed.metrics.map((metric) => (
+                                <div class="metric">
+                                    <b>{metric.value}</b>
+                                    <span>{metric.label}</span>
+                                </div>
+                            ))
+                        }
+                    </div>
+                    <div class="hatch" aria-hidden="true"></div>
+                    <div class="tabset trio">
+                        <div class="tabs" role="tablist" aria-label={copy.speed.tabsLabel}>
+                            {
+                                copy.speed.tabs.map((tab, index) => (
+                                    <button
+                                        type="button"
+                                        class="tab"
+                                        role="tab"
+                                        aria-selected={index === 0 ? "true" : "false"}
+                                        data-tab={String(index)}>
+                                        <span set:html={tab.label} />
+                                    </button>
+                                ))
+                            }
+                        </div>
+                        <div class="stage">
+                            <div class="panes">
+                                {
+                                    copy.speed.tabs.map((tab, index) => {
+                                        const shot = workbenchShots[index];
+                                        return (
+                                            <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
+                                                <div class="shot">
+                                                    <img
+                                                        src={shot.src}
+                                                        width={shot.width}
+                                                        height={shot.height}
+                                                        alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                </div>
+                                                <figcaption set:html={tab.caption} />
+                                            </figure>
+                                        );
+                                    })
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="conns">
+                        {
+                            connectors.map((conn) => (
+                                <span class="conn">
+                                    {conn.icon ? (
+                                        <i class={`ico ico-${conn.icon}`} aria-hidden="true"></i>
+                                    ) : (
+                                        <img src={conn.src} alt="" width="16" height="16" loading="lazy" />
+                                    )}
+                                    <span>{conn.name}</span>
+                                </span>
+                            ))
+                        }
+                    </div>
+                </section>
+
+                <section class="sec get" id="download">
+                    <div class="head">
+                        <div>
+                            <p class="eyebrow">{copy.get.eyebrow}</p>
+                            <h2>{copy.get.heading}</h2>
+                        </div>
+                        <p class="body">{copy.get.body}</p>
+                    </div>
+                    <div class="get-split">
+                        <div class="term">
+                            <div class="term-bar">
+                                <span class="term-title">
+                                    <i class="ico ico-terminal" aria-hidden="true"></i>
+                                    {copy.get.terminalTitle}
+                                </span>
+                            </div>
+                            <div class="term-body">
+                                {
+                                    terminalCommands.map((entry) => (
+                                        <div class="term-row">
+                                            <div class="term-line">
+                                                <span class="term-comment">{entry.comment}</span>
+                                                <div class="term-cmd">
+                                                    <span class="prompt" aria-hidden="true">$</span>
+                                                    <code>{entry.cmd}</code>
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                class="copy"
+                                                data-copy={entry.cmd}
+                                                aria-label={`${copy.hero.copyLabel}: ${entry.comment}`}>
+                                                <i class="ico ico-copy" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    ))
+                                }
+                            </div>
+                        </div>
+                        <div class="get-builds">
+                            <div class="builds">
+                                <div class="build">
+                                    <i class="ico ico-apple" aria-hidden="true"></i>
+                                    <div class="build-os">
+                                        <b>macOS</b>
+                                        <span>{copy.get.needs.macOS}</span>
+                                    </div>
+                                    <div class="build-files">
+                                        <a href={macDmg?.url ?? release.dmgUrl} data-release-build="_aarch64.dmg">
+                                            .dmg{" "}
+                                            <em data-release-build-size="_aarch64.dmg">
+                                                {formatSize(macDmg?.bytes ?? ownBytes)}
+                                            </em>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="build">
+                                    <i class="ico ico-linux" aria-hidden="true"></i>
+                                    <div class="build-os">
+                                        <b>Linux</b>
+                                        <span>{copy.get.needs.linux}</span>
+                                    </div>
+                                    <div class="build-files">
+                                        <a href={linuxDeb?.url ?? RELEASES_URL} data-release-build="_amd64.deb">.deb x64</a>
+                                        <a href={linuxAppImage?.url ?? release.appImageUrl} data-release-build="_amd64.AppImage">AppImage x64</a>
+                                        <a href={linuxDebArm?.url ?? RELEASES_URL} data-release-build="_arm64.deb">.deb arm64</a>
+                                        <a href={linuxAppImageArm?.url ?? RELEASES_URL} data-release-build="_arm64.AppImage">AppImage arm64</a>
+                                    </div>
+                                </div>
+
+                                <div class="build">
+                                    <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill="currentColor" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z" />
+                                    </svg>
+                                    <div class="build-os">
+                                        <b>Windows</b>
+                                        <span>{copy.get.needs.windows}</span>
+                                    </div>
+                                    <div class="build-files">
+                                        <a href={winX64?.url ?? release.exeUrl} data-release-build="_x64-setup.exe">x64 -setup.exe</a>
+                                        <a href={winArm64?.url ?? RELEASES_URL} data-release-build="_arm64-setup.exe">arm64 -setup.exe</a>
+                                    </div>
+                                </div>
+
+                                <div class="build">
+                                    <i class="ico ico-apple" aria-hidden="true"></i>
+                                    <div class="build-os">
+                                        <b>iPhone</b>
+                                        <span>{copy.get.needs.iPhone}</span>
+                                    </div>
+                                    <div class="build-files">
+                                        <a href={APP_STORE_URL}>{copy.get.appStore}</a>
+                                    </div>
+                                </div>
+
+                                <div class="build">
+                                    <i class="ico ico-android" aria-hidden="true"></i>
+                                    <div class="build-os">
+                                        <b>Android</b>
+                                        <span>{copy.get.needs.android}</span>
+                                    </div>
+                                    <div class="build-files">
+                                        <a href="/phone">{copy.get.joinTest}</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="get-meta">
+                                <span>
+                                    v<span data-release-version>{release.version}</span>
+                                </span>
+                                <a href="/changelog">{copy.get.whatsNew}</a>
+                                <a href={RELEASES_URL}>{copy.get.everyRelease}</a>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sec faq-sec" id="faq">
+                    <div class="faq-split">
+                        <h2>{copy.faq.heading}</h2>
+                        <div class="faq">
+                            {
+                                copy.faq.entries.map((entry) => (
+                                    <details open={entry.open}>
+                                        <summary>
+                                            <span>{entry.question}</span>
+                                            <i class="faq-x" aria-hidden="true"></i>
+                                        </summary>
+                                        <p set:html={entry.answer} />
+                                    </details>
+                                ))
+                            }
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sec close">
+                    <h2>{copy.close.heading}</h2>
+                    <p>{copy.close.sub}</p>
+                    <div class="cta">
+                        <a class="btn btn-primary" {...downloadLink(release)} data-labels={downloadLabelsJson}>
+                            <svg class="ico-svg" viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true">
+                                <path d={APPLE.path}></path>
+                            </svg>
+                            <span>{copy.download.mac}</span>
+                        </a>
+                        <a class="btn btn-ghost" href="https://docs.sikemux.com">
+                            <i class="ico ico-book" aria-hidden="true"></i>
+                            <span>{copy.close.docs}</span>
+                        </a>
+                        <a class="btn btn-ghost" href={REPO_URL}>
+                            <i class="ico ico-github" aria-hidden="true"></i>
+                            <span>{copy.close.star}</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
+                        <p>{copy.footer.tagline}</p>
+                        <p class="footer-owner">{copy.footer.productOf}</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>{copy.footer.product}</h4>
+                        <a href="/agents">{copy.nav.agents}</a>
+                        <a href="/vs">{copy.nav.compare}</a>
+                        <a href="/changelog">{copy.nav.changelog}</a>
+                        <a href="/phone">{copy.footer.phone}</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>{copy.footer.help}</h4>
+                        <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+                        <a href={DISCORD_URL}>Discord</a>
+                        <a href={REPO_URL}>GitHub</a>
+                        <a href="/brand">{copy.footer.brand}</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>{copy.footer.company}</h4>
+                        <a href="/privacy">{copy.footer.privacy}</a>
+                        <a href="/terms">{copy.footer.terms}</a>
+                        <a href="/refunds">{copy.footer.refunds}</a>
+                        <a href="mailto:contact@nodelike.com">{copy.footer.contact}</a>
+                        <a href={X_URL}>X</a>
+                    </div>
+                </div>
+                <div class="footer-bar">
+                    <span>
+                        v<span data-release-version>{release.version}</span> · {copy.footer.free}
+                    </span>
+                    <span>© Nodelike</span>
+                </div>
+                <div class="footer-word" aria-hidden="true">
+                    <img src="/brand/wordmark-white.svg" alt="" width="1240" height="190" loading="lazy" />
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <LiveRelease />
-    <Play />
-</Home>
+
+    <script>
+        import { visitorPlatform } from "../../lib/download";
+
+        const site = document.querySelector(".site");
+        const timers = new WeakMap<HTMLElement, number>();
+
+        const selectTab = (tab: HTMLButtonElement) => {
+            const tabset = tab.closest(".tabset");
+            if (!tabset) return;
+            const idx = tab.dataset.tab;
+            tab.parentElement?.querySelectorAll<HTMLButtonElement>(".tab").forEach((t) => {
+                t.setAttribute("aria-selected", String(t === tab));
+            });
+            tabset.querySelectorAll<HTMLElement>(".pane").forEach((pane) => {
+                pane.hidden = pane.dataset.pane !== idx;
+            });
+        };
+
+        const installBar = document.querySelector<HTMLElement>("[data-install-bar]");
+        if (installBar) {
+            const platform = visitorPlatform();
+            const wantedKey = platform === "windows" ? "scoop" : platform === "linux" ? "curl" : "brew";
+            const target = installBar.querySelector<HTMLButtonElement>(`[data-install-key="${wantedKey}"]`);
+            if (target) selectTab(target);
+        }
+
+        site?.addEventListener("click", (event) => {
+            const target = event.target as HTMLElement | null;
+            const tab = target?.closest<HTMLButtonElement>(".tab");
+            if (tab) {
+                selectTab(tab);
+                return;
+            }
+            const copyBtn = target?.closest<HTMLButtonElement>(".copy");
+            if (copyBtn) {
+                const text =
+                    copyBtn.dataset.copy ??
+                    copyBtn.closest(".install")?.querySelector<HTMLElement>(".pane:not([hidden]) code")?.textContent ??
+                    "";
+                if (text) {
+                    navigator.clipboard?.writeText(text).catch(() => {});
+                }
+                const ico = copyBtn.querySelector<HTMLElement>(".ico");
+                copyBtn.classList.add("is-copied");
+                if (ico) ico.className = "ico ico-check";
+                const prev = timers.get(copyBtn);
+                if (prev) window.clearTimeout(prev);
+                timers.set(
+                    copyBtn,
+                    window.setTimeout(() => {
+                        copyBtn.classList.remove("is-copied");
+                        if (ico) ico.className = "ico ico-copy";
+                    }, 1400)
+                );
+            }
+        });
+
+        const menuBtn = document.querySelector<HTMLButtonElement>(".nav-menu-btn");
+        const sheet = document.querySelector<HTMLElement>("#obsidian-nav-menu");
+        const setMenu = (open: boolean) => {
+            if (!menuBtn || !sheet) return;
+            menuBtn.setAttribute("aria-expanded", String(open));
+            sheet.hidden = !open;
+        };
+        menuBtn?.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+        sheet?.addEventListener("click", (event) => {
+            if ((event.target as HTMLElement).closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && menuBtn?.getAttribute("aria-expanded") === "true") {
+                setMenu(false);
+                menuBtn.focus();
+            }
+        });
+    </script>
+</Obsidian>

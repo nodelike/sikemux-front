@@ -18,7 +18,7 @@ type Props = import("../components/Head.astro").Props;
                 try {
                     theme = localStorage.getItem("theme");
                 } catch {}
-                document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+                document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
             })();
         </script>
     </head>

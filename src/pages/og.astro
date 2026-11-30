@@ -1,27 +1,27 @@
 ---
-import { Image } from "astro:assets";
-import "../styles/home.css";
-import day from "../assets/hero/day.jpg";
-import rail from "../assets/hero/rail.png";
+import wisteria from "../assets/revamp/wisteria-wallpaper.webp";
+import heroDark from "../assets/revamp/hero-dark.webp";
+import "../styles/obsidian.css";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8" />
         <meta name="robots" content="noindex" />
-        <title>Own your software factory · Sikemux share card</title>
+        <title>One fast workspace for all your projects and AI coding agents · Sikemux share card</title>
     </head>
     <body>
         <main class="card">
-            <Image class="art" src={day} alt="" width={1792} format="jpg" quality={90} loading="eager" />
+            <img class="art" src={wisteria.src} width={wisteria.width} height={wisteria.height} alt="" loading="eager" />
             <div class="wash"></div>
-            <Image class="shot" src={rail} alt="" width={610} format="png" loading="eager" />
             <div class="copy">
-                <img class="lockup" src="/brand/lockup-black.svg" alt="Sikemux" />
-                <h1>Own your<br />software factory.</h1>
-                <p class="under">Agents build and ship. You make the calls.</p>
-                <p class="fine mono">Open-source agentic infrastructure · MIT</p>
+                <img class="lockup" src="/brand/lockup-white.svg" alt="Sikemux" width="150" height="28" />
+                <h1>One fast workspace for all your projects and<br /><span class="hl">AI coding agents.</span></h1>
+                <p class="fine">~30 MB Native Rust · MIT Open Source · sikemux.com</p>
+            </div>
+            <div class="win">
+                <img src={heroDark.src} width={heroDark.width} height={heroDark.height} alt="" loading="eager" />
             </div>
         </main>
     </body>
@@ -33,7 +33,7 @@ import rail from "../assets/hero/rail.png";
         width: 100vw;
         height: 100vh;
         overflow: hidden;
-        background: #f4f3f7;
+        background: #070709;
     }
 
     .card {
@@ -41,7 +41,8 @@ import rail from "../assets/hero/rail.png";
         width: 100vw;
         height: 100vh;
         overflow: hidden;
-        color: #121017;
+        color: #e7e5ef;
+        background: #070709;
     }
 
     .art {
@@ -50,60 +51,70 @@ import rail from "../assets/hero/rail.png";
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 50%;
+        object-position: 50% 45%;
+        opacity: 0.72;
     }
 
     .wash {
         position: absolute;
         inset: 0;
-        background: radial-gradient(70% 80% at 82% 30%, rgba(250, 248, 255, 0.72), rgba(250, 248, 255, 0) 70%);
-    }
-
-    .shot {
-        position: absolute;
-        display: block;
-        left: 5.333vw;
-        top: 8.889vh;
-        height: 82.222vh;
-        width: auto;
-        border-radius: 14px;
-        box-shadow:
-            0 0 0 1px rgba(18, 16, 23, 0.55),
-            0 24px 60px -18px rgba(40, 22, 90, 0.55);
+        background: linear-gradient(90deg, rgba(7, 7, 9, 0.94) 0%, rgba(7, 7, 9, 0.84) 48%, rgba(7, 7, 9, 0.32) 100%);
     }
 
     .copy {
         position: absolute;
-        left: 50vw;
-        top: 9.84vh;
-        width: 45vw;
+        left: 5vw;
+        top: 10vh;
+        width: 48vw;
+        z-index: 2;
     }
 
     .lockup {
-        height: 30px;
-        width: auto;
+        width: 150px;
+        height: auto;
         display: block;
-        margin-bottom: 34px;
+        margin: 0 0 30px;
     }
 
     h1 {
-        font-size: 62px;
-        font-weight: 600;
-        line-height: 0.98;
-        letter-spacing: -0.045em;
+        margin: 0;
+        font: 600 46px / 1.08 var(--ui);
+        letter-spacing: -0.042em;
+        color: #e7e5ef;
     }
 
-    .under {
-        margin-top: 24px;
-        font-size: 23px;
-        font-weight: 500;
-        letter-spacing: -0.01em;
+    .hl {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 0 0.14em 0.05em;
+        background: #a277ff;
+        color: #0d0818;
+        border-radius: 3px;
+        white-space: nowrap;
     }
 
     .fine {
-        margin-top: 14px;
-        font-size: 18px;
-        letter-spacing: -0.01em;
-        color: #3b3449;
+        margin-top: 28px;
+        font: 400 16px / 1 var(--mono);
+        color: #b0acc0;
+    }
+
+    .win {
+        position: absolute;
+        left: 55vw;
+        top: 11vh;
+        width: 58vw;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow:
+            0 0 0 1px rgba(255, 255, 255, 0.16),
+            0 36px 80px -16px rgba(4, 2, 12, 0.9);
+        z-index: 2;
+    }
+
+    .win img {
+        display: block;
+        width: 100%;
+        height: auto;
     }
 </style>

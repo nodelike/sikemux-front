@@ -139,7 +139,7 @@ export async function starCount(): Promise<number | null> {
 }
 
 const FALLBACK: Release = {
-    version: "0.6.1",
+    version: "0.6.2",
     dmgUrl: RELEASES_URL,
     dmgBytes: 31_890_082,
     appImageUrl: RELEASES_URL,

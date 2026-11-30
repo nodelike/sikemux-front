@@ -33,6 +33,7 @@
     --brand-opencode: #8b5cf6;
     --brand-omp: #f97316;
     --brand-grok: var(--ink);
+    --brand-muse: #0082fb;
     --page: min(1240px, 100% - 48px);
     --nav: 65px;
     --cast: #121017;
