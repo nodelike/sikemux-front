@@ -4,13 +4,31 @@ export interface FaqEntry {
     open?: boolean;
 }
 
-export interface TabCopy {
-    label: string;
+export type FeatureId =
+    | "chief"
+    | "memory"
+    | "tui"
+    | "handoff"
+    | "limits"
+    | "browser"
+    | "vault"
+    | "artifacts"
+    | "notch"
+    | "phone"
+    | "connectors";
+
+export interface FeatureRowCopy {
+    id: FeatureId;
+    toc: string;
+    title: string;
+    line: string;
+    alt: string;
+    docs: string;
+    raw?: boolean;
     nightly?: boolean;
-    caption: string;
 }
 
-export interface PointCopy {
+export interface AlsoCellCopy {
     title: string;
     nightly?: boolean;
     body: string;
@@ -23,15 +41,16 @@ export const en = {
     home: {
         title: "Sikemux · One fast workspace for all your projects and AI coding agents",
         description:
-            "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with a built-in browser, MacBook notch island, and native phone apps.",
+            "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
         featureList: [
             "Runs Claude Code, Codex, Antigravity, OpenCode, Grok, Hermes, Pi, OMP and Muse with your own plan, plus any ACP agent",
-            "Parallel git worktrees orchestrated by @Chief, with instant Chat UI to raw TUI toggle and cross-agent handoff",
+            "Parallel git worktrees orchestrated by @Chief, with instant Chat UI to raw TUI toggle and live cross-agent handoff",
+            "Harness-agnostic Playbook memory: Rules, Decisions, and Knowledge shared across every agent and surviving compaction",
             "Built-in WebKit browser beside every chat with signed-in profiles and instant human takeover",
             "Local AES-256-GCM Vault with zero-exposure blind-fill and 1Password op:// references (nightly builds)",
             "MacBook notch island, native iPhone and Android apps, and end-to-end encrypted multi-host linking",
-            "~30 MB native Rust GPU-drawn workspace with live multi-account quota bars and 13 native connectors",
-            "Interactive HTML artifacts and on-demand accessibility-first Computer Use (nightly builds)",
+            "~30 MB native Rust GPU-drawn workspace with live multi-account quota bars, 13 native connectors, and interactive artifacts",
+            "On-demand accessibility-first Computer Use and Playbook Dreaming (nightly builds)",
         ],
         shareAlt:
             "Sikemux: one fast workspace for all your projects and AI coding agents. @Wren working beside its live WebKit browser tab with @Chief orchestrating parallel workers in the right rail.",
@@ -62,7 +81,7 @@ export const en = {
         pillMeta: "MIT Open Source · Native Rust",
         h1Lead: "One fast workspace for all your projects and ",
         h1Highlight: "AI coding agents.",
-        sub: "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with a built-in browser, MacBook notch island, and native phone apps.",
+        sub: "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
         star: "Star on GitHub",
         copyLabel: "Copy install command",
         trust: ["~30 MB native Rust", "Your own subscriptions", "Free & MIT open-source", "macOS · Windows · Linux"],
@@ -71,93 +90,132 @@ export const en = {
     agents: {
         eyebrow: "NO AI OF ITS OWN · IT RUNS YOURS",
         heading: "Every agent you already pay for.",
-        body: "Install any agent CLI the usual way and sign in. Sikemux detects it automatically and runs it on its native protocol with your existing subscription — or free models via OpenCode and any custom ACP agent. Zero markup, zero extra seat tax.",
+        body: "Install any agent CLI and sign in as usual. Sikemux detects it automatically and runs it over its native protocol on your existing subscription — or free models via OpenCode and any custom ACP agent. Zero markup, zero seat tax.",
         any: "+ Any ACP agent",
         caption: ["Native drivers", "stream-json", "app-server", "ACP", "Zero model resale"],
     },
-    work: {
-        eyebrow: "ORCHESTRATION & PROJECTS",
-        heading: 'One <span class="at">@Chief</span>. Parallel git worktrees. Zero tab chaos.',
-        body: "Give <code>@Chief</code> a goal and watch it split work across Claude Code, Codex, and Antigravity workers — each in its own isolated git worktree with its own ports and branch. Track every agent's status in one live rail tree, jump into any chat, flip to raw terminal TUI, or hand off mid-thread when a quota runs low.",
-        tabsLabel: "Workspace views",
-        tabs: [
-            {
-                label: "<code>@Chief</code> &amp; Worktrees",
-                caption: "<code>@Chief</code> fans tasks across Claude, Codex, and Gemini workers in isolated git worktrees, then lands each branch once CI passes.",
-            },
-            {
-                label: "Chat UI ↔ Raw Terminal",
-                caption: "Flip any Claude Code or Codex session between Sikemux's structured Chat UI and its raw native TUI in one click — unsent drafts and full history stay intact.",
-            },
-            {
-                label: "Cross-Agent Handoff",
-                caption: "Hit a rate limit mid-fix or want a second model's review? Hand off a live thread from Claude to Gemini, Codex, or OpenCode with full context preserved.",
-            },
-        ] as TabCopy[],
-        pills: [
-            "<code>@agent</code> · <code>#issue</code> · <code>!PR</code> · <code>+file</code> mentions",
-            "Built-in code editor &amp; Git diffs",
-            "450+ themes",
-        ],
-    },
-    browser: {
-        eyebrow: "BROWSER & ZERO-TRUST SECRETS",
-        heading: "A real browser beside every chat. Secrets the agent never sees.",
-        body: "Every agent gets a native WebKit browser tab right next to its thread — with separate signed-in profiles for Work, Personal, and QA. Agents drive pages in parallel, inspect console and network logs, and step back the moment you click in to take over. Pair it with the local AES-256-GCM <strong>Vault</strong> so agents blind-fill logins, 2FA codes, API keys, cards, and 1Password <code>op://</code> references through your approval gate without ever reading raw values.",
-        tabsLabel: "Browser and vault",
+    features: {
+        eyebrow: "FEATURES · ALL IN ONE WINDOW",
+        heading: "Everything your agents need to ship.",
+        body: "Sikemux has no AI of its own. It gives the agents you already run a chief to split work across worktrees, one durable memory, a real browser, your services, and a line straight to your notch or phone.",
+        docsLabel: "Docs",
         nightly: "Nightly",
-        tabs: [
+        items: [
             {
-                label: "Built-in Browser &amp; Profiles",
-                caption: "<code>@Wren</code> on Gemini 4 Neon, its tool calls and diff open, beside the staging cart it drives in its own WebKit tab.",
+                id: "chief",
+                toc: "@Chief & worktrees",
+                title: '<span class="at">@Chief</span> &amp; parallel worktrees',
+                line: "Give <code>@Chief</code> a goal and it fans tasks across Claude, Codex, and Gemini workers — each in an isolated git worktree with its own branch and ports.",
+                alt: "@Chief splitting checkout fixes across Claude, Codex, and Gemini workers in isolated git worktrees beside the live agent tree",
+                docs: "agents/chats#chief",
             },
             {
-                label: "Encrypted Vault (Blind-Fill)",
+                id: "memory",
+                toc: "One memory, every agent",
+                title: "One memory, every agent",
+                raw: true,
+                line: 'Rules, Decisions, and Knowledge live in one Playbook shared across Claude Code, Codex, Antigravity, and OpenCode — synced across hosts and re-injected automatically after compaction, restarts, and handoffs. Background Dreaming (<em class="nightly-inline">Nightly</em>) merges duplicate notes and retires stale ones.',
+                alt: "The Playbook Rules view showing personal and project rules shared across every agent harness",
+                docs: "agents/memory",
+            },
+            {
+                id: "tui",
+                toc: "Chat UI or raw terminal",
+                title: "Chat UI or raw terminal",
+                line: "Flip any Claude Code or Codex session between Sikemux's structured chat and the agent's own native terminal TUI in one click — unsent draft and full history intact.",
+                alt: "The same @Wren session shown in Sikemux Chat UI and raw Claude Code terminal TUI",
+                docs: "agents/chats#gui-and-tui",
+            },
+            {
+                id: "handoff",
+                toc: "Hand off a live thread",
+                title: "Hand off a live thread",
+                line: "Hit a rate limit mid-fix or want a second model's read? Hand that single live thread from Claude to Gemini, Codex, or OpenCode and keep going with full context.",
+                alt: "A live chat thread showing a Context handoff divider from claude-opus-5-5 to Gemini 4 Neon",
+                docs: "agents/chats#handing-a-chat-to-another-agent",
+            },
+            {
+                id: "limits",
+                toc: "Accounts & live limits",
+                title: "All accounts &amp; live limits",
+                line: "Watch live 5-hour session and weekly quota bars across every Personal, Work, and Team account — Claude, Codex, Antigravity, and more — and shift work before hitting a wall.",
+                alt: "Live session and weekly quota bars across Personal, Work, and Team Claude accounts, Codex Pro, and Antigravity",
+                docs: "agents/accounts#limits",
+            },
+            {
+                id: "browser",
+                toc: "Browser & profiles",
+                title: "Built-in browser &amp; profiles",
+                line: "Every agent gets a real WebKit browser beside its chat, with separate signed-in profiles for Work, Personal, and QA. Click in anytime to take over immediately.",
+                alt: "Built-in WebKit browser beside @Wren chat with the Browser Profiles switcher showing Default, Work, Personal, and Staging QA",
+                docs: "browser/desk-tabs#browser-profiles",
+            },
+            {
+                id: "vault",
+                toc: "Encrypted vault",
+                title: "Encrypted vault",
                 nightly: true,
-                caption: "The local AES-256-GCM Vault: secrets, payment cards and 1Password <code>op://</code> references, filled through your approval gate.",
-            },
-        ] as TabCopy[],
-        points: [
-            {
-                title: "Signed-in profiles",
-                body: "Stay logged in across Work, Personal, and QA without re-authenticating every run.",
+                line: "Store logins, 2FA codes, API keys, cards, and 1Password <code>op://</code> references encrypted locally with AES-256-GCM. Agents blind-fill forms through your approval gate without ever reading raw secrets.",
+                alt: "Encrypted Vault listing 1Password references, sealed AWS deploy keys, and masked logins for blind autofill",
+                docs: "browser/agents-and-pages#the-vault",
             },
             {
-                title: "Live human takeover",
-                body: "Click or type in any agent's tab — it pauses immediately and yields control.",
+                id: "artifacts",
+                toc: "Interactive artifacts",
+                title: "Interactive artifacts",
+                line: "Agents build live HTML dashboards, latency charts, diagrams, and interactive UI mockups in a tab beside the chat — inspect real data, pin what matters, or share with a link.",
+                alt: "Interactive checkout latency dashboard artifact open in a tab beside @Wren chat",
+                docs: "browser/agents-and-pages#artifacts",
             },
             {
-                title: "Zero-exposure blind-fill",
+                id: "notch",
+                toc: "MacBook notch island",
+                title: "MacBook notch island",
+                line: "Live agent status and pending approvals sit over your MacBook notch above any app. Allow a command or answer a question without switching windows.",
+                alt: "MacBook notch island showing @Otter requesting permission for a command in the macOS menu bar",
+                docs: "agents/chats#when-the-agent-asks-you-something",
+            },
+            {
+                id: "phone",
+                toc: "Phone apps & hosts",
+                title: "Phone apps &amp; multi-host",
+                line: "Link your Mac, Linux servers, and SSH hosts into one end-to-end encrypted workspace. Get pinged on native iPhone and Android apps and answer asks from anywhere.",
+                alt: "Native iPhone app showing pending asks for MacBook Pro over a workspace with linked Mac and Linux hosts",
+                docs: "getting-started/phone",
+            },
+            {
+                id: "connectors",
+                toc: "Connectors & gates",
+                title: "Connectors &amp; production gates",
+                line: "Native tools for GitHub, GitLab, Bitbucket, Linear, Jira, Slack, AWS, Cloudflare, Vercel, SigNoz, Rundeck, and your databases — on your own sign-in, with explicit approval gates before any production write.",
+                alt: "Connected services paired with a live production deployment approval gate",
+                docs: "agents/connectors",
+            },
+        ] as FeatureRowCopy[],
+        also: [
+            {
+                title: "Mentions",
+                body: "<code>@agent</code>, <code>#issue</code>, <code>!PR</code>, and <code>+file</code> point any chat straight at the right context.",
+            },
+            {
+                title: "A real workbench",
+                body: "Native code editor, terminals, Git diffs, project search, and 450+ themes — without leaving the window.",
+            },
+            {
+                title: "Nothing stops when you quit",
+                body: "Agents, terminals, and dev processes stay alive in the background core and return right where you left them.",
+            },
+            {
+                title: "Computer Use",
                 nightly: true,
-                body: "AES-256-GCM local encryption + 1Password <code>op://</code> support; values are injected directly into the page, never exposed to model context.",
+                body: "On-demand Rust helper (<code>desktop_drive</code>) lets agents drive desktop apps through accessibility, behind fail-closed approvals.",
             },
-        ] as PointCopy[],
-    },
-    pocket: {
-        eyebrow: "DESK, NOTCH & POCKET",
-        heading: "Approve from the notch. Ship from your phone. Link every host.",
-        body: "A live island over your MacBook notch tracks active agents and surfaces permission asks over any app — approve a command or answer a question without switching windows. Step away from your desk and native iPhone and Android apps keep you connected across your Mac, Linux servers, and SSH hosts over end-to-end encryption. Close the app anytime: the background core keeps every terminal and agent running.",
-        shots: [
-            {
-                title: "MacBook Notch Island",
-                alt: "@Otter asking for permission inside the MacBook notch island",
-            },
-            {
-                title: "Native Phone & Multi-Host",
-                alt: "The iPhone app listing pending asks for MacBook Pro, with linked hosts in the rail",
-            },
-        ],
-        avail: [
-            { title: "MacBook Notch Island", body: "Built into macOS app" },
-            { title: "iPhone App", body: "Live on the App Store (iOS 17+)" },
-            { title: "Android App", body: "Native Kotlin + Compose (Google Play Beta)" },
-            { title: "Headless Hosts", body: "One-line <code>--host</code> core install on any Linux or SSH server" },
-        ],
+        ] as AlsoCellCopy[],
     },
     speed: {
         eyebrow: "ENGINEERED IN RUST · GPUI",
         heading: "~30 MB native Rust. Everything else is an Electron browser in a box.",
-        body: "Drawn directly on the GPU with GPUI and using the OS's own WebKit — never bundling Chromium. Typing, scrolling, and git diffs stay instantaneous even with twenty agents streaming at once.",
+        body: "Drawn directly on the GPU with GPUI and using your OS's own WebKit — never bundling Chromium. Typing, scrolling, and Git diffs stay instant with twenty agents streaming at once.",
         benchLabel: "Installer sizes on Apple Silicon",
         benchNote: "Apple Silicon installer sizes, checked 13 Nov 2026",
         metrics: [
@@ -165,21 +223,6 @@ export const en = {
             { value: "10×", label: "smaller than Cursor" },
             { value: "$0", label: "free & MIT forever" },
         ],
-        tabsLabel: "Workbench",
-        tabs: [
-            {
-                label: "All Accounts &amp; Live Limits",
-                caption: "Monitor live 5-hour session and weekly quota bars across every Personal, Work, and Team account (Claude, Codex, Antigravity) — and shift work before you hit a wall.",
-            },
-            {
-                label: "Connectors &amp; Production Gates",
-                caption: "Native tools for GitHub, GitLab, Bitbucket, Linear, Jira, Slack, AWS, Cloudflare, Vercel, SigNoz, Rundeck, and your databases — using your own sign-in, with explicit approval gates before any production write.",
-            },
-            {
-                label: "Interactive Artifacts &amp; Computer Use",
-                caption: 'Agents render live HTML latency dashboards, architecture diagrams, and interactive UI mockups in a tab you can pin or share. In <em class="nightly-inline">Nightly builds</em>, our on-demand lean Rust helper (<code>desktop_drive</code>, 0 bytes added to the DMG) adds accessibility-first Computer Use with fail-closed approvals across macOS, Linux, and Windows.',
-            },
-        ] as TabCopy[],
     },
     get: {
         eyebrow: "GET SIKEMUX",
@@ -209,7 +252,7 @@ export const en = {
         entries: [
             {
                 question: "What is Sikemux, in one sentence?",
-                answer: "A free, MIT-licensed native Rust desktop workspace where all your AI coding agents — Claude Code, Codex, Antigravity, and more — run side by side on your own subscriptions, with a built-in browser, MacBook notch island, and native phone apps.",
+                answer: "A free, MIT-licensed native Rust desktop workspace where all your AI coding agents — Claude Code, Codex, Antigravity, and more — run side by side on your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
             },
             {
                 question: "Which coding agents does it work with?",
@@ -230,7 +273,7 @@ export const en = {
             },
             {
                 question: "What is in Nightly builds vs Stable?",
-                answer: "Stable releases ship every verified workspace feature. Opting into Nightly builds gives early access to the AES-256-GCM <strong>Vault</strong> (blind-fill + 1Password <code>op://</code>) and on-demand native <strong>Computer Use (<code>desktop_drive</code>)</strong>.",
+                answer: "Stable releases ship every verified workspace feature, including cross-harness Playbook Rules, Decisions, and Knowledge. Opting into Nightly builds gives early access to <strong>Playbook Dreaming</strong>, the AES-256-GCM <strong>Vault</strong> (blind-fill + 1Password <code>op://</code>), and on-demand native <strong>Computer Use (<code>desktop_drive</code>)</strong>.",
             },
         ] as FaqEntry[],
     },

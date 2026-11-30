@@ -21,18 +21,17 @@ import {
 import wisteriaWallpaper from "../../assets/revamp/wisteria-wallpaper.webp";
 import heroDark from "../../assets/revamp/hero-dark.webp";
 import fleetShot from "../../assets/revamp/fleet.webp";
+import memoryShot from "../../assets/revamp/memory.webp";
 import tuiShot from "../../assets/revamp/tui.webp";
 import handoffShot from "../../assets/revamp/handoff.webp";
-import vaultArt from "../../assets/revamp/vault-zero-trust.webp";
-import browserDark from "../../assets/revamp/browser-dark.webp";
+import limitsShot from "../../assets/revamp/limits.webp";
+import browserShot from "../../assets/revamp/browser.webp";
 import vaultShot from "../../assets/revamp/vault.webp";
-import ecoArt from "../../assets/revamp/ecosystem-multi-host.webp";
+import artifactsShot from "../../assets/revamp/artifacts.webp";
 import notchShot from "../../assets/revamp/notch.webp";
 import phonesShot from "../../assets/revamp/phones.webp";
-import speedArt from "../../assets/revamp/native-speed-precision.webp";
-import limitsShot from "../../assets/revamp/limits.webp";
 import connectorsShot from "../../assets/revamp/connectors.webp";
-import artifactsShot from "../../assets/revamp/artifacts.webp";
+import type { FeatureId } from "../../i18n/en";
 
 const release = await latestRelease();
 const copy = copyFor(Astro.currentLocale);
@@ -128,17 +127,21 @@ const agentTiles = [
     { slug: "muse", name: "Muse", icon: "/icons/agents/muse.svg", color: "#0082fb" },
 ];
 
-const workShots = [fleetShot, tuiShot, handoffShot];
-const browserShots = [browserDark, vaultShot];
-const pocketShots = [notchShot, phonesShot];
-const workbenchShots = [limitsShot, connectorsShot, artifactsShot];
+const DOCS_BASE = "https://docs.sikemux.com/";
 
-const availMeta = [
-    { icon: "laptop", href: "#download" },
-    { icon: "apple", href: APP_STORE_URL },
-    { icon: "android", href: "/phone" },
-    { icon: "server", href: "#download" },
-];
+const featureShots: Record<FeatureId, ImageMetadata> = {
+    chief: fleetShot,
+    memory: memoryShot,
+    tui: tuiShot,
+    handoff: handoffShot,
+    limits: limitsShot,
+    browser: browserShot,
+    vault: vaultShot,
+    artifacts: artifactsShot,
+    notch: notchShot,
+    phone: phonesShot,
+    connectors: connectorsShot,
+};
 
 const ownBytes = release.dmgBytes ?? 31_890_082;
 const largestBytes = 302_990_563;
@@ -354,156 +357,43 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                     </p>
                 </section>
 
-                <section class="sec row tabset" id="work">
-                    <div class="head">
+                <section class="sec row" id="work">
+                    <div class="head head-index">
                         <div>
-                            <p class="eyebrow">{copy.work.eyebrow}</p>
-                            <h2 set:html={copy.work.heading} />
+                            <p class="eyebrow">{copy.features.eyebrow}</p>
+                            <h2>{copy.features.heading}</h2>
                         </div>
-                        <p class="body" set:html={copy.work.body} />
-                    </div>
-                    <div class="tabs" role="tablist" aria-label={copy.work.tabsLabel}>
-                        {
-                            copy.work.tabs.map((tab, index) => (
-                                <button
-                                    type="button"
-                                    class="tab"
-                                    role="tab"
-                                    aria-selected={index === 0 ? "true" : "false"}
-                                    data-tab={String(index)}>
-                                    <span set:html={tab.label} />
-                                </button>
-                            ))
-                        }
-                    </div>
-                    <div class="stage">
-                        <div class="panes">
-                            {
-                                copy.work.tabs.map((tab, index) => {
-                                    const shot = workShots[index];
-                                    return (
-                                        <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
-                                            <div class="shot">
-                                                <img
-                                                    src={shot.src}
-                                                    width={shot.width}
-                                                    height={shot.height}
-                                                    alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                />
-                                            </div>
-                                            <figcaption set:html={tab.caption} />
-                                        </figure>
-                                    );
-                                })
-                            }
+                        <div>
+                            <p class="body">{copy.features.body}</p>
+                            <ul class="findex">
+                                {
+                                    copy.features.items.map((item) => (
+                                        <li>
+                                            <a href={`#f-${item.id}`}>{item.toc}</a>
+                                        </li>
+                                    ))
+                                }
+                            </ul>
                         </div>
                     </div>
-                    <div class="cells cells-3 pills">
-                        {copy.work.pills.map((pill) => <span set:html={pill} />)}
-                    </div>
-                </section>
 
-                <section class="sec row tabset" id="browser">
-                    <div class="head">
-                        <div>
-                            <p class="eyebrow">{copy.browser.eyebrow}</p>
-                            <h2>{copy.browser.heading}</h2>
-                        </div>
-                        <p class="body" set:html={copy.browser.body} />
-                    </div>
-                    <div class="tabs" role="tablist" aria-label={copy.browser.tabsLabel}>
-                        {
-                            copy.browser.tabs.map((tab, index) => (
-                                <button
-                                    type="button"
-                                    class="tab"
-                                    role="tab"
-                                    aria-selected={index === 0 ? "true" : "false"}
-                                    data-tab={String(index)}>
-                                    <span set:html={tab.label} />
-                                    {tab.nightly && <span class="nightly">{copy.browser.nightly}</span>}
-                                </button>
-                            ))
-                        }
-                    </div>
-                    <div class="stage stage-split">
-                        <div class="plate">
-                            <img
-                                src={vaultArt.src}
-                                width={vaultArt.width}
-                                height={vaultArt.height}
-                                alt=""
-                                aria-hidden="true"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                        <div class="panes">
-                            {
-                                copy.browser.tabs.map((tab, index) => {
-                                    const shot = browserShots[index];
-                                    return (
-                                        <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
-                                            <div class:list={["shot", { "shot-browser": index === 0 }]}>
-                                                <img
-                                                    src={shot.src}
-                                                    width={shot.width}
-                                                    height={shot.height}
-                                                    alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                />
-                                            </div>
-                                            <figcaption set:html={tab.caption} />
-                                        </figure>
-                                    );
-                                })
-                            }
-                        </div>
-                    </div>
-                    <div class="cells cells-3 points">
-                        {
-                            copy.browser.points.map((point) => (
-                                <div class="point">
-                                    <h3>
-                                        {point.title}
-                                        {point.nightly && <span class="nightly">{copy.browser.nightly}</span>}
-                                    </h3>
-                                    <p set:html={point.body} />
-                                </div>
-                            ))
-                        }
-                    </div>
-                </section>
-
-                <section class="sec row" id="pocket">
-                    <div class="head">
-                        <div>
-                            <p class="eyebrow">{copy.pocket.eyebrow}</p>
-                            <h2>{copy.pocket.heading}</h2>
-                        </div>
-                        <p class="body">{copy.pocket.body}</p>
-                    </div>
-                    <div class="plate plate-wide">
-                        <img
-                            src={ecoArt.src}
-                            width={ecoArt.width}
-                            height={ecoArt.height}
-                            alt=""
-                            aria-hidden="true"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
-                    <div class="duo">
-                        {
-                            copy.pocket.shots.map((item, index) => {
-                                const shot = pocketShots[index];
-                                return (
-                                    <figure>
-                                        <div class="shot">
+                    {
+                        copy.features.items.map((item) => {
+                            const shot = featureShots[item.id];
+                            return (
+                                <article class="frow" id={`f-${item.id}`}>
+                                    <div class="frow-copy">
+                                        <h3>
+                                            <span set:html={item.title} />
+                                            {item.nightly && <span class="nightly">{copy.features.nightly}</span>}
+                                        </h3>
+                                        <p set:html={item.line} />
+                                        <a class="flink" href={`${DOCS_BASE}${item.docs}`} target="_blank" rel="noopener">
+                                            {copy.features.docsLabel} <span aria-hidden="true">→</span>
+                                        </a>
+                                    </div>
+                                    <div class="fstage">
+                                        <div class:list={["fshot", { "fshot-raw": item.raw }]}>
                                             <img
                                                 src={shot.src}
                                                 width={shot.width}
@@ -513,24 +403,38 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                                                 decoding="async"
                                             />
                                         </div>
-                                        <figcaption>{item.title}</figcaption>
-                                    </figure>
-                                );
-                            })
+                                    </div>
+                                </article>
+                            );
+                        })
+                    }
+
+                    <div class="conns">
+                        {
+                            connectors.map((conn) => (
+                                <span class="conn">
+                                    {conn.icon ? (
+                                        <i class={`ico ico-${conn.icon}`} aria-hidden="true"></i>
+                                    ) : (
+                                        <img src={conn.src} alt="" width="16" height="16" loading="lazy" />
+                                    )}
+                                    <span>{conn.name}</span>
+                                </span>
+                            ))
                         }
                     </div>
-                    <div class="cells cells-4 avail">
+                    <div class="hatch" aria-hidden="true"></div>
+                    <div class="cells cells-4 also">
                         {
-                            copy.pocket.avail.map((item, index) => {
-                                const meta = availMeta[index];
-                                return (
-                                    <a class="avail-item" href={meta.href}>
-                                        <i class={`ico ico-${meta.icon}`} aria-hidden="true"></i>
-                                        <h3>{item.title}</h3>
-                                        <p set:html={item.body} />
-                                    </a>
-                                );
-                            })
+                            copy.features.also.map((cell) => (
+                                <div>
+                                    <h3>
+                                        {cell.title}
+                                        {cell.nightly && <span class="nightly">{copy.features.nightly}</span>}
+                                    </h3>
+                                    <p set:html={cell.body} />
+                                </div>
+                            ))
                         }
                     </div>
                 </section>
@@ -566,82 +470,16 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                                 }
                             </div>
                         </div>
-                        <div class="plate">
-                            <img
-                                src={speedArt.src}
-                                width={speedArt.width}
-                                height={speedArt.height}
-                                alt=""
-                                aria-hidden="true"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                    </div>
-                    <div class="cells cells-3 metrics">
-                        {
-                            copy.speed.metrics.map((metric) => (
-                                <div class="metric">
-                                    <b>{metric.value}</b>
-                                    <span>{metric.label}</span>
-                                </div>
-                            ))
-                        }
-                    </div>
-                    <div class="hatch" aria-hidden="true"></div>
-                    <div class="tabset trio">
-                        <div class="tabs" role="tablist" aria-label={copy.speed.tabsLabel}>
+                        <div class="metrics-col">
                             {
-                                copy.speed.tabs.map((tab, index) => (
-                                    <button
-                                        type="button"
-                                        class="tab"
-                                        role="tab"
-                                        aria-selected={index === 0 ? "true" : "false"}
-                                        data-tab={String(index)}>
-                                        <span set:html={tab.label} />
-                                    </button>
+                                copy.speed.metrics.map((metric) => (
+                                    <div class="metric">
+                                        <b>{metric.value}</b>
+                                        <span>{metric.label}</span>
+                                    </div>
                                 ))
                             }
                         </div>
-                        <div class="stage">
-                            <div class="panes">
-                                {
-                                    copy.speed.tabs.map((tab, index) => {
-                                        const shot = workbenchShots[index];
-                                        return (
-                                            <figure class="pane" data-pane={String(index)} hidden={index !== 0}>
-                                                <div class="shot">
-                                                    <img
-                                                        src={shot.src}
-                                                        width={shot.width}
-                                                        height={shot.height}
-                                                        alt={tab.label.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                    />
-                                                </div>
-                                                <figcaption set:html={tab.caption} />
-                                            </figure>
-                                        );
-                                    })
-                                }
-                            </div>
-                        </div>
-                    </div>
-                    <div class="conns">
-                        {
-                            connectors.map((conn) => (
-                                <span class="conn">
-                                    {conn.icon ? (
-                                        <i class={`ico ico-${conn.icon}`} aria-hidden="true"></i>
-                                    ) : (
-                                        <img src={conn.src} alt="" width="16" height="16" loading="lazy" />
-                                    )}
-                                    <span>{conn.name}</span>
-                                </span>
-                            ))
-                        }
                     </div>
                 </section>
 

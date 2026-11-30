@@ -7,15 +7,16 @@ export const zh: Copy = {
     home: {
         title: "Sikemux · 为你的所有项目与 AI 编程智能体打造的极速工作区",
         description:
-            "用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等编程智能体，内置原生浏览器、MacBook 刘海岛和手机应用。",
+            "用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等编程智能体，共享同一份持久记忆，内置原生浏览器、MacBook 刘海岛和手机应用。",
         featureList: [
             "用你自己的订阅运行 Claude Code、Codex、Antigravity、OpenCode、Grok、Hermes、Pi、OMP、Muse 以及任意 ACP 智能体",
-            "@Chief 编排并行 Git worktree，支持 Chat UI 与原生终端 TUI 一键切换和跨智能体交接",
+            "@Chief 编排并行 Git worktree，支持 Chat UI 与原生终端 TUI 一键切换和实时跨智能体交接",
+            "跨智能体 Playbook 记忆：所有智能体共享 Rules、Decisions 与 Knowledge，上下文压缩后自动回注",
             "每个对话旁都配有内置 WebKit 浏览器、独立登录配置文件与实时人工接管",
             "本地 AES-256-GCM 保险库：零暴露盲填与 1Password op:// 引用（Nightly 构建）",
             "MacBook 刘海岛、原生 iPhone / Android 应用与端到端加密多主机互联",
-            "约 30 MB 原生 Rust GPU 界面，实时监控多账号额度，内置 13 款常用工具连接器",
-            "交互式 HTML 产物与按需无障碍优先的 Computer Use（Nightly 构建）",
+            "约 30 MB 原生 Rust GPU 界面，实时监控多账号额度，内置 13 款常用工具连接器与交互式产物",
+            "按需无障碍优先的 Computer Use 与 Playbook Dreaming（Nightly 构建）",
         ],
         shareAlt:
             "Sikemux：为你的所有项目与 AI 编程智能体打造的极速工作区。@Wren 在右侧实时 WebKit 浏览器旁修复购物车问题，@Chief 在边栏编排多个智能体。",
@@ -46,7 +47,7 @@ export const zh: Copy = {
         pillMeta: "MIT 开源 · 原生 Rust",
         h1Lead: "为你的所有项目与",
         h1Highlight: "AI 编程智能体打造的极速工作区。",
-        sub: "用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等智能体，内置原生浏览器、MacBook 刘海岛与原生手机应用。",
+        sub: "用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等智能体，共享同一份持久记忆，内置原生浏览器、MacBook 刘海岛与原生手机应用。",
         star: "在 GitHub 点 Star",
         copyLabel: "复制安装命令",
         trust: ["约 30 MB 原生 Rust", "使用你自己的订阅", "免费且 MIT 开源", "macOS · Windows · Linux"],
@@ -59,83 +60,122 @@ export const zh: Copy = {
         any: "+ 任意 ACP 智能体",
         caption: ["原生驱动", "stream-json", "app-server", "ACP", "零模型转售"],
     },
-    work: {
-        eyebrow: "编排与项目",
-        heading: '一位 <span class="at">@Chief</span>。并行 Git worktree。告别标签页混乱。',
-        body: "把目标交给 <code>@Chief</code>，看它将任务拆分给 Claude Code、Codex 和 Antigravity 节点——每个都在隔离的 Git worktree 中运行，拥有独立的端口和分支。在实时边栏树里掌握所有智能体状态，随时进入对话、切到原生终端 TUI，或在额度快见底时无缝交接。",
-        tabsLabel: "工作区视图",
-        tabs: [
-            {
-                label: "<code>@Chief</code> 与 Worktrees",
-                caption: "<code>@Chief</code> 将任务分发给隔离 Git worktree 中的 Claude、Codex 和 Gemini 节点，并在 CI 通过后合入分支。",
-            },
-            {
-                label: "Chat UI ↔ 原生终端",
-                caption: "一键在 Sikemux 结构化聊天界面与 Claude Code / Codex 原生 TUI 之间切换，草稿与完整上下文丝毫不丢。",
-            },
-            {
-                label: "跨智能体交接",
-                caption: "中途触发限额，或想换另一个模型审阅？将进行中的对话从 Claude 交接给 Gemini、Codex 或 OpenCode，上下文完整保留。",
-            },
-        ],
-        pills: [
-            "<code>@agent</code> · <code>#issue</code> · <code>!PR</code> · <code>+file</code> 提及",
-            "内置代码编辑器与 Git 差异审阅",
-            "450+ 主题",
-        ],
-    },
-    browser: {
-        eyebrow: "内置浏览器与零信任密钥",
-        heading: "每个对话旁都有真浏览器。智能体永远看不到你的密钥。",
-        body: "每个智能体旁边都有独立的原生 WebKit 浏览器标签页，支持工作、个人、QA 等独立登录配置。智能体并行操作页面、查看控制台与网络日志，你一点击就会立刻退让。搭配本地 AES-256-GCM <strong>Vault</strong>，通过你的审批闸门盲填登录信息、2FA 验证码、API 密钥、银行卡及 1Password <code>op://</code> 引用，模型上下文绝不接触明文。",
-        tabsLabel: "浏览器与保险库",
+    features: {
+        eyebrow: "功能 · 全部收进同一窗口",
+        heading: "你的智能体交付代码所需的一切。",
+        body: "Sikemux 自己没有 AI。它为你已在使用的智能体配齐了分工编排的主管、共享持久记忆、真浏览器、常用服务连接器，以及直达刘海岛和手机的审批通道。",
+        docsLabel: "文档",
         nightly: "Nightly",
-        tabs: [
+        items: [
             {
-                label: "内置浏览器与多配置",
-                caption: "运行在 Gemini 4 Neon 上的 <code>@Wren</code>，工具调用与代码差异在左，它在独立 WebKit 标签页驱动的测试购物车在右。",
+                id: "chief",
+                toc: "@Chief 与 worktree",
+                title: '<span class="at">@Chief</span> 与并行 worktree',
+                line: "把目标交给 <code>@Chief</code>，它会将任务拆分给 Claude、Codex 和 Gemini 节点——每个节点都在隔离的 Git worktree 中运行，拥有独立分支与端口。",
+                alt: "@Chief 在隔离 Git worktree 中将结账修复拆分给 Claude、Codex 与 Gemini 节点，右侧展示实时智能体树",
+                docs: "agents/chats#chief",
             },
             {
-                label: "加密保险库（盲填）",
+                id: "memory",
+                toc: "一份记忆，所有智能体",
+                title: "一份记忆，所有智能体",
+                raw: true,
+                line: 'Rules、Decisions 与 Knowledge 统一沉淀在 Playbook 中，供 Claude Code、Codex、Antigravity 和 OpenCode 共同读取——跨主机同步，并在上下文压缩、重启与交接后自动回注。后台 Dreaming（<em class="nightly-inline">Nightly</em>）负责合并重复笔记并清理过时条目。',
+                alt: "Playbook Rules 页面，展示跨所有智能体共享的个人规则与项目规则",
+                docs: "agents/memory",
+            },
+            {
+                id: "tui",
+                toc: "Chat UI 或原生终端",
+                title: "Chat UI 或原生终端",
+                line: "一键在 Sikemux 结构化聊天界面与 Claude Code / Codex 原生终端 TUI 之间切换，未发送草稿与完整对话记录丝毫不丢。",
+                alt: "同一个 @Wren 会话同时展示 Sikemux Chat UI 与原生 Claude Code 终端 TUI",
+                docs: "agents/chats#gui-and-tui",
+            },
+            {
+                id: "handoff",
+                toc: "交接进行中的对话",
+                title: "交接进行中的对话",
+                line: "修复中途触发限额，或想换另一个模型把关？将这一条进行中的对话从 Claude 交接给 Gemini、Codex 或 OpenCode，带着完整上下文继续推进。",
+                alt: "进行中的对话线程显示从 claude-opus-5-5 交接给 Gemini 4 Neon 的上下文交接分隔线",
+                docs: "agents/chats#handing-a-chat-to-another-agent",
+            },
+            {
+                id: "limits",
+                toc: "多账号与实时额度",
+                title: "多账号与实时额度",
+                line: "在一个面板里盯紧个人、工作与团队账号（Claude、Codex、Antigravity 等）的 5 小时与每周额度条，在撞上限前顺畅切换。",
+                alt: "个人、工作与团队 Claude 账号以及 Codex Pro、Antigravity 的实时会话与周额度条",
+                docs: "agents/accounts#limits",
+            },
+            {
+                id: "browser",
+                toc: "内置浏览器与配置",
+                title: "内置浏览器与多配置",
+                line: "每个智能体旁边都有独立的原生 WebKit 浏览器，支持工作、个人与 QA 等独立登录配置。随时点进去即可立刻接管。",
+                alt: "@Wren 对话旁的内置 WebKit 浏览器，地址栏展开 Default、Work、Personal 与 Staging QA 配置文件切换器",
+                docs: "browser/desk-tabs#browser-profiles",
+            },
+            {
+                id: "vault",
+                toc: "加密保险库",
+                title: "加密保险库",
                 nightly: true,
-                caption: "本地 AES-256-GCM 保险库：凭据、支付卡与 1Password <code>op://</code> 引用经由审批闸门安全注入页面。",
-            },
-        ],
-        points: [
-            {
-                title: "已登录的多套配置",
-                body: "在工作、个人与 QA 间保持登录态，不必每次运行重新登录。",
+                line: "用本地 AES-256-GCM 加密保存登录信息、2FA 验证码、API 密钥、支付卡与 1Password <code>op://</code> 引用。智能体经由审批闸门盲填表单，永不接触明文。",
+                alt: "加密保险库列出 1Password 引用、密封的 AWS 部署密钥与用于盲填的脱敏登录项",
+                docs: "browser/agents-and-pages#the-vault",
             },
             {
-                title: "实时人工接管",
-                body: "在智能体的标签页里点击或输入，它会立刻暂停并交出控制权。",
+                id: "artifacts",
+                toc: "交互式产物",
+                title: "交互式产物",
+                line: "智能体在对话旁的标签页直接生成实时 HTML 仪表盘、延迟图表、架构图与交互原型——直接核对真实数据、固定重点，或生成链接分享。",
+                alt: "@Wren 对话旁打开的交互式结账延迟监控仪表盘产物",
+                docs: "browser/agents-and-pages#artifacts",
             },
             {
-                title: "零暴露盲填",
-                nightly: true,
-                body: "本地 AES-256-GCM 加密 + 1Password <code>op://</code> 支持；内容直接注入页面，永不进入模型上下文。",
-            },
-        ],
-    },
-    pocket: {
-        eyebrow: "桌面、刘海与掌心",
-        heading: "在刘海审批。用手机交付。连接每台主机。",
-        body: "MacBook 刘海上的实时灵动岛会跟踪活跃智能体，并在任意应用之上弹出权限询问——不用切窗口就能批准命令或回答问题。离开书桌后，原生 iPhone 和 Android 应用通过端到端加密让你随时掌控 Mac、Linux 服务器与 SSH 主机。随时退出应用：后台核心会让所有终端和智能体继续运行。",
-        shots: [
-            {
+                id: "notch",
+                toc: "MacBook 刘海岛",
                 title: "MacBook 刘海岛",
-                alt: "@Otter 在 MacBook 刘海岛里请求权限",
+                line: "智能体状态与待审批请求常驻在 MacBook 刘海上方，覆盖任意应用。不用切窗口，直接放行命令或回答问题。",
+                alt: "macOS 菜单栏 MacBook 刘海岛展示 @Otter 的命令执行权限请求",
+                docs: "agents/chats#when-the-agent-asks-you-something",
             },
             {
-                title: "原生手机与多主机",
-                alt: "iPhone 应用列出 MacBook Pro 的待办询问与已连接主机列表",
+                id: "phone",
+                toc: "手机应用与多主机",
+                title: "手机应用与多主机",
+                line: "将 Mac、Linux 服务器与 SSH 主机端到端加密连入同一个工作区。原生 iPhone 与 Android 应用及时推送提醒，出门在外也能审批交付。",
+                alt: "原生 iPhone 应用显示 MacBook Pro 的待处理询问，背景是连接多台 Mac 与 Linux 主机的桌面工作区",
+                docs: "getting-started/phone",
+            },
+            {
+                id: "connectors",
+                toc: "连接器与审批闸门",
+                title: "连接器与生产审批闸门",
+                line: "内置 GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck 与数据库工具——复用你的登录态，生产写入前必须经过显式审批。",
+                alt: "已连接的各类服务与实时生产部署审批闸门",
+                docs: "agents/connectors",
             },
         ],
-        avail: [
-            { title: "MacBook 刘海岛", body: "内置于 macOS 应用" },
-            { title: "iPhone 应用", body: "已上架 App Store（iOS 17+）" },
-            { title: "Android 应用", body: "原生 Kotlin + Compose（Google Play 测试中）" },
-            { title: "无界面主机", body: "一行 <code>--host</code> 命令在任意 Linux / SSH 服务器安装核心" },
+        also: [
+            {
+                title: "快捷提及",
+                body: "<code>@agent</code>、<code>#issue</code>、<code>!PR</code> 与 <code>+file</code> 让任何对话精准指向目标上下文。",
+            },
+            {
+                title: "真正的工作台",
+                body: "原生代码编辑器、终端、Git 差异审阅、全项目搜索与 450+ 主题，都在同一个窗口里。",
+            },
+            {
+                title: "退出也不中断",
+                body: "关闭应用后，智能体、终端与开发服务仍在后台核心继续运行，重开即回到原位。",
+            },
+            {
+                title: "Computer Use",
+                nightly: true,
+                body: "按需拉取的轻量 Rust 助手（<code>desktop_drive</code>）通过无障碍接口操作桌面应用，默认拦截审批。",
+            },
         ],
     },
     speed: {
@@ -148,21 +188,6 @@ export const zh: Copy = {
             { value: "~30 MB", label: "完整桌面应用" },
             { value: "10×", label: "比 Cursor 更轻" },
             { value: "$0", label: "永久免费 & MIT" },
-        ],
-        tabsLabel: "全栈工作台",
-        tabs: [
-            {
-                label: "多账号与实时额度",
-                caption: "实时监控个人、工作和团队账号（Claude、Codex、Antigravity）的 5 小时与每周额度条，在触顶前顺畅切换。",
-            },
-            {
-                label: "连接器与生产审批闸门",
-                caption: "内置 GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck 与数据库工具——复用你的登录态，每次生产写入前都会弹窗审批。",
-            },
-            {
-                label: "交互式产物与 Computer Use",
-                caption: '智能体会在可固定、可分享的标签页里直接绘制延迟仪表盘、架构图与交互原型。在 <em class="nightly-inline">Nightly 构建</em> 中，按需拉取的轻量 Rust 助手（<code>desktop_drive</code>，DMG 零增重）带来跨 macOS、Linux 与 Windows 的无障碍优先 Computer Use 与默认拦截审批。',
-            },
         ],
     },
     get: {
@@ -193,7 +218,7 @@ export const zh: Copy = {
         entries: [
             {
                 question: "一句话说，Sikemux 是什么？",
-                answer: "一款免费、MIT 开源的原生 Rust 桌面工作区：用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等 AI 编程智能体，内置浏览器、MacBook 刘海岛和原生手机应用。",
+                answer: "一款免费、MIT 开源的原生 Rust 桌面工作区：用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等 AI 编程智能体，共享同一份持久记忆，内置浏览器、MacBook 刘海岛和原生手机应用。",
             },
             {
                 question: "支持哪些编程智能体？",
@@ -214,7 +239,7 @@ export const zh: Copy = {
             },
             {
                 question: "支持哪些平台？Nightly 与 Stable 有什么区别？",
-                answer: "支持 Apple Silicon Mac（macOS 11+）、Windows 10 22H2+（x64 / arm64）、Linux（x86_64 / arm64 的 <code>.deb</code>、Arch、AppImage；任意服务器可用 <code>--host</code> 仅装核心）、iPhone（App Store 已上线）与 Android（Google Play 测试中）。Stable 交付所有已验证功能；Nightly 抢先体验本地 AES-256-GCM <strong>Vault</strong>（盲填 + 1Password <code>op://</code>）与按需原生 <strong>Computer Use（<code>desktop_drive</code>）</strong>。",
+                answer: "支持 Apple Silicon Mac（macOS 11+）、Windows 10 22H2+（x64 / arm64）、Linux（x86_64 / arm64 的 <code>.deb</code>、Arch、AppImage；任意服务器可用 <code>--host</code> 仅装核心）、iPhone（App Store 已上线）与 Android（Google Play 测试中）。Stable 交付所有已验证功能（含跨智能体 Playbook Rules、Decisions 与 Knowledge）；Nightly 抢先体验 <strong>Playbook Dreaming</strong>、本地 AES-256-GCM <strong>Vault</strong>（盲填 + 1Password <code>op://</code>）与按需原生 <strong>Computer Use（<code>desktop_drive</code>）</strong>。",
             },
         ],
     },

@@ -41,16 +41,16 @@
     color-scheme: light;
 }
 :root[data-theme="dark"] {
-    --paper: #0f0d15;
-    --paper-2: #17141f;
+    --paper: #060607;
+    --paper-2: #0b0b0d;
     --ink: #f1eff7;
     --ink-2: #b4afc4;
     --ink-3: #7f7a91;
     --line: #f1eff7;
-    --rule: #3a3547;
-    --field: #2a2142;
+    --rule: #1e1e21;
+    --field: #131316;
     --violet-ink: #b99aff;
-    --night: #05040a;
+    --night: #060607;
     --cast: #a277ff;
     --cast-edge: rgba(241, 239, 247, 0.22);
     color-scheme: dark;

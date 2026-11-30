@@ -7,15 +7,16 @@ export const ja: Copy = {
     home: {
         title: "Sikemux · すべてのプロジェクトと AI コーディングエージェントのための高速ワークスペース",
         description:
-            "Claude Code、Codex、Antigravity などを手持ちのサブスクリプションで並べて実行。内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリ付き。",
+            "Claude Code、Codex、Antigravity などを手持ちのサブスクリプションで並べて実行。共通メモリ、内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリ付き。",
         featureList: [
             "Claude Code、Codex、Antigravity、OpenCode、Grok、Hermes、Pi、OMP、Muse および任意の ACP エージェントを手持ちのプランで実行",
-            "@Chief による並列 Git worktree オーケストレーション、Chat UI と生 TUI のワンクリック切替、エージェント間ハンドオフ",
+            "@Chief による並列 Git worktree オーケストレーション、Chat UI と生 TUI のワンクリック切替、エージェント間ライブ引き継ぎ",
+            "ハーネス非依存の Playbook メモリ：Rules・Decisions・Knowledge を全エージェントで共有し、コンパクション後も自動再注入",
             "すべてのチャットの隣にサインイン済みプロファイルと即時ヒューマンテイクオーバーを備えた WebKit ブラウザ",
             "ゼロ露出ブラインド入力と 1Password op:// 参照を備えたローカル AES-256-GCM Vault（Nightly ビルド）",
             "MacBook ノッチアイランド、ネイティブ iPhone / Android アプリ、E2E 暗号化マルチホスト接続",
-            "約 30 MB のネイティブ Rust GPU 描画ワークスペース、複数アカウントのリアルタイム枠監視、13 種のネイティブコネクタ",
-            "インタラクティブ HTML アーティファクトとオンデマンドのアクセシビリティ優先 Computer Use（Nightly ビルド）",
+            "約 30 MB のネイティブ Rust GPU 描画ワークスペース、複数アカウントのリアルタイム枠監視、13 種のネイティブコネクタ、インタラクティブ成果物",
+            "オンデマンドのアクセシビリティ優先 Computer Use と Playbook Dreaming（Nightly ビルド）",
         ],
         shareAlt:
             "Sikemux：すべてのプロジェクトと AI コーディングエージェントのための高速ワークスペース。@Wren がライブ WebKit ブラウザの隣でカート集計を修正し、右レールで @Chief が並列ワーカーを束ねている画面。",
@@ -46,7 +47,7 @@ export const ja: Copy = {
         pillMeta: "MIT オープンソース · ネイティブ Rust",
         h1Lead: "すべてのプロジェクトと ",
         h1Highlight: "AI コーディングエージェントをひとつの高速ワークスペースに。",
-        sub: "Claude Code、Codex、Antigravity などを手持ちのサブスクリプションで並べて実行。内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリ付き。",
+        sub: "Claude Code、Codex、Antigravity などを手持ちのサブスクリプションで並べて実行。共通メモリ、内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリ付き。",
         star: "GitHub で Star",
         copyLabel: "インストールコマンドをコピー",
         trust: ["約 30 MB ネイティブ Rust", "手持ちのサブスクで利用", "無料・MIT オープンソース", "macOS · Windows · Linux"],
@@ -59,83 +60,122 @@ export const ja: Copy = {
         any: "+ 任意の ACP エージェント",
         caption: ["ネイティブドライバ", "stream-json", "app-server", "ACP", "モデル再販なし"],
     },
-    work: {
-        eyebrow: "オーケストレーション & プロジェクト",
-        heading: 'ひとりの <span class="at">@Chief</span>。並列 Git worktree。タブ地獄ゼロ。',
-        body: "<code>@Chief</code> にゴールを渡せば、Claude Code、Codex、Antigravity のワーカーへ作業を分割し、それぞれ独立した Git worktree・ポート・ブランチで動かします。ライブのサイドツリーで全員の状態を追い、任意のチャットへ飛び、生のターミナル TUI へ切り替え、枠が減ってきたら別モデルへ引き継げます。",
-        tabsLabel: "ワークスペースビュー",
-        tabs: [
-            {
-                label: "<code>@Chief</code> &amp; Worktrees",
-                caption: "<code>@Chief</code> が分離された Git worktree 上の Claude、Codex、Gemini ワーカーへタスクを振り分け、CI 通過後に各ブランチを取り込みます。",
-            },
-            {
-                label: "Chat UI ↔ 生ターミナル",
-                caption: "Claude Code や Codex のセッションを、構造化 Chat UI と生のネイティブ TUI の間でワンクリック切替。入力中の下書きも履歴もそのまま残ります。",
-            },
-            {
-                label: "クロスエージェント引き継ぎ",
-                caption: "修正の途中で上限に当たった、あるいは別モデルにレビューさせたい？文脈を丸ごと保ったまま Claude から Gemini、Codex、OpenCode へ引き継げます。",
-            },
-        ],
-        pills: [
-            "<code>@agent</code> · <code>#issue</code> · <code>!PR</code> · <code>+file</code> メンション",
-            "内蔵コードエディタ &amp; Git 差分",
-            "450+ テーマ",
-        ],
-    },
-    browser: {
-        eyebrow: "内蔵ブラウザ & ゼロトラストシークレット",
-        heading: "すべてのチャットの隣に本物のブラウザ。エージェントには見えない秘密情報。",
-        body: "すべてのエージェントがスレッドのすぐ横にネイティブ WebKit タブを持ち、仕事・個人・QA ごとにサインイン済みプロファイルを分けられます。並列操作やコンソール・ネットワーク検査を行い、あなたがクリックした瞬間に制御を譲ります。ローカル AES-256-GCM <strong>Vault</strong> と組み合わせれば、ログイン情報・2FA・API キー・カード・1Password <code>op://</code> 参照を承認ゲート経由でブラインド入力し、モデルには生の値を一切見せません。",
-        tabsLabel: "ブラウザと Vault",
+    features: {
+        eyebrow: "機能 · すべてひとつのウィンドウに",
+        heading: "エージェントが出荷するために必要なすべて。",
+        body: "Sikemux 自身は AI を持ちません。手持ちのエージェントに、worktree へ作業を分けるチーフ、永続メモリ、本物のブラウザ、各種サービス連携、そしてノッチやスマホへの直通ラインを与えます。",
+        docsLabel: "ドキュメント",
         nightly: "Nightly",
-        tabs: [
+        items: [
             {
-                label: "内蔵ブラウザ &amp; プロファイル",
-                caption: "Gemini 4 Neon 上の <code>@Wren</code> がツール実行と diff を開いたまま、隣の専用 WebKit タブでステージングのカートを検証。",
+                id: "chief",
+                toc: "@Chief & worktree",
+                title: '<span class="at">@Chief</span> &amp; 並列 worktree',
+                line: "<code>@Chief</code> にゴールを渡せば、Claude、Codex、Gemini ワーカーへタスクを分割。それぞれ独立した Git worktree・ブランチ・ポートで並列実行します。",
+                alt: "分離された Git worktree 上で Claude・Codex・Gemini ワーカーへチェックアウト修正を割り振る @Chief とライブエージェントツリー",
+                docs: "agents/chats#chief",
             },
             {
-                label: "暗号化 Vault（ブラインド入力）",
+                id: "memory",
+                toc: "全エージェント共通メモリ",
+                title: "ひとつのメモリを全エージェントで",
+                raw: true,
+                line: 'Rules・Decisions・Knowledge をひとつの Playbook に集約し、Claude Code・Codex・Antigravity・OpenCode で共有。ホスト間で同期され、コンパクションや再起動・引き継ぎ後も自動で再注入されます。バックグラウンド Dreaming（<em class="nightly-inline">Nightly</em>）が重複メモを統合し古い情報を整理します。',
+                alt: "全エージェントで共有される個人ルールとプロジェクトルールを表示する Playbook Rules 画面",
+                docs: "agents/memory",
+            },
+            {
+                id: "tui",
+                toc: "Chat UI と生ターミナル",
+                title: "Chat UI と生ターミナル",
+                line: "Claude Code や Codex のセッションを、構造化 Chat UI とネイティブの端末 TUI の間でワンクリック切替。書きかけの下書きも履歴もそのまま残ります。",
+                alt: "Sikemux Chat UI と生の Claude Code 端末 TUI の両方で表示される同じ @Wren セッション",
+                docs: "agents/chats#gui-and-tui",
+            },
+            {
+                id: "handoff",
+                toc: "進行中スレッドの引き継ぎ",
+                title: "進行中スレッドの引き継ぎ",
+                line: "修正の途中で上限に達した、あるいは別モデルの見解が欲しい？その進行中スレッドだけを Claude から Gemini・Codex・OpenCode へ文脈ごと引き継げます。",
+                alt: "claude-opus-5-5 から Gemini 4 Neon へのコンテキスト引き継ぎ区切り線を表示するライブチャットスレッド",
+                docs: "agents/chats#handing-a-chat-to-another-agent",
+            },
+            {
+                id: "limits",
+                toc: "全アカウント & ライブ上限",
+                title: "全アカウント &amp; ライブ上限",
+                line: "個人・仕事・チームの各アカウント（Claude、Codex、Antigravity など）の 5 時間枠と週間枠を一覧監視し、上限に当たる前に作業を切り替えられます。",
+                alt: "個人・仕事・チームの Claude アカウントと Codex Pro、Antigravity のリアルタイムセッション枠・週間枠バー",
+                docs: "agents/accounts#limits",
+            },
+            {
+                id: "browser",
+                toc: "内蔵ブラウザ & プロファイル",
+                title: "内蔵ブラウザ &amp; プロファイル",
+                line: "すべてのチャットの隣に本物の WebKit ブラウザを配置。仕事・個人・QA ごとにサインイン済みプロファイルを分けられ、クリックすれば即座に操作を引き継げます。",
+                alt: "@Wren チャットの隣に開いた内蔵 WebKit ブラウザと、Default・Work・Personal・Staging QA のプロファイル切替メニュー",
+                docs: "browser/desk-tabs#browser-profiles",
+            },
+            {
+                id: "vault",
+                toc: "暗号化 Vault",
+                title: "暗号化 Vault",
                 nightly: true,
-                caption: "ローカル AES-256-GCM Vault：シークレット、決済カード、1Password <code>op://</code> 参照を承認ゲート経由で安全に入力。",
-            },
-        ],
-        points: [
-            {
-                title: "サインイン済みプロファイル",
-                body: "仕事・個人・QA でログイン状態を維持し、毎回の再認証をなくします。",
+                line: "ログイン情報、2FA コード、API キー、カード、1Password <code>op://</code> 参照をローカルで AES-256-GCM 暗号化。エージェントは生の秘密を一切見ずに承認ゲート経由でブラインド入力します。",
+                alt: "1Password 参照、封印された AWS デプロイキー、マスク済みログイン情報を一覧表示する暗号化 Vault",
+                docs: "browser/agents-and-pages#the-vault",
             },
             {
-                title: "即時ヒューマンテイクオーバー",
-                body: "エージェントのタブでクリックや入力をすると、即座に一時停止して操作を譲ります。",
+                id: "artifacts",
+                toc: "インタラクティブ成果物",
+                title: "インタラクティブ成果物",
+                line: "エージェントがライブ HTML ダッシュボード、レイテンシグラフ、構成図、UI モックをチャット横のタブに生成。実データを確認し、ピン留めやリンク共有ができます。",
+                alt: "@Wren チャットの横のタブで開いたインタラクティブなチェックアウト遅延ダッシュボード成果物",
+                docs: "browser/agents-and-pages#artifacts",
             },
             {
-                title: "ゼロ露出ブラインド入力",
-                nightly: true,
-                body: "ローカル AES-256-GCM 暗号化 + 1Password <code>op://</code> 対応。値はページへ直接注入され、モデル文脈には一切出ません。",
-            },
-        ],
-    },
-    pocket: {
-        eyebrow: "デスク・ノッチ・ポケット",
-        heading: "ノッチで承認。スマホから出荷。すべてのホストを連携。",
-        body: "MacBook のノッチ上に出るライブアイランドが稼働中のエージェントを追い、どのアプリの上からでも許可リクエストを届けます。ウィンドウを切り替えずに承認や返答が可能です。席を離れても、ネイティブ iPhone / Android アプリから E2E 暗号化で Mac や Linux サーバー、SSH ホストにつながります。アプリを閉じてもバックグラウンドコアがターミナルとエージェントを動かし続けます。",
-        shots: [
-            {
+                id: "notch",
+                toc: "MacBook ノッチアイランド",
                 title: "MacBook ノッチアイランド",
-                alt: "MacBook のノッチアイランド内で許可を求める @Otter",
+                line: "稼働中のエージェント状態と承認待ちリクエストが、どのアプリの上でも MacBook のノッチに表示。ウィンドウを切り替えずにコマンド許可や返答ができます。",
+                alt: "macOS メニューバーの MacBook ノッチアイランドでコマンド許可を求める @Otter",
+                docs: "agents/chats#when-the-agent-asks-you-something",
             },
             {
-                title: "ネイティブスマホ & マルチホスト",
-                alt: "連携ホスト一覧と MacBook Pro からの保留中リクエストを表示する iPhone アプリ",
+                id: "phone",
+                toc: "スマホアプリ & マルチホスト",
+                title: "スマホアプリ &amp; マルチホスト",
+                line: "Mac、Linux サーバー、SSH ホストを E2E 暗号化でひとつのワークスペースに連携。ネイティブ iPhone / Android アプリで通知を受け、どこからでも承認できます。",
+                alt: "Mac と Linux ホストを連携したワークスペース上で MacBook Pro からの保留中リクエストを表示するネイティブ iPhone アプリ",
+                docs: "getting-started/phone",
+            },
+            {
+                id: "connectors",
+                toc: "コネクタ & 承認ゲート",
+                title: "コネクタ &amp; 本番承認ゲート",
+                line: "GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck、データベースを自分のサインインのまま操作。本番書き込み前には明示的な承認ゲートが働きます。",
+                alt: "連携済みサービスとライブの本番デプロイ承認ゲート",
+                docs: "agents/connectors",
             },
         ],
-        avail: [
-            { title: "MacBook ノッチアイランド", body: "macOS アプリに標準内蔵" },
-            { title: "iPhone アプリ", body: "App Store で公開中（iOS 17+）" },
-            { title: "Android アプリ", body: "ネイティブ Kotlin + Compose（Google Play ベータ）" },
-            { title: "ヘッドレスホスト", body: "任意の Linux / SSH サーバーへ <code>--host</code> 1 行でコアを導入" },
+        also: [
+            {
+                title: "メンション",
+                body: "<code>@agent</code>、<code>#issue</code>、<code>!PR</code>、<code>+file</code> でチャットを的確な文脈へ直結。",
+            },
+            {
+                title: "本格的なワークベンチ",
+                body: "ネイティブのコードエディタ、端末、Git diff、プロジェクト検索、450+ テーマをひとつのウィンドウに。",
+            },
+            {
+                title: "終了しても止まらない",
+                body: "アプリを閉じてもバックグラウンドコアがエージェント・端末・開発プロセスを動かし続け、開けば元のまま戻ります。",
+            },
+            {
+                title: "Computer Use",
+                nightly: true,
+                body: "オンデマンドの軽量 Rust ヘルパー（<code>desktop_drive</code>）がアクセシビリティ経由でデスクトップアプリを操作。フェイルクローズ承認付き。",
+            },
         ],
     },
     speed: {
@@ -148,21 +188,6 @@ export const ja: Copy = {
             { value: "~30 MB", label: "フルデスクトップアプリ" },
             { value: "10×", label: "Cursor より軽量" },
             { value: "$0", label: "ずっと無料 & MIT" },
-        ],
-        tabsLabel: "ワークベンチ",
-        tabs: [
-            {
-                label: "複数アカウント & ライブ上限",
-                caption: "個人・仕事・チームの各アカウント（Claude、Codex、Antigravity）の 5 時間枠と週間枠をリアルタイム監視し、壁に当たる前に作業を切り替えられます。",
-            },
-            {
-                label: "コネクタ & 本番承認ゲート",
-                caption: "GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck、データベースを自分のサインインのまま操作。本番書き込み前には明示的な承認ゲートが働きます。",
-            },
-            {
-                label: "インタラクティブ成果物 & Computer Use",
-                caption: 'エージェントがライブ HTML のレイテンシ計測画面や構成図、UI モックをタブ内に描画してピン留め・共有できます。<em class="nightly-inline">Nightly ビルド</em>ではオンデマンドの軽量 Rust ヘルパー（<code>desktop_drive</code>、DMG 容量増ゼロ）で macOS / Linux / Windows 横断のアクセシビリティ優先 Computer Use を提供します。',
-            },
         ],
     },
     get: {
@@ -193,7 +218,7 @@ export const ja: Copy = {
         entries: [
             {
                 question: "Sikemux をひとことで言うと？",
-                answer: "Claude Code、Codex、Antigravity などの AI コーディングエージェントを手持ちのサブスクリプションで並べて動かせる、無料・MIT ライセンスのネイティブ Rust デスクトップワークスペースです。内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリを備えています。",
+                answer: "Claude Code、Codex、Antigravity などの AI コーディングエージェントを手持ちのサブスクリプションで並べて動かせる、無料・MIT ライセンスのネイティブ Rust デスクトップワークスペースです。共通メモリ、内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリを備えています。",
             },
             {
                 question: "どのコーディングエージェントに対応していますか？",
@@ -214,7 +239,7 @@ export const ja: Copy = {
             },
             {
                 question: "Nightly ビルドと Stable の違いは？",
-                answer: "Stable は検証済みの全ワークスペース機能を配信します。Nightly に切り替えると、AES-256-GCM <strong>Vault</strong>（ブラインド入力 + 1Password <code>op://</code>）およびオンデマンドのネイティブ <strong>Computer Use（<code>desktop_drive</code>）</strong> を先行利用できます。",
+                answer: "Stable は検証済みの全ワークスペース機能（ハーネス横断の Playbook Rules・Decisions・Knowledge を含む）を配信します。Nightly に切り替えると、<strong>Playbook Dreaming</strong>、AES-256-GCM <strong>Vault</strong>（ブラインド入力 + 1Password <code>op://</code>）、オンデマンドのネイティブ <strong>Computer Use（<code>desktop_drive</code>）</strong> を先行利用できます。",
             },
         ],
     },

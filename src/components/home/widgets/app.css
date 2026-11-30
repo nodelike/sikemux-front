@@ -59,10 +59,10 @@
     --line: #24242b;
     --line-soft: #19191e;
     --accent: #a277ff;
-    --surface: #0f0f13;
-    --surface-sunken: #09090b;
-    --surface-raised: #1b1b1f;
-    --surface-overlay: #16161a;
+    --surface: #0b0b0d;
+    --surface-sunken: #060607;
+    --surface-raised: #131316;
+    --surface-overlay: #131316;
     --surface-composer: #131316;
     --surface-hover: rgba(231, 229, 239, 0.06);
     --surface-chosen: rgba(231, 229, 239, 0.09);
