@@ -1,18 +1,19 @@
 ---
-import { BREW_COMMAND, INSTALL_COMMAND } from "../../lib/release";
+import { BREW_COMMAND, INSTALL_COMMAND, SCOOP_COMMAND } from "../../lib/release";
 import { copyFor } from "../../i18n";
 
 const t = copyFor(Astro.currentLocale).install;
 
 const installs = [
     { id: "brew", command: BREW_COMMAND },
-    { id: "curl", command: INSTALL_COMMAND },
+    { id: "curl", command: INSTALL_COMMAND, system: "linux" },
+    { id: "scoop", command: SCOOP_COMMAND, system: "windows" },
 ];
 ---
 
 <div class="install" data-install data-copy-label={t.copy} data-copied-label={t.copied}>
     <div class="tabs" role="tablist" aria-label={t.tabs}>
-        {installs.map((install, index) => <button type="button" role="tab" aria-selected={index === 0 ? "true" : "false"} data-command={install.command}>{install.id}</button>)}
+        {installs.map((install, index) => <button type="button" role="tab" aria-selected={index === 0 ? "true" : "false"} data-command={install.command} data-system={install.system}>{install.id}</button>)}
         <button type="button" class="copy" aria-label={t.copyLabel}>{t.copy}</button>
     </div>
     <code class="mono">{installs[0].command}</code>
@@ -20,6 +21,8 @@ const installs = [
 </div>
 
 <script>
+    import { visitorPlatform } from "../../lib/download";
+
     for (const box of document.querySelectorAll<HTMLElement>("[data-install]")) {
         const code = box.querySelector("code")!;
         const tabs = [...box.querySelectorAll<HTMLButtonElement>("[data-command]")];
@@ -29,6 +32,7 @@ const installs = [
                 code.textContent = tab.dataset.command!;
             });
         }
+        tabs.find((tab) => tab.dataset.system === visitorPlatform())?.click();
         const copy = box.querySelector<HTMLButtonElement>(".copy")!;
         copy.addEventListener("click", async () => {
             await navigator.clipboard.writeText(code.textContent ?? "");

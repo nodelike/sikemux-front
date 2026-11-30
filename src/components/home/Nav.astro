@@ -1,6 +1,7 @@
 ---
 import { REPO_URL, type Release } from "../../lib/release";
 import { LANGUAGES, copyFor } from "../../i18n";
+import { downloadLink } from "../../lib/download";
 
 interface Props {
     release: Release;
@@ -37,7 +38,7 @@ const others = LANGUAGES.filter((language) => language.lang !== lang);
                 <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                 <svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
             </button>
-            <a class="btn solid small" href={release.dmgUrl} data-release-dmg>{t.download}</a>
+            <a class="btn solid small" {...downloadLink(release)}>{t.download}</a>
             <button class="menu" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label={t.menu}>
                 <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
             </button>

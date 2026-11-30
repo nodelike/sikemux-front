@@ -7,7 +7,7 @@ export const en = {
         description:
             "Own your software factory. Agents build and ship. You make the calls. A free, MIT native app that runs Claude Code and Codex on Mac, Windows and Linux.",
         featureList: [
-            "Runs Claude Code, Codex, OpenCode, Hermes, Grok, OMP and Pi with your own plan",
+            "Runs Claude Code, Codex, Antigravity, OpenCode, Hermes, Grok, OMP and Pi with your own plan",
             "A real browser tab for each agent",
             "Agents test iOS apps in a live Simulator",
             "Code editor, terminals and Git review in one window",
@@ -15,6 +15,7 @@ export const en = {
             "Jira, databases, AWS, Rundeck, SigNoz and Bruno views",
             "Terminals and agents keep running after the app quits",
             "Answer agents from the MacBook notch or the phone app",
+            "A Vault that fills logins, API keys and cards into pages without the agent seeing them (nightly builds)",
         ],
         shareAlt: "Sikemux: own your software factory. Agents build and ship, you make the calls. The app's agent rail showing Claude, Codex and Antigravity working side by side over a daylight painting.",
         operatingSystem: "macOS 11 or later, Linux, Windows 10 or later",
@@ -33,6 +34,13 @@ export const en = {
         menu: "Menu",
         languages: "Language",
     },
+    download: {
+        mac: "Download for Mac",
+        windows: "Download for Windows",
+        linux: "Download for Linux",
+        iphone: "Download on the App Store",
+        android: "Get the Android app",
+    },
     install: {
         tabs: "Install with",
         copy: "Copy",
@@ -43,14 +51,13 @@ export const en = {
         title: { first: "Own your", chip: "software factory." },
         tag: "Open-source agentic infrastructure · MIT",
         lede: "Agents build and ship. You make the calls. A chief staffs coding agents across your hosts and phone, with shared rules, review and release gates.",
-        download: "Download for Mac",
         star: "Star",
         aboutSize: "about 30 MB",
         systems: "Apple Silicon Mac, Windows and Linux",
         free: "free, MIT",
         shot: "Sikemux with Claude Code fixing a checkout bug, its browser tab open on the shop's cart page and the project's other agents listed on the right",
         points: {
-            plans: { title: "Your subscriptions.", body: "Claude Code, Codex and five more, on the subscriptions you already have." },
+            plans: { title: "Your subscriptions.", body: "Claude Code, Codex and six more, on the subscriptions you already have." },
             native: { title: "Native, not Electron.", body: (size: string) => `Drawn on the GPU. The whole app downloads at ${size}.` },
             talk: { title: "Agents that talk.", body: "They message each other, hand off work and ask only what's yours to decide." },
             anywhere: { title: "Answer from anywhere.", body: "The MacBook notch asks for you. Away from the desk, your phone does." },
@@ -185,7 +192,7 @@ export const en = {
             },
             {
                 question: "Which agents does it work with?",
-                answer: `<a href="/agents/claude-code">Claude Code</a>, <a href="/agents/codex">Codex</a>, <a href="/agents/hermes">Hermes</a>, <a href="/agents/pi">Pi</a>, <a href="/agents/opencode">OpenCode</a>, <a href="/agents/omp">OMP</a> and <a href="/agents/grok">Grok</a>. Install one the usual way and sign in, and Sikemux finds it and starts it with your own login.`,
+                answer: `<a href="/agents/claude-code">Claude Code</a>, <a href="/agents/codex">Codex</a>, <a href="/agents/antigravity">Antigravity</a>, <a href="/agents/hermes">Hermes</a>, <a href="/agents/pi">Pi</a>, <a href="/agents/opencode">OpenCode</a>, <a href="/agents/omp">OMP</a> and <a href="/agents/grok">Grok</a>. Install one the usual way and sign in, and Sikemux finds it and starts it with your own login.`,
             },
             {
                 question: "Does Sikemux send my code to a model?",
@@ -210,7 +217,6 @@ export const en = {
     closing: {
         title: { lead: "Bring your agents.", chip: "Keep your plans." },
         body: "Sikemux runs the agents you already pay for and gives them the rest of your tools, on a Mac, a Windows PC or a Linux box.",
-        download: "Download for Mac",
         all: "All downloads",
     },
     footer: {

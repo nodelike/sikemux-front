@@ -9,7 +9,7 @@ export const zh: Copy = {
         description:
             "你自己的软件工厂。智能体开发并交付，你来拍板。Sikemux 是免费、MIT 开源的 Mac、Windows 与 Linux 原生应用，用你自己的订阅运行 Claude Code、Codex 等编程智能体。",
         featureList: [
-            "用你自己的订阅运行 Claude Code、Codex、OpenCode、Hermes、Grok、OMP 和 Pi",
+            "用你自己的订阅运行 Claude Code、Codex、Antigravity、OpenCode、Hermes、Grok、OMP 和 Pi",
             "每个智能体都有一个真正的浏览器标签页",
             "智能体在实时的模拟器里测试 iOS 应用",
             "代码编辑器、终端和 Git 审阅都在一个窗口里",
@@ -17,6 +17,7 @@ export const zh: Copy = {
             "Jira、数据库、AWS、Rundeck、SigNoz 和 Bruno 视图",
             "退出应用后，终端和智能体继续运行",
             "在 MacBook 刘海或手机应用上回复智能体",
+            "保险库把登录信息、API 密钥和银行卡填进网页，智能体看不到内容（目前仅限 nightly 版本）",
         ],
         shareAlt: "Sikemux：你自己的软件工厂。智能体开发并交付，你来拍板。应用的智能体侧栏展示 Claude、Codex 和 Antigravity 并行协作，背景为日光画作。",
         operatingSystem: "macOS 11 及以上，Linux，Windows 10 及以上",
@@ -35,6 +36,13 @@ export const zh: Copy = {
         menu: "菜单",
         languages: "语言",
     },
+    download: {
+        mac: "下载 Mac 版",
+        windows: "下载 Windows 版",
+        linux: "下载 Linux 版",
+        iphone: "从 App Store 下载",
+        android: "获取 Android 应用",
+    },
     install: {
         tabs: "安装方式",
         copy: "复制",
@@ -45,14 +53,13 @@ export const zh: Copy = {
         title: { first: "你自己的", chip: "软件工厂。" },
         tag: "开源智能体基础设施 · MIT",
         lede: "智能体开发并交付，你来拍板。项目 Chief 把活派给你各台主机上的编程智能体，你在手机上也能跟进；规则共用，审阅和发布都有把关。",
-        download: "下载 Mac 版",
         star: "点个 Star",
         aboutSize: "约 30 MB",
         systems: "Apple Silicon Mac、Windows 与 Linux",
         free: "免费，MIT 开源",
         shot: "Sikemux 窗口：Claude Code 正在修复购物车页面的问题，右侧是它的浏览器标签页和项目里的其他智能体",
         points: {
-            plans: { title: "用你已有的订阅。", body: "Claude Code、Codex 等七款编程智能体，直接用你已经在付费的订阅。" },
+            plans: { title: "用你已有的订阅。", body: "Claude Code、Codex 等八款编程智能体，直接用你已经在付费的订阅。" },
             native: { title: "原生应用，不是 Electron。", body: (size: string) => `界面由 GPU 绘制，整个应用下载只有 ${size}。` },
             talk: { title: "智能体之间会沟通。", body: "它们互相发消息、交接任务，只把该由你拍板的事拿来问你。" },
             anywhere: { title: "人不在电脑前也能回复。", body: "MacBook 的刘海会提醒你；离开桌子，手机接着提醒。" },
@@ -187,7 +194,7 @@ export const zh: Copy = {
             },
             {
                 question: "支持哪些智能体？",
-                answer: `<a href="/agents/claude-code">Claude Code</a>、<a href="/agents/codex">Codex</a>、<a href="/agents/hermes">Hermes</a>、<a href="/agents/pi">Pi</a>、<a href="/agents/opencode">OpenCode</a>、<a href="/agents/omp">OMP</a> 和 <a href="/agents/grok">Grok</a>。照常安装并登录，Sikemux 会找到它，用你自己的账号启动。`,
+                answer: `<a href="/agents/claude-code">Claude Code</a>、<a href="/agents/codex">Codex</a>、<a href="/agents/antigravity">Antigravity</a>、<a href="/agents/hermes">Hermes</a>、<a href="/agents/pi">Pi</a>、<a href="/agents/opencode">OpenCode</a>、<a href="/agents/omp">OMP</a> 和 <a href="/agents/grok">Grok</a>。照常安装并登录，Sikemux 会找到它，用你自己的账号启动。`,
             },
             {
                 question: "Sikemux 会把我的代码发给模型吗？",
@@ -216,7 +223,6 @@ export const zh: Copy = {
     closing: {
         title: { lead: "带上你的智能体。", chip: "留着你的订阅。" },
         body: "Sikemux 运行你已经在付费的智能体，再把你的其他工具交给它们，在 Mac、Windows 或 Linux 上都行。",
-        download: "下载 Mac 版",
         all: "全部下载",
     },
     footer: {

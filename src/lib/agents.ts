@@ -1,4 +1,4 @@
-export type AgentIconId = "claude" | "codex" | "hermes" | "pi" | "opencode" | "omp" | "grok";
+export type AgentIconId = "claude" | "codex" | "antigravity" | "hermes" | "pi" | "opencode" | "omp" | "grok";
 
 export interface AgentPage {
     slug: string;
@@ -12,7 +12,7 @@ export interface AgentPage {
     plan: string;
     runs: string;
     chat: boolean;
-    accounts: boolean;
+    accounts: "rotate" | "by hand" | false;
 }
 
 export const AGENTS: AgentPage[] = [
@@ -28,7 +28,7 @@ export const AGENTS: AgentPage[] = [
         plan: "your Claude subscription or an Anthropic Console key",
         runs: "A Claude chat speaks Claude Code's own stream-json control protocol, the one Anthropic's Agent SDK uses with the claude binary. Replies, tool calls and thinking stream into the chat, Sikemux answers its permission questions, and you can steer it mid-reply. Switch to TUI to run claude in a terminal with everything its own interface offers.",
         chat: true,
-        accounts: true,
+        accounts: "rotate",
     },
     {
         slug: "codex",
@@ -42,7 +42,21 @@ export const AGENTS: AgentPage[] = [
         plan: "your ChatGPT plan or an OpenAI API key",
         runs: "A Codex chat talks to codex app-server, Codex's own JSON-RPC server, so every message, command, file change and plan shows up in the chat as it happens. Sikemux also finds the copy of Codex inside the ChatGPT app. Switch to TUI for Codex's terminal interface.",
         chat: true,
-        accounts: true,
+        accounts: "rotate",
+    },
+    {
+        slug: "antigravity",
+        icon: "antigravity",
+        name: "Antigravity",
+        maker: "Google",
+        color: "var(--brand-antigravity)",
+        command: "agy",
+        install: "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+        signIn: "agy acp --login",
+        plan: "your Google account or a Google AI Studio key",
+        runs: "A chat runs agy acp, the Agent Client Protocol. Tool calls fold like other agents', subagents show as cards with their own work, and a message you send while agy works steers the running turn. Antigravity's 5-hour and weekly limits show in the rail. Switch to TUI for agy's own terminal interface.",
+        chat: true,
+        accounts: "by hand",
     },
     {
         slug: "opencode",

@@ -1,15 +1,23 @@
 import { ANDROID, APPLE, LINUX, WINDOWS, type Mark } from "./marks";
-import { APP_STORE_URL } from "./release";
+import { APP_STORE_URL, type Release } from "./release";
+import type { Copy } from "../i18n/en";
 
-type Platform = "mac" | "linux" | "windows" | "iphone" | "android";
+type Platform = keyof Copy["download"];
 
 interface Offer {
     mark: Mark;
-    label: string;
     href: string;
 }
 
-function visitorPlatform(): Platform {
+export const downloadLink = (release: Release) => ({
+    href: release.dmgUrl,
+    "data-download": true,
+    "data-dmg": release.dmgUrl,
+    "data-appimage": release.appImageUrl,
+    "data-exe": release.exeUrl,
+});
+
+export function visitorPlatform(): Platform {
     const agent = navigator.userAgent;
     if (/android/i.test(agent)) return "android";
     if (/iphone|ipad|ipod/i.test(agent)) return "iphone";
@@ -23,15 +31,15 @@ function visitorPlatform(): Platform {
 function offerFor(platform: Platform, link: HTMLAnchorElement): Offer {
     switch (platform) {
         case "mac":
-            return { mark: APPLE, label: "Download for Mac", href: link.dataset.dmg ?? link.href };
+            return { mark: APPLE, href: link.dataset.dmg ?? link.href };
         case "linux":
-            return { mark: LINUX, label: "Download for Linux", href: link.dataset.appimage ?? link.href };
+            return { mark: LINUX, href: link.dataset.appimage ?? link.href };
         case "iphone":
-            return { mark: APPLE, label: "Download on the App Store", href: APP_STORE_URL };
+            return { mark: APPLE, href: APP_STORE_URL };
         case "android":
-            return { mark: ANDROID, label: "Get the Android app", href: "/phone" };
+            return { mark: ANDROID, href: "/phone" };
         case "windows":
-            return { mark: WINDOWS, label: "Download for Windows", href: link.dataset.exe ?? link.href };
+            return { mark: WINDOWS, href: link.dataset.exe ?? link.href };
     }
 }
 
@@ -42,7 +50,7 @@ export function pointDownloads() {
         link.href = offer.href;
         link.dataset.platform = platform;
         const label = link.querySelector("span");
-        if (label) label.textContent = offer.label;
+        if (label) label.textContent = (JSON.parse(link.dataset.labels!) as Copy["download"])[platform];
         const icon = link.querySelector("svg");
         if (!icon) continue;
         icon.setAttribute("viewBox", offer.mark.viewBox);

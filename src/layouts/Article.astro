@@ -1,5 +1,6 @@
 ---
 import Site from "./Site.astro";
+import DownloadButton from "../components/DownloadButton.astro";
 import { INSTALL_COMMAND, REPO_URL, formatSize, latestRelease } from "../lib/release";
 
 interface Crumb {
@@ -52,7 +53,7 @@ const breadcrumbs = {
             <div class="side">
                 <p>Free for Apple Silicon Macs on macOS 11 or later, Windows 10 or later and Linux on x86_64 and arm64{release.dmgBytes !== null && <>, <span data-release-size>{formatSize(release.dmgBytes)}</span> to download on a Mac</>}.</p>
                 <div class="actions">
-                    <a class="btn solid" href={release.dmgUrl} data-release-dmg>Download for Mac</a>
+                    <DownloadButton release={release} />
                     <a class="btn" href={REPO_URL}>Star on GitHub</a>
                 </div>
                 <code class="mono">{INSTALL_COMMAND}</code>
@@ -185,16 +186,16 @@ const breadcrumbs = {
         flex-wrap: wrap;
         gap: 10px;
     }
-    .cta .btn {
+    .cta :global(.btn) {
         border-color: #120d1c;
         color: #120d1c;
     }
-    .cta .btn:hover,
-    .cta .btn.solid {
+    .cta :global(.btn:hover),
+    .cta :global(.btn.solid) {
         background: #120d1c;
         color: #f4f3f7;
     }
-    .cta .btn.solid::after {
+    .cta :global(.btn.solid::after) {
         background: #120d1c;
     }
     .cta code {

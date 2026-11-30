@@ -7,6 +7,7 @@ import dayTall from "../../assets/hero/day-tall.jpg";
 import night from "../../assets/hero/night.jpg";
 import nightTall from "../../assets/hero/night-tall.jpg";
 import Install from "./Install.astro";
+import DownloadButton from "../DownloadButton.astro";
 import Icon from "../Icon.astro";
 import { REPO_URL, formatSize, type Release } from "../../lib/release";
 import { copyFor } from "../../i18n";
@@ -18,6 +19,8 @@ interface Props {
 const { release } = Astro.props;
 const t = copyFor(Astro.currentLocale).hero;
 const size = release.dmgBytes === null ? t.aboutSize : formatSize(release.dmgBytes);
+const windowsBytes = release.builds.find((build) => build.suffix === "_x64-setup.exe")?.bytes;
+const windowsSize = windowsBytes ? formatSize(windowsBytes) : t.aboutSize;
 const points = [
     { icon: "M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20", ...t.points.plans },
     { icon: "M13 2 3 14h9l-1 8 10-12h-9z", title: t.points.native.title, body: t.points.native.body(size) },
@@ -52,13 +55,10 @@ const skies = [
                 <p class="lede">{t.lede}</p>
                 <div class="row">
                     <Install />
-                    <a class="btn solid" href={release.dmgUrl} data-release-dmg>
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"></path></svg>
-                        {t.download}
-                    </a>
+                    <DownloadButton release={release} />
                     <a class="btn ghost" href={REPO_URL}><Icon name="github" size={18} />{t.star}</a>
                 </div>
-                <p class="fine mono"><span>{t.systems}</span><span class="sep"> · </span><span><span data-release-size>{size}</span> · {t.free}</span></p>
+                <p class="fine mono"><span>{t.systems}</span><span class="sep"> · </span><span><span class="mac-size"><span data-release-size>{size}</span> · </span><span class="windows-size"><span data-release-build-size="_x64-setup.exe">{windowsSize}</span> · </span>{t.free}</span></p>
             </div>
             <figure class="shot window">
                 <Image src={hero} alt={t.shot} widths={[828, 1560, 2340, 3120]} sizes="(min-width: 1000px) 50vw, 100vw" format="avif" quality={72} loading="eager" />
@@ -179,6 +179,13 @@ const skies = [
     }
     .fine span {
         white-space: nowrap;
+    }
+    .windows-size,
+    .hero:has(:global([data-platform]:not([data-platform="mac"]))) .mac-size {
+        display: none;
+    }
+    .hero:has(:global([data-platform="windows"])) .windows-size {
+        display: inline;
     }
 
     .points {

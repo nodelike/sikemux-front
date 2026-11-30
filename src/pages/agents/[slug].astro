@@ -40,8 +40,10 @@ const description = `Run ${agent.name} ${where} in Sikemux, the software factory
         {
             agent.accounts && (
                 <p>
-                    Keep a personal and a work {agent.name} account side by side, see how much of each plan is left in the rail, and let a chat
-                    move on to your next account when one hits its limit, if you turn that on.
+                    Keep a personal and a work {agent.name} account side by side, see how much of each plan is left in the rail, and{" "}
+                    {agent.accounts === "rotate"
+                        ? "let a chat move on to your next account when one hits its limit, if you turn that on."
+                        : "pick the account for each chat. On Windows it keeps one account."}
                 </p>
             )
         }

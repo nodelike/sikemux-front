@@ -9,7 +9,7 @@ export const ja: Copy = {
         description:
             "自前のソフトウェア工場。作って届けるのはエージェント、決めるのはあなた。Sikemux は Mac、Windows、Linux で Claude Code や Codex を手持ちのプランのまま動かせる、無料・MIT ライセンスのネイティブアプリです。",
         featureList: [
-            "Claude Code、Codex、OpenCode、Hermes、Grok、OMP、Pi を手持ちのプランで実行",
+            "Claude Code、Codex、Antigravity、OpenCode、Hermes、Grok、OMP、Pi を手持ちのプランで実行",
             "エージェントごとに本物のブラウザタブ",
             "エージェントがライブのシミュレーターで iOS アプリをテスト",
             "コードエディタ、ターミナル、Git レビューをひとつのウィンドウに",
@@ -17,6 +17,7 @@ export const ja: Copy = {
             "Jira、データベース、AWS、Rundeck、SigNoz、Bruno のビュー",
             "アプリを終了してもターミナルとエージェントは動き続ける",
             "MacBook のノッチやスマホアプリからエージェントに返事",
+            "Vault がログイン情報、API キー、カードをページに入力。エージェントには中身が見えない（現在は nightly 版のみ）",
         ],
         shareAlt: "Sikemux：自前のソフトウェア工場。作って届けるのはエージェント、決めるのはあなた。Claude、Codex、Antigravity が並んで動くエージェント一覧と昼の風景画。",
         operatingSystem: "macOS 11 以降、Linux、Windows 10 以降",
@@ -35,6 +36,13 @@ export const ja: Copy = {
         menu: "メニュー",
         languages: "言語",
     },
+    download: {
+        mac: "Mac 版をダウンロード",
+        windows: "Windows 版をダウンロード",
+        linux: "Linux 版をダウンロード",
+        iphone: "App Store からダウンロード",
+        android: "Android アプリを入手",
+    },
     install: {
         tabs: "インストール方法",
         copy: "コピー",
@@ -45,14 +53,13 @@ export const ja: Copy = {
         title: { first: "自前の", chip: "ソフトウェア工場。" },
         tag: "オープンソースのエージェント基盤 · MIT",
         lede: "作って届けるのはエージェント、決めるのはあなた。チーフが各ホストのエージェントに仕事を振り、スマホからも追えます。共通ルール、レビュー、リリース前の確認つき。",
-        download: "Mac 版をダウンロード",
         star: "Star する",
         aboutSize: "約 30 MB",
         systems: "Apple Silicon Mac、Windows、Linux",
         free: "無料・MIT",
         shot: "Sikemux で Claude Code がチェックアウトのバグを直している画面。ショップのカートページを開いたブラウザタブと、右側にプロジェクトのほかのエージェントが並ぶ",
         points: {
-            plans: { title: "手持ちのサブスクで。", body: "Claude Code、Codex ほか 5 つのエージェントを、すでに契約しているサブスクリプションで。" },
+            plans: { title: "手持ちのサブスクで。", body: "Claude Code、Codex ほか 6 つのエージェントを、すでに契約しているサブスクリプションで。" },
             native: { title: "Electron ではなくネイティブ。", body: (size: string) => `GPU で描画。アプリ全体のダウンロードは ${size} です。` },
             talk: { title: "エージェント同士が話す。", body: "互いにメッセージを送り、作業を引き継ぎ、あなたが決めるべきことだけを聞いてきます。" },
             anywhere: { title: "どこからでも返事。", body: "MacBook のノッチが代わりに聞いてくれます。席を離れたらスマホが。" },
@@ -187,7 +194,7 @@ export const ja: Copy = {
             },
             {
                 question: "どのエージェントで使えますか？",
-                answer: `<a href="/agents/claude-code">Claude Code</a>、<a href="/agents/codex">Codex</a>、<a href="/agents/hermes">Hermes</a>、<a href="/agents/pi">Pi</a>、<a href="/agents/opencode">OpenCode</a>、<a href="/agents/omp">OMP</a>、<a href="/agents/grok">Grok</a> です。いつもどおりインストールしてサインインすれば、Sikemux が見つけてあなたのログインで起動します。`,
+                answer: `<a href="/agents/claude-code">Claude Code</a>、<a href="/agents/codex">Codex</a>、<a href="/agents/antigravity">Antigravity</a>、<a href="/agents/hermes">Hermes</a>、<a href="/agents/pi">Pi</a>、<a href="/agents/opencode">OpenCode</a>、<a href="/agents/omp">OMP</a>、<a href="/agents/grok">Grok</a> です。いつもどおりインストールしてサインインすれば、Sikemux が見つけてあなたのログインで起動します。`,
             },
             {
                 question: "Sikemux は私のコードをモデルに送りますか？",
@@ -212,7 +219,6 @@ export const ja: Copy = {
     closing: {
         title: { lead: "エージェントはそのまま。", chip: "プランもそのまま。" },
         body: "Sikemux は、すでに払っているエージェントを動かし、ほかのツールもまとめて渡します。Mac でも、Windows PC でも、Linux マシンでも。",
-        download: "Mac 版をダウンロード",
         all: "すべてのダウンロード",
     },
     footer: {

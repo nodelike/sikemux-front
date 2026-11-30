@@ -1,8 +1,8 @@
 ---
 import Install from "./Install.astro";
+import DownloadButton from "../DownloadButton.astro";
 import Backdrop from "./Backdrop.astro";
 import Icon from "../Icon.astro";
-import { APPLE } from "../../lib/marks";
 import { REPO_URL, type Release } from "../../lib/release";
 import tableDay from "../../assets/art/table-day.jpg";
 import tableNight from "../../assets/art/table-night.jpg";
@@ -22,10 +22,7 @@ const { closing: t, hero } = copyFor(Astro.currentLocale);
         <h2>{t.title.lead}<br /><span class="chip">{t.title.chip}</span></h2>
         <p>{t.body}</p>
         <div class="actions">
-            <a class="btn solid" href={release.dmgUrl} data-release-dmg>
-                <svg viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true"><path d={APPLE.path}></path></svg>
-                {t.download}
-            </a>
+            <DownloadButton release={release} />
             <a class="btn ghost" href="#download">{t.all}</a>
             <a class="btn ghost" href={REPO_URL}><Icon name="github" size={18} />{hero.star}</a>
         </div>

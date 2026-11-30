@@ -293,6 +293,11 @@ const beats = Array.from({ length: places.length * AGENTS.length }, (_, turn) =>
             font-size: 9.5px;
         }
     }
+    @media (max-width: 520px) {
+        .agents li:nth-child(even) .name {
+            translate: 0 1.8em;
+        }
+    }
     @media (max-width: 420px) {
         .hub :global(.map) {
             --pin-size: 38px;

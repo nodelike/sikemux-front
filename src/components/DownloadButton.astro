@@ -1,0 +1,18 @@
+---
+import { copyFor } from "../i18n";
+import { downloadLink } from "../lib/download";
+import { APPLE } from "../lib/marks";
+import type { Release } from "../lib/release";
+
+interface Props {
+    release: Release;
+}
+
+const { release } = Astro.props;
+const labels = copyFor(Astro.currentLocale).download;
+---
+
+<a class="btn solid" {...downloadLink(release)} data-labels={JSON.stringify(labels)}>
+    <svg viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true"><path d={APPLE.path}></path></svg>
+    <span>{labels.mac}</span>
+</a>

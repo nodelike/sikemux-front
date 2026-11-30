@@ -18,11 +18,11 @@
         }
     }
 
+    pointDownloads();
     freshRelease().then((github) => {
         if (github === null) return;
         const release = toRelease(github);
         for (const node of document.querySelectorAll("[data-release-version]")) node.textContent = release.version;
-        for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-release-dmg]")) link.href = release.dmgUrl;
         for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-download]")) {
             link.dataset.dmg = release.dmgUrl;
             link.dataset.appimage = release.appImageUrl;

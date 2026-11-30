@@ -1,6 +1,8 @@
 ---
+import type { AgentIconId } from "../lib/agents";
+
 interface Props {
-    agent: "claude" | "codex" | "hermes" | "pi" | "opencode" | "omp" | "grok";
+    agent: AgentIconId;
     size?: number;
 }
 const { agent, size = 20 } = Astro.props;
@@ -12,6 +14,7 @@ const { agent, size = 20 } = Astro.props;
     </svg>
 )}
 {agent === "codex" && <img src="/codex.svg" width={size} height={size} alt="" aria-hidden="true" />}
+{agent === "antigravity" && <img src="/antigravity.svg" width={size} height={size} alt="" aria-hidden="true" />}
 {agent === "hermes" && (
     <svg width={size} height={size} viewBox="-4 -4 32 32" fill="currentColor" aria-hidden="true">
         <g fill-rule="evenodd">
