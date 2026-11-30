@@ -256,6 +256,7 @@ export const ja: Copy = {
         help: "リソース",
         company: "法務・運営",
         phone: "スマホアプリ",
+        themes: "テーマエディタ",
         brand: "ブランド",
         privacy: "プライバシー",
         terms: "利用規約",

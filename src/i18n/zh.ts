@@ -256,6 +256,7 @@ export const zh: Copy = {
         help: "资源",
         company: "法律与公司",
         phone: "手机应用",
+        themes: "主题编辑器",
         brand: "品牌",
         privacy: "隐私",
         terms: "条款",

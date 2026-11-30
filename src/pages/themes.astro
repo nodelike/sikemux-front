@@ -1,0 +1,1325 @@
+---
+import Obsidian from "../layouts/Obsidian.astro";
+import "../styles/themes.css";
+
+const title = "Theme Editor · Sikemux";
+const description =
+    "Customize every Sikemux interface, editor, syntax, and terminal colour with live contrast checks, shareable links, JSON export, and one-click Open in Sikemux.";
+---
+
+<Obsidian title={title} description={description}>
+    <div class="te-root" id="te-root">
+        <div class="ed" id="te-ed"></div>
+    </div>
+
+    <div id="picker" class="pop" hidden>
+        <div class="pk-h"><b></b><code></code></div>
+        <div class="pk-sv"><i></i></div>
+        <input type="range" class="pk-hue" min="0" max="360" step="1" aria-label="Hue" />
+        <input type="range" class="pk-al" min="0" max="100" step="1" aria-label="Opacity" />
+        <div class="pk-r"><input class="pk-hex" spellcheck="false" aria-label="Colour value" /></div>
+        <div class="pk-cr"><i></i><span></span><b></b></div>
+        <div class="pk-pal"></div>
+        <div class="pk-f">
+            <button type="button" data-pk="reset"></button>
+            <button type="button" data-pk="done">Done</button>
+        </div>
+    </div>
+    <div id="menu" class="pop" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        import curatedData from "../data/curated-themes.json";
+        import {
+            ALL_TOKENS,
+            BACKDROP_DEFAULTS,
+            DERIVED_TOKENS,
+            INSPECTOR_TABS,
+            MAX_NAME_CHARS,
+            MIN_INK_CONTRAST,
+            STYLE_DEFAULTS,
+            STYLE_SLIDERS,
+            TOKEN_ORDER,
+            backdropDiff,
+            buildThemePayload,
+            clampStyle,
+            contrastRatio,
+            cssVar,
+            decodeBase64UrlUtf8,
+            encodeBase64UrlUtf8,
+            formatColor,
+            fromHsv,
+            isValidColor,
+            luminance,
+            nameOf,
+            parseColor,
+            parseGhosttyTheme,
+            sameColor,
+            slugify,
+            styleDiff,
+            toHsv,
+            validateThemeForApp,
+            type BackdropCoverage,
+            type BackdropKind,
+            type ColorGroup,
+            type StyleSliderKey,
+            type Theme,
+            type ThemeColors,
+            type ThemeStyle,
+        } from "../lib/theme-editor";
+
+        const THEMES = curatedData as Theme[];
+
+        const ICON: Record<string, string> = {
+            folder: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+            code: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>',
+            terminal: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>',
+            agents: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>',
+            git: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>',
+            search: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',
+            book: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>',
+            file: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></svg>',
+            chevron: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+            "chevron-down": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(90 12 12)"><path d="m9 18 6-6-6-6"/></g></svg>',
+            "external-link": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+            copy: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+            download: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>',
+            upload: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>',
+            link: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+            undo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>',
+            check: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+            plus: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+            "bolt-fill": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>',
+            claude: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 32 32" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
+            close: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+            pointer: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg>',
+            laptop: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>',
+            hourglass: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>',
+            "circle-moving": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>',
+            "circle-x": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+            mic: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>',
+            camera: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',
+            stack: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>',
+            "arrow-up": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>',
+        };
+
+        const MARK =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 24 265 265"><g fill="#a277ff"><polygon points="257,72 331,29 331,114"/><polygon points="98,199 172,241 98,284"/><path d="M108 54 C100 72, 96 90, 98 104 C100 119, 106 133, 121 144 C129 151, 139 158, 151 164 L286 223 C297 228, 306 236, 313 245 C317 250, 320 255, 321 259 C327 246, 331 229, 331 209 C330 201, 328 194, 324 189 C319 181, 314 175, 308 169 C300 162, 290 155, 278 149 L143 90 C137 87, 132 84, 128 80 C122 76, 117 71, 108 54 Z"/></g></svg>';
+
+        const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+        const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+        const ic = (n: string, s = 14, c = "") => `<span class="ic ${c}" style="--s:${s}px">${ICON[n] || ""}</span>`;
+        const esc = (s: string) =>
+            String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] || c));
+
+        const rootEl = $("#te-root")!;
+        const edEl = $("#te-ed")!;
+        const pk = $("#picker")!;
+        const menu = $("#menu")!;
+        const toastEl = $("#toast")!;
+
+        interface EditorState {
+            base: string;
+            baseSnap: ThemeColors;
+            baseName: string;
+            name: string;
+            t: ThemeColors;
+            style: ThemeStyle;
+            bd: { kind: BackdropKind; strength: number; coverage: BackdropCoverage };
+            pin: Set<string>;
+            inspect: boolean;
+            json: boolean;
+            fromHash: boolean;
+        }
+
+        const defaultTheme = THEMES.find((t) => t.id === "aura-noir") ?? THEMES[0];
+        const cloneColors = (t: ThemeColors): ThemeColors =>
+            JSON.parse(JSON.stringify({ chrome: t.chrome, editor: t.editor, highlight: t.highlight, terminal: t.terminal }));
+
+        const S: EditorState = {
+            base: defaultTheme.id,
+            baseSnap: cloneColors(defaultTheme),
+            baseName: defaultTheme.name,
+            name: defaultTheme.name,
+            t: cloneColors(defaultTheme),
+            style: { ...STYLE_DEFAULTS },
+            bd: { ...BACKDROP_DEFAULTS },
+            pin: new Set(),
+            inspect: true,
+            json: false,
+            fromHash: false,
+        };
+
+        const U: string[] = [];
+        const R: string[] = [];
+
+        const getTok = (path: string): string => {
+            const [g, k] = path.split(".") as [ColorGroup, string];
+            return (S.t[g] as unknown as Record<string, string>)[k];
+        };
+
+        const baseGet = (path: string): string => {
+            const [g, k] = path.split(".") as [ColorGroup, string];
+            return (S.baseSnap[g] as unknown as Record<string, string>)[k];
+        };
+
+        const isChanged = (path: string) => !sameColor(getTok(path), baseGet(path));
+        const snap = () =>
+            JSON.stringify({
+                base: S.base,
+                baseSnap: S.baseSnap,
+                baseName: S.baseName,
+                name: S.name,
+                t: S.t,
+                style: S.style,
+                bd: S.bd,
+                pin: [...S.pin],
+                fromHash: S.fromHash,
+            });
+
+        function pushUndo() {
+            U.push(snap());
+            if (U.length > 100) U.shift();
+            R.length = 0;
+        }
+
+        function restoreSnap(j: string) {
+            const o = JSON.parse(j);
+            S.base = o.base;
+            S.baseSnap = o.baseSnap;
+            S.baseName = o.baseName;
+            S.name = o.name;
+            S.t = o.t;
+            S.style = clampStyle(o.style);
+            S.bd = o.bd;
+            S.pin = new Set(o.pin);
+            S.fromHash = Boolean(o.fromHash);
+            apply();
+        }
+
+        function loadPreset(id: string, skipHistory = false) {
+            const theme = THEMES.find((t) => t.id === id);
+            if (!theme) return false;
+            if (!skipHistory) pushUndo();
+            S.base = theme.id;
+            S.baseSnap = cloneColors(theme);
+            S.baseName = theme.name;
+            S.name = theme.name;
+            S.t = cloneColors(theme);
+            S.style = { ...STYLE_DEFAULTS };
+            S.bd = { ...BACKDROP_DEFAULTS };
+            S.pin = new Set();
+            S.fromHash = false;
+            apply();
+            return true;
+        }
+
+        function loadExternalTheme(incoming: Partial<Theme> & { base?: string }, skipHistory = false): boolean {
+            let base = THEMES.find((t) => t.id === incoming.base || t.id === incoming.id) ?? defaultTheme;
+            const merged = cloneColors(base);
+            for (const g of Object.keys(TOKEN_ORDER) as ColorGroup[]) {
+                const src = incoming[g] as Record<string, unknown> | undefined;
+                if (!src) continue;
+                for (const k of TOKEN_ORDER[g]) {
+                    const val = src[k];
+                    if (typeof val === "string" && isValidColor(val)) {
+                        (merged[g] as unknown as Record<string, string>)[k] = val.trim();
+                    }
+                }
+            }
+            if (!skipHistory) pushUndo();
+            const exactCurated = THEMES.find((t) => t.id === incoming.base || t.id === incoming.id);
+            S.base = exactCurated ? exactCurated.id : "custom";
+            S.baseSnap = exactCurated ? cloneColors(exactCurated) : cloneColors(merged);
+            S.baseName = exactCurated ? exactCurated.name : (incoming.name?.trim() || "Custom");
+            S.name = (incoming.name?.trim() || base.name).slice(0, MAX_NAME_CHARS);
+            S.t = merged;
+            S.style = clampStyle(incoming.style ?? {});
+            const bd = incoming.backdrop;
+            S.bd = {
+                kind: bd?.kind && ["grain", "gradient", "stars", "grid"].includes(bd.kind) ? bd.kind : BACKDROP_DEFAULTS.kind,
+                strength: typeof bd?.strength === "number" && Number.isFinite(bd.strength) ? Math.min(2, Math.max(0, bd.strength)) : BACKDROP_DEFAULTS.strength,
+                coverage: bd?.coverage === "full" ? "full" : "band",
+            };
+            S.pin = new Set();
+            S.fromHash = true;
+            apply();
+            return true;
+        }
+
+        function setTok(path: string, val: string) {
+            const [g, k] = path.split(".") as [ColorGroup, string];
+            const old = parseColor(getTok(path));
+            const nw = parseColor(val);
+            for (const q of ALL_TOKENS) {
+                if (q === path || S.pin.has(q)) continue;
+                const c = parseColor(getTok(q));
+                if (c[3] > 0 && c[3] < 1 && c[0] === old[0] && c[1] === old[1] && c[2] === old[2]) {
+                    const [g2, k2] = q.split(".") as [ColorGroup, string];
+                    (S.t[g2] as unknown as Record<string, string>)[k2] = formatColor([nw[0], nw[1], nw[2], c[3]]);
+                }
+            }
+            (S.t[g] as unknown as Record<string, string>)[k] = val;
+            S.pin.add(path);
+            S.fromHash = true;
+            apply();
+        }
+
+        function fixText() {
+            pushUndo();
+            const bg = parseColor(getTok("chrome.bg"));
+            const to: [number, number, number] = luminance(bg) < 0.3 ? [255, 255, 255] : [0, 0, 0];
+            let c = parseColor(getTok("chrome.ink"));
+            for (let i = 0; i < 32 && contrastRatio(formatColor(c), getTok("chrome.bg")) < 7; i++) {
+                c = [c[0] + (to[0] - c[0]) * 0.16, c[1] + (to[1] - c[1]) * 0.16, c[2] + (to[2] - c[2]) * 0.16, 1];
+            }
+            S.t.chrome.ink = formatColor(c);
+            S.pin.add("chrome.ink");
+            S.fromHash = true;
+            apply();
+            toast("Text adjusted until it reads clearly on Ground");
+        }
+
+        const isDark = () => luminance(parseColor(getTok("chrome.bg"))) < 0.3;
+
+        function currentPayload(): Theme {
+            return buildThemePayload(S.name, S.base, S.t, S.style, S.bd);
+        }
+
+        function syncUrl() {
+            const anyDiff =
+                ALL_TOKENS.some(isChanged) ||
+                Object.keys(styleDiff(S.style)).length > 0 ||
+                Object.keys(backdropDiff(S.bd)).length > 0 ||
+                S.name.trim() !== S.baseName;
+            try {
+                if (S.fromHash || anyDiff || S.base === "custom") {
+                    const encoded = encodeBase64UrlUtf8(JSON.stringify(currentPayload()));
+                    const next = `${location.pathname}#t=${encoded}`;
+                    if (`${location.pathname}${location.search}${location.hash}` !== next) {
+                        history.replaceState(null, "", next);
+                    }
+                } else {
+                    const next = `${location.pathname}?preset=${encodeURIComponent(S.base)}`;
+                    if (`${location.pathname}${location.search}${location.hash}` !== next) {
+                        history.replaceState(null, "", next);
+                    }
+                }
+            } catch {}
+        }
+
+        function jsonLines(): [string, boolean][] {
+            const payload = currentPayload();
+            const out: [string, boolean][] = [
+                ["{", false],
+                [`  "id": ${JSON.stringify(payload.id)},`, payload.name !== S.baseName],
+                [`  "name": ${JSON.stringify(payload.name)},`, payload.name !== S.baseName],
+                [`  "dark": ${payload.dark},`, false],
+            ];
+            const gs = Object.keys(TOKEN_ORDER) as ColorGroup[];
+            const hasStyle = Boolean(payload.style);
+            const hasBd = Boolean(payload.backdrop);
+            gs.forEach((g, gi) => {
+                out.push([`  "${g}": {`, false]);
+                TOKEN_ORDER[g].forEach((k, i) => {
+                    const val = (payload[g] as unknown as Record<string, string>)[k];
+                    out.push([`    "${k}": ${JSON.stringify(val)}${i < TOKEN_ORDER[g].length - 1 ? "," : ""}`, isChanged(`${g}.${k}`)]);
+                });
+                out.push([`  }${gi < gs.length - 1 || hasStyle || hasBd ? "," : ""}`, false]);
+            });
+            if (payload.style) out.push([`  "style": ${JSON.stringify(payload.style)}${hasBd ? "," : ""}`, true]);
+            if (payload.backdrop) out.push([`  "backdrop": ${JSON.stringify(payload.backdrop)}`, true]);
+            out.push(["}", false]);
+            return out;
+        }
+
+        const SYN: Record<string, string> = {
+            kw: "highlight.keyword",
+            sr: "highlight.string",
+            cm: "highlight.comment",
+            nu: "highlight.number",
+            fn: "highlight.function",
+            ty: "highlight.type",
+            va: "highlight.variable",
+            pr: "highlight.property",
+            tg: "highlight.tag",
+            op: "highlight.operator",
+            lk: "highlight.link",
+            iv: "highlight.invalid",
+            me2: "highlight.meta",
+            hd2: "highlight.heading",
+        };
+
+        const syn = (s: string) =>
+            s.replace(/\{([\w.]+)\|([^}]*)\}/g, (_m, k: string, t: string) =>
+                k.startsWith("t.")
+                    ? `<span style="color:var(${cssVar(`terminal.${k.slice(2)}`)})" data-tok="terminal.${k.slice(2)}">${t}</span>`
+                    : `<span class="${k}" data-tok="${SYN[k]}">${t}</span>`
+            );
+        const face = (c: string) => `<span class="face" style="--f:${c}"><i></i><i></i></span>`;
+        const tk = (t: string, html: string, cls = "", tag = "span") => `<${tag} class="${cls}" data-tok="${t}">${html}</${tag}>`;
+
+        function codeHTML() {
+            const L = [
+                "{cm|// Money is kept in cents, never floats.}",
+                '{kw|import} { {va|round} } {kw|from} {sr|"./money"}',
+                "",
+                "{me2|/** @see} {lk|https://docs.acme.dev/tax} {me2|*/}",
+                "{kw|type} {ty|Cart} {op|=} { {pr|lines}{op|:} {ty|Line}[]; {pr|rate}{op|:} {ty|number} }",
+                "",
+                "{kw|export function} {fn|total}({va|cart}{op|:} {ty|Cart}){op|:} {ty|number} {",
+                '<u class="ig" data-tok="editor.indent">  </u>{kw|const} {va|subtotal} {op|=} {fn|sum}({va|cart}.{pr|lines})',
+                '<u class="ig" data-tok="editor.indent">  </u>{kw|const} {va|tax} {op|=} {va|subtotal} {op|*} {va|cart}.{pr|rate}',
+                '<u class="ig a" data-tok="editor.indentActive">  </u>{kw|return} {fn|round}(<mark data-tok="editor.selection">{va|subtotal} {op|+} {va|tax}</mark><b class="caret" data-tok="editor.caret"></b>)',
+                "}",
+                "",
+                "{kw|const} {va|vat} {op|=} {nu|0.19} {op|+} {iv|0.0.1}",
+                "{kw|const} {va|row} {op|=} {tg|&lt;Total} {pr|value}{op|=}{{fn|total}({va|cart})} {tg|/&gt;}",
+            ];
+            return L.map(
+                (l, i) =>
+                    `<div class="cl${i === 9 ? " act" : ""}"${i === 9 ? ' data-tok="editor.activeLine,editor.gutterActive"' : ""}><i data-tok="${i === 9 ? "editor.gutterActive" : "editor.gutter"}">${i + 1}</i><span>${syn(l)}</span></div>`
+            ).join("");
+        }
+
+        function termHTML() {
+            const pr = "{t.blue|~/storefront} {t.magenta|main} {t.green|❯} ";
+            return (
+                syn(
+                    [
+                        `${pr}pnpm test cart`,
+                        " {t.green|✓} totals rounds the sum once {t.brightBlack|3ms}",
+                        " {t.green|✓} totals keeps cents whole {t.brightBlack|1ms}",
+                        " {t.yellow|○} receipt matches the cart {t.brightBlack|skipped}",
+                        " {t.cyan|Tests} {t.brightGreen|8 passed} {t.brightBlack|·} {t.brightYellow|1 skipped}",
+                        `${pr}git status -s`,
+                        " {t.yellow|M} src/cart/totals.ts",
+                        " {t.red|D} src/cart/round.ts",
+                        "{t.cyan|??} src/cart/totals.test.ts",
+                        `${pr}<mark data-tok="terminal.selectionBackground">pnpm dev</mark><b class="tcur" data-tok="terminal.cursor,terminal.cursorAccent"></b>`,
+                    ].join("\n")
+                ) +
+                `<div class="ansi">${TOKEN_ORDER.terminal
+                    .slice(5)
+                    .map((k) => `<i style="background:var(${cssVar(`terminal.${k}`)})" data-tok="terminal.${k}"></i>`)
+                    .join("")}</div>`
+            );
+        }
+
+        function appHTML() {
+            const r = (icn: string, t: string, k = "", cls = "") =>
+                `<div class="row ${cls}" data-tok="${cls === "cur" ? "chrome.acc" : "chrome.ink"}">${ic(icn, 14)}<span class="t">${t}</span>${k ? `<span class="k" data-tok="chrome.ink,chrome.bg">${k}</span>` : ""}</div>`;
+            const pj = (t: string, dot = false) =>
+                `<div class="row" data-tok="chrome.ink">${ic("folder", 14)}<span class="t">${t}</span>${dot ? '<i class="dot" style="background:var(--c-acc);margin-left:auto" data-tok="chrome.acc"></i>' : ""}</div>`;
+            const host = (t: string, n: string) =>
+                `<div class="row" data-tok="chrome.ink">${ic("laptop", 14)}<span class="t">${t}</span><span class="n" data-tok="chrome.inkDim">${n}</span><i class="dot" style="background:var(--live)" data-tok="~live"></i></div>`;
+            const ag = (c: string, t: string, n: string, st?: [string, string, string]) =>
+                `<div class="row" data-tok="chrome.ink">${face(c)}<span class="t">${t}</span><span class="n" data-tok="chrome.inkDim">${n}</span>${st ? `<span data-tok="${st[1]}" style="display:inline-flex;margin-left:6px;color:var(${st[2]})">${ic(st[0], 13)}</span>` : ""}</div>`;
+
+            return `<div class="skx skv" data-tok="chrome.bgDim">
+                <div class="sk-top">
+                    <span class="nav-arrows">${ic("chevron", 13, "flipx")}${ic("chevron", 13)}</span>
+                    <span class="sk-tab on" data-tok="chrome.ink,chrome.bg">${face("#ff9a5c")}Cart totals a cent off</span>
+                    <span class="sk-tab" data-tok="chrome.ink">${face("#6cb6ff")}Checkout flow</span>
+                    <span class="sk-tab" data-tok="chrome.ink">${face("#ffd166")}Stripe webhooks</span>
+                    <span class="sk-tab" data-tok="chrome.ink">${ic("terminal", 13)}Terminal</span>
+                    <span class="end" data-tok="chrome.ink">${ic("git", 13)}main<span>4:58 AM</span></span>
+                </div>
+                <div class="sk-panes">
+                    <div class="pane" data-tok="chrome.bg,~border">
+                        <div class="ph" data-tok="chrome.ink,chrome.line"><span class="mk">${MARK}</span>Sikemux <code data-tok="chrome.inkDim">v0.6.4</code></div>
+                        <div class="lab" data-tok="chrome.inkDim,chrome.line">PROJECTS</div>
+                        <div class="seg" data-tok="~border"><span class="on" data-tok="chrome.ink">All</span><span>Work</span><span>Personal</span></div>
+                        <div class="row on" data-tok="chrome.ink,chrome.bg">${ic("folder", 14)}<span class="t">storefront</span><span style="margin-left:auto;display:flex;gap:2px">${face("#ff9a5c")}${face("#6cb6ff")}</span></div>
+                        <div class="tree" data-tok="chrome.acc,chrome.line">${r("code", "Files", "⌘E")}${r("terminal", "Terminal", "⌘⌥2")}${r("agents", "Agents", "⌘⌥4", "cur")}${r("git", "Git", "⌘⌥3")}${r("search", "Search", "⌘⇧F")}${r("file", "Artifacts", "⌘⌥8")}${r("book", "Playbook", "⌘⌥6")}</div>
+                        ${pj("admin-dashboard", true)}${pj("payments-api")}${pj("design-system")}${pj("infra")}
+                        <div class="lab" data-tok="chrome.inkDim,chrome.line">HOSTS</div>
+                        <div class="row on" data-tok="chrome.ink,chrome.bg">${ic("laptop", 14)}<span class="t">This host</span><span class="n" data-tok="chrome.inkDim">11 agents</span><i class="dot" style="background:var(--live)" data-tok="~live"></i></div>
+                        ${host("build-runner", "3 agents")}${host("db-replica", "idle")}
+                        <div class="foot" data-tok="chrome.ink,chrome.line"><span class="av">ER</span>Edon Ramos</div>
+                    </div>
+                    <div class="pane" data-tok="chrome.bg,~border">
+                        <div class="grain" data-tok="chrome.bgRaised"></div>
+                        <div class="ch-h" data-tok="chrome.ink">${face("#ff9a5c")}Cart totals a cent off <span class="mk" style="width:13px;height:13px;margin-left:6px">${MARK}</span><span class="at" data-tok="chrome.inkDim">@Chief</span></div>
+                        <div class="ch-b">
+                            ${tk("chrome.ink,chrome.bg,~raised", "Totals come out a cent off when tax rounds. Find it and fix it.", "me", "div")}
+                            ${tk("chrome.inkDim", "04:57", "ts", "div")}
+                            <div class="fold" data-tok="chrome.inkDim">${face("#ff9a5c")}Worked for 12s · 3 tool calls ›</div>
+                            <div class="tl" data-tok="chrome.ink"><b style="color:var(--t-read)" data-tok="~ren">Read</b>src/cart/totals.ts</div>
+                            <div class="tl" data-tok="chrome.ink"><b style="color:var(--t-edit)" data-tok="~mod">Edit</b>src/cart/totals.ts <span class="p" data-tok="~add">+2</span><span class="m" data-tok="~del">−1</span></div>
+                            <div class="diff" data-tok="editor.bg,editor.fg,~border"><div class="dh" data-tok="chrome.ink,chrome.line">src/cart/totals.ts</div>
+                                <div class="dl"><i data-tok="editor.gutter">41</i><s> </s><span>${syn("  {kw|const} {va|tax} {op|=} {va|subtotal} {op|*} {va|rate}")}</span></div>
+                                <div class="dl del" data-tok="~del"><i data-tok="editor.gutter">42</i><s>−</s><span>${syn("  {kw|return} {fn|round}({va|subtotal}) {op|+} {fn|round}({va|tax})")}</span></div>
+                                <div class="dl add" data-tok="~add"><i data-tok="editor.gutter">42</i><s>+</s><span>${syn("  {cm|// round once, on the sum}")}</span></div>
+                                <div class="dl add" data-tok="~add"><i data-tok="editor.gutter">43</i><s>+</s><span>${syn("  {kw|return} {fn|round}({va|subtotal} {op|+} {va|tax})")}</span></div>
+                            </div>
+                            <div class="tl" data-tok="chrome.ink"><b style="color:var(--t-run)" data-tok="highlight.function">Run</b>pnpm test cart</div>
+                            <div class="say" data-tok="chrome.ink">It rounded twice, once per line. ${tk("highlight.function", "round()", "", "code")} now runs once on the sum, so the cart shows $3.39 like the ${tk("chrome.acc,chrome.accLine", "receipt", "", "a")}. All eight tests pass.</div>
+                            <div class="done">${face("#ff9a5c")}${tk("chrome.acc", "Done", "", "b")}<span data-tok="chrome.ink">· uncommitted</span>${tk("chrome.acc,chrome.bgDim", "Commit", "btn-acc", "span")}</div>
+                        </div>
+                        <div class="comp" data-tok="chrome.acc,chrome.accDim,chrome.bgDim"><p data-tok="chrome.inkDim">Ask about this project, or type / for commands</p>
+                            <div class="cr2">${ic("plus", 14)}${ic("stack", 14)}<span class="yolo" data-tok="~warn">${ic("bolt-fill", 12)}YOLO</span><span style="display:flex;gap:6px;align-items:center" data-tok="chrome.ink"><span class="ic" style="--s:13px;color:#d97757">${ICON.claude}</span>Default</span>${ic("camera", 14)}${ic("mic", 14)}<span class="send">${ic("arrow-up", 13)}</span></div>
+                        </div>
+                        <div class="crumb" data-tok="chrome.inkDim">This host / storefront / main</div>
+                    </div>
+                    <div class="pane" data-tok="chrome.bg,~border">
+                        <div class="tabs2" data-tok="chrome.line"><span class="on" data-tok="chrome.ink,chrome.bg">${ic("code", 12)}totals.ts</span><span data-tok="chrome.ink">cart.test.ts</span></div>
+                        <div class="code" data-tok="editor.bg,editor.fg">${codeHTML()}</div>
+                        <div class="tabs2" style="border-top:var(--bw) solid var(--c-line)" data-tok="chrome.line"><span class="on" data-tok="chrome.ink,chrome.bg">${ic("terminal", 12)}Terminal</span></div>
+                        <div class="term-pane" data-tok="terminal.background,terminal.foreground">${termHTML()}</div>
+                    </div>
+                    <div class="pane" data-tok="chrome.bg,~border">
+                        <div class="ph" data-tok="chrome.ink,chrome.line"><span class="ic" style="--s:15px;color:#d97757">${ICON.claude}</span>Claude ${ic("chevron-down", 12)}<span style="margin-left:auto;display:flex;gap:10px">${ic("search", 14)}${ic("plus", 14)}</span></div>
+                        <div style="height:6px"></div>
+                        <div class="row" data-tok="chrome.ink">${ic("plus", 14)}<span class="t">New chat</span><span class="k">⌘N</span></div>
+                        <div class="row" data-tok="chrome.ink">${ic("terminal", 14)}<span class="t">New terminal</span><span class="k">⌘T</span></div>
+                        <div style="height:6px"></div>
+                        <div class="seg" data-tok="~border"><span class="on" data-tok="chrome.ink">storefront</span><span>All projects</span></div>
+                        <div class="row on" data-tok="chrome.ink,chrome.bg"><span class="mk" style="width:15px;height:15px;flex:none;display:block">${MARK}</span><span class="t">@Chief</span><span class="n" data-tok="chrome.inkDim">Chief of staff</span></div>
+                        ${ag("#6cb6ff", "Checkout flow refactor", "@Rohan", ["hourglass", "~warn", "--warn"])}
+                        <div class="tree" style="margin-left:17px" data-tok="chrome.acc,chrome.line">${ag("#ff7ab8", "Cart totals proper…", "@Yajirobe", ["circle-moving", "~live", "--live"])}${ag("#ffd166", "Stripe webhooks", "@Suzuha", ["circle-moving", "~live", "--live"])}${ag("#7dffb0", "Tax rules", "@Crusch")}</div>
+                        ${ag("#9aa7ff", "Pre-push hook tests", "@Takamura", ["circle-x", "chrome.danger", "--c-danger"])}${ag("#ff9a5c", "Cart totals a cent off", "@Wren")}
+                        <div class="lab" data-tok="chrome.inkDim,chrome.line">RECENT</div>
+                        <div class="row" data-tok="chrome.ink"><span class="ic" style="--s:14px;color:#d97757">${ICON.claude}</span><span class="t">Migrate to Postgres 17</span><span class="n" data-tok="chrome.inkDim">45m</span></div>
+                        <div class="row" data-tok="chrome.ink"><span class="ic" style="--s:14px;color:#d97757">${ICON.claude}</span><span class="t">Flaky cart test on CI</span><span class="n" data-tok="chrome.inkDim">1h</span></div>
+                        <div class="lab" style="margin-top:auto" data-tok="chrome.inkDim,chrome.line">LIMITS</div>
+                        <div class="row" style="margin-bottom:8px" data-tok="chrome.ink"><span class="t">Edon</span><span class="meter">${Array.from({ length: 22 }, (_, i) => `<i class="${i < 5 ? "f" : ""}"></i>`).join("")}</span><span class="n" style="margin-left:8px" data-tok="chrome.inkDim">18%</span></div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        const chipOf = (t: { chrome: { bg: string; line: string }; terminal: { red: string; green: string; yellow: string } }) =>
+            `<span class="chip" style="background:${t.chrome.bg};border-color:${t.chrome.line}">${(["red", "green", "yellow"] as const).map((k) => `<i style="background:${t.terminal[k]}"></i>`).join("")}</span>`;
+
+        const tokRow = (p: string) =>
+            `<button type="button" class="tok" data-row="${p}" data-tokrow="${p}"><i class="sw" data-sw="${p}"></i><span class="tn"><b>${nameOf(p)}</b><small>${p}</small></span><code data-hx="${p}"></code></button>`;
+
+        const derRow = (k: string) =>
+            `<div class="tok der skv" title="Worked out by Sikemux"><i class="sw" style="--c:var(${DERIVED_TOKENS[k][1]})"></i><span class="tn"><b>${DERIVED_TOKENS[k][0]}</b><small>${DERIVED_TOKENS[k][2]}</small></span>${ic("link", 12)}</div>`;
+
+        function shapeHTML() {
+            const sl = (k: StyleSliderKey) =>
+                `<label class="sl"><span>${STYLE_SLIDERS[k][0]}</span><input type="range" min="${STYLE_SLIDERS[k][1]}" max="${STYLE_SLIDERS[k][2]}" step="${STYLE_SLIDERS[k][3]}" data-style="${k}"><output data-so="${k}"></output></label>`;
+            const bd = `<div class="fld"><span>Backdrop</span><div class="sg" data-bdk>${(["grain", "gradient", "stars", "grid"] as BackdropKind[]).map((k) => `<button type="button" data-bd="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join("")}</div></div>
+                <label class="sl"><span>Strength</span><input type="range" min="0" max="2" step="0.05" data-bds><output data-bdo></output></label>
+                <div class="fld"><span>Covers</span><div class="sg" data-bdc><button type="button" data-cov="band">Top</button><button type="button" data-cov="full">Whole pane</button></div></div>`;
+            return `<button type="button" class="gh" data-grp>Shape <i>8</i>${ic("chevron-down", 12)}</button>
+                <div class="gb"><div class="shape">${(Object.keys(STYLE_SLIDERS) as StyleSliderKey[]).map(sl).join("")}
+                <label class="fld"><span>UI font</span><input data-font="uiFont" placeholder="Sikemux's own" maxlength="64" spellcheck="false"></label>
+                <label class="fld"><span>Mono font</span><input data-font="monoFont" placeholder="Sikemux's own" maxlength="64" spellcheck="false"></label>
+                </div></div>
+                <button type="button" class="gh" data-grp>Backdrop <i>3</i>${ic("chevron-down", 12)}</button>
+                <div class="gb"><div class="shape">${bd}</div></div>`;
+        }
+
+        edEl.innerHTML = `<div class="tb">
+            <a class="tb-brand" href="/" title="Back to sikemux.com"><span class="ic" style="--s:16px">${MARK}</span><span>Themes</span></a>
+            <button type="button" class="b tb-preset" data-act="preset" title="Start from a built-in preset"><span data-chip></span><span class="pn" data-pn></span>${ic("chevron-down", 12)}</button>
+            <span class="tb-sep">/</span>
+            <input class="tb-name" data-name aria-label="Theme name" maxlength="64" spellcheck="false" />
+            <span class="tb-chg" data-chgn></span>
+            <span class="grow"></span>
+            <button type="button" class="b ico q" data-act="inspect" title="Click the window to inspect a colour">${ic("pointer", 14)}</button>
+            <button type="button" class="b ico q" data-act="undo" title="Undo (⌘Z)">${ic("undo", 14)}</button>
+            <button type="button" class="b ico q" data-act="redo" title="Redo (⇧⌘Z)">${ic("undo", 14, "flip")}</button>
+            <button type="button" class="b" data-act="import" title="Import theme">${ic("upload", 13)}<span class="lbl">Import</span></button>
+            <button type="button" class="b" data-act="export" title="Export theme">${ic("download", 13)}<span class="lbl">Export</span></button>
+            <button type="button" class="b" data-act="share" title="Copy shareable link">${ic("link", 13)}<span class="lbl">Copy link</span></button>
+            <a class="b pri" data-act="open" data-open-link href="sikemux://theme" title="Open in Sikemux desktop app">${ic("external-link", 13)}<span class="lbl">Open in Sikemux</span></a>
+        </div>
+        <div class="pnl" id="te-panel"></div>
+        <div class="stage">
+            <div class="fit">${appHTML()}</div>
+            <div class="hint">${ic("pointer", 13)}Click any region in the window to jump to its colour</div>
+            <div class="cr" data-cr></div>
+        </div>`;
+
+        $$(".flipx", edEl).forEach((e) => (e.style.transform = "rotate(180deg)"));
+
+        const panelEl = $("#te-panel")!;
+        const P = { tab: "ui", q: "", chg: false };
+        panelEl.innerHTML = `<div class="pn-tabs">${INSPECTOR_TABS.map((t) => `<button type="button" data-tab="${t.id}">${t.name}</button>`).join("")}</div>
+            <div class="pn-find">${ic("search", 13)}<input placeholder="Search 56 colours…" aria-label="Search colours"><button type="button" class="pn-chg" title="Show only changed tokens">Changed <b data-chgb>0</b></button></div>
+            <div class="pn-list"></div>`;
+
+        const listEl = $(".pn-list", panelEl)!;
+
+        function drawPanel() {
+            $$("[data-tab]", panelEl).forEach((b) => b.classList.toggle("on", !P.q && b.dataset.tab === P.tab));
+            $(".pn-chg", panelEl)!.classList.toggle("on", P.chg);
+            if (P.tab === "shape" && !P.q && !P.chg) {
+                listEl.innerHTML = shapeHTML();
+                refreshControls();
+                return;
+            }
+            const groups = P.q || P.chg ? INSPECTOR_TABS.flatMap((t) => t.groups) : INSPECTOR_TABS.find((t) => t.id === P.tab)!.groups;
+            const q = P.q.toLowerCase();
+            const ok = (p: string) =>
+                (!q || nameOf(p).toLowerCase().includes(q) || p.toLowerCase().includes(q)) && (!P.chg || isChanged(p));
+            let html = "";
+            for (const g of groups) {
+                const ps = g.p.filter(ok);
+                const ds = q || P.chg ? [] : g.d || [];
+                if (!ps.length && !ds.length) continue;
+                html += `<button type="button" class="gh" data-grp>${g.n} <i>${ps.length + ds.length}</i>${ic("chevron-down", 12)}</button><div class="gb">`;
+                if (g.ansi && !q && !P.chg) {
+                    const cell = (p: string) =>
+                        `<button type="button" class="an" data-row="${p}" data-tokrow="${p}" title="${nameOf(p)}"><i class="sw" data-sw="${p}"></i>${p.split(".")[1].replace("bright", "").toLowerCase().slice(0, 3)}</button>`;
+                    html += `<div class="ansi-l">Normal</div><div class="ansi-g">${ps.slice(0, 8).map(cell).join("")}</div><div class="ansi-l">Bright</div><div class="ansi-g">${ps.slice(8).map(cell).join("")}</div>`;
+                } else {
+                    html += ps.map(tokRow).join("") + ds.map(derRow).join("");
+                }
+                html += "</div>";
+            }
+            listEl.innerHTML =
+                html ||
+                `<div class="none">${P.chg ? "Nothing changed yet. Pick a colour and it shows here." : "No colour matches that search."}</div>`;
+            refreshControls();
+        }
+
+        function showTokenRow(path: string): HTMLElement | null {
+            const tab = INSPECTOR_TABS.find((t) => t.groups.some((g) => g.p.includes(path)));
+            if (!tab) return null;
+            P.tab = tab.id;
+            P.q = "";
+            P.chg = false;
+            const searchInput = $<HTMLInputElement>(".pn-find input", panelEl);
+            if (searchInput) searchInput.value = "";
+            drawPanel();
+            const row = $(`[data-tokrow="${path}"]`, panelEl);
+            if (row) {
+                const hdr = row.closest(".gb")?.previousElementSibling;
+                hdr?.classList.remove("shut");
+                listEl.scrollTop += row.getBoundingClientRect().top - listEl.getBoundingClientRect().top - listEl.clientHeight / 2 + 19;
+                row.classList.remove("flash");
+                void row.offsetWidth;
+                row.classList.add("flash");
+                window.setTimeout(() => row.classList.remove("flash"), 1100);
+            }
+            return row;
+        }
+
+        panelEl.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            const tab = target.closest<HTMLElement>("[data-tab]");
+            if (tab && tab.dataset.tab) {
+                P.tab = tab.dataset.tab;
+                P.q = "";
+                P.chg = false;
+                const searchInput = $<HTMLInputElement>(".pn-find input", panelEl);
+                if (searchInput) searchInput.value = "";
+                drawPanel();
+                return;
+            }
+            if (target.closest(".pn-chg")) {
+                P.chg = !P.chg;
+                drawPanel();
+                return;
+            }
+            const grp = target.closest<HTMLElement>("[data-grp]");
+            if (grp) grp.classList.toggle("shut");
+        });
+
+        $<HTMLInputElement>(".pn-find input", panelEl)?.addEventListener("input", (e) => {
+            P.q = (e.target as HTMLInputElement).value.trim();
+            drawPanel();
+        });
+
+        const CRS: [string, string][] = [
+            ["chrome.ink", "Text"],
+            ["chrome.inkDim", "Dim text"],
+            ["chrome.acc", "Accent"],
+        ];
+        const grade = (r: number) => (r >= MIN_INK_CONTRAST ? "" : r >= 3 ? "low" : "bad");
+
+        function refreshControls() {
+            for (const el of $$("[data-sw]")) el.style.setProperty("--c", getTok(el.dataset.sw!));
+            for (const el of $$("[data-hx]")) el.textContent = getTok(el.dataset.hx!);
+            for (const el of $$("[data-tokrow]")) el.classList.toggle("chg", isChanged(el.dataset.tokrow!));
+            const colorDiffs = ALL_TOKENS.filter(isChanged).length;
+            const totalDiffs = colorDiffs + Object.keys(styleDiff(S.style)).length + Object.keys(backdropDiff(S.bd)).length;
+            for (const el of $$("[data-chgb]")) el.textContent = String(colorDiffs);
+            for (const el of $$("[data-chgn]")) el.textContent = totalDiffs ? `${totalDiffs} changed` : "";
+            for (const el of $$<HTMLInputElement>("[data-style]")) el.value = String(S.style[el.dataset.style as StyleSliderKey]);
+            for (const el of $$("[data-so]")) {
+                const v = S.style[el.dataset.so as StyleSliderKey];
+                el.textContent = Number.isInteger(v) ? String(v) : v.toFixed(2);
+            }
+            for (const el of $$<HTMLInputElement>("[data-font]")) {
+                if (document.activeElement !== el) el.value = S.style[el.dataset.font as "uiFont" | "monoFont"];
+            }
+            for (const el of $$("[data-bdk] button")) el.classList.toggle("on", el.dataset.bd === S.bd.kind);
+            for (const el of $$("[data-bdc] button")) el.classList.toggle("on", el.dataset.cov === S.bd.coverage);
+            for (const el of $$<HTMLInputElement>("[data-bds]")) el.value = String(S.bd.strength);
+            for (const el of $$("[data-bdo]")) el.textContent = Number(S.bd.strength).toFixed(2);
+        }
+
+        function drawJson() {
+            $$(".jsn", edEl).forEach((e) => e.remove());
+            if (!S.json) return;
+            const d = document.createElement("div");
+            d.className = "jsn";
+            const fileName = `${slugify(S.name) || S.base}.json`;
+            d.innerHTML = `<header><span>Theme JSON</span><code>${esc(fileName)}</code><button type="button" class="b ico q" data-act="copyjson" title="Copy JSON">${ic("copy", 13)}</button><button type="button" class="b ico q" data-act="json" title="Close">${ic("close", 13)}</button></header><pre>${jsonLines()
+                .map(([t, c]) => `<span class="${c ? "chg" : ""}">${esc(t)}</span>`)
+                .join("")}</pre>`;
+            edEl.appendChild(d);
+        }
+
+        function apply() {
+            for (const p of ALL_TOKENS) rootEl.style.setProperty(cssVar(p), getTok(p));
+            const st = clampStyle(S.style);
+            rootEl.style.setProperty("--corners", String(st.corners));
+            rootEl.style.setProperty("--density", String(st.density));
+            rootEl.style.setProperty("--borders", String(st.borders));
+            rootEl.style.setProperty("--shadows", String(st.shadows));
+            rootEl.style.setProperty("--gap", `${st.gap}px`);
+            rootEl.style.setProperty("--inset", `${st.inset}px`);
+            rootEl.style.setProperty("--uif", `${st.uiFont ? `"${st.uiFont}",` : ""}Figtree,system-ui,sans-serif`);
+            rootEl.style.setProperty("--monof", `${st.monoFont ? `"${st.monoFont}",` : ""}"JetBrains Mono",ui-monospace,Menlo,monospace`);
+            rootEl.style.setProperty("--bd-strength", String(S.bd.strength));
+            rootEl.dataset.dark = isDark() ? "1" : "0";
+            rootEl.dataset.backdrop = S.bd.kind;
+            rootEl.dataset.cover = S.bd.coverage;
+
+            refreshControls();
+
+            for (const el of $$("[data-chip]")) el.innerHTML = chipOf({ chrome: S.t.chrome, terminal: S.t.terminal });
+            for (const el of $$("[data-pn]")) el.textContent = S.baseName;
+            for (const el of $$<HTMLInputElement>("[data-name]")) {
+                if (document.activeElement !== el) el.value = S.name;
+            }
+            for (const el of $$("[data-preset]")) el.classList.toggle("on", el.dataset.preset === S.base);
+            for (const b of $$<HTMLButtonElement>("[data-act=undo]")) b.disabled = !U.length;
+            for (const b of $$<HTMLButtonElement>("[data-act=redo]")) b.disabled = !R.length;
+            for (const b of $$("[data-act=inspect]")) b.classList.toggle("act", S.inspect);
+
+            const rs = CRS.map(([p, n]) => [p, n, contrastRatio(getTok(p), getTok("chrome.bg"))] as const);
+            for (const el of $$("[data-cr]")) {
+                el.innerHTML =
+                    rs
+                        .map(
+                            ([p, n, r]) =>
+                                `<button type="button" class="crp ${grade(r)}" data-row="${p}" title="${n} on Ground"><i></i>${n}<b>${r.toFixed(1)}</b></button>`
+                        )
+                        .join("") +
+                    (rs[0][2] < MIN_INK_CONTRAST
+                        ? '<button type="button" class="crp fix" data-act="fix">Fix text</button>'
+                        : "");
+            }
+
+            const validation = validateThemeForApp(S.name, S.base, S.t, S.style, S.bd);
+            const openBtn = $<HTMLAnchorElement>("[data-open-link]");
+            if (openBtn) {
+                openBtn.href = validation.deepLink;
+                openBtn.classList.toggle("warn-ring", !validation.ok);
+                openBtn.title = validation.ok ? "Open in Sikemux desktop app" : validation.error || "Check theme contrast";
+            }
+
+            syncUrl();
+            drawJson();
+            if (PK.open) syncPicker(false);
+        }
+
+        function fit() {
+            const st = $(".stage", edEl);
+            const f = $(".fit", edEl);
+            const skx = $(".skx", edEl);
+            if (!st || !f || !skx) return;
+            const padX = st.clientWidth < 520 ? 16 : 36;
+            const padY = st.clientWidth < 520 ? 52 : 76;
+            const k = Math.max(0.2, Math.min((st.clientWidth - padX) / 1240, (st.clientHeight - padY) / 740, 1));
+            f.style.width = `${1240 * k}px`;
+            f.style.height = `${740 * k}px`;
+            skx.style.transform = `scale(${k})`;
+        }
+
+        new ResizeObserver(fit).observe(edEl);
+
+        let toastTimer = 0;
+        function toast(msg: string, isError = false) {
+            toastEl.classList.toggle("err", isError);
+            toastEl.innerHTML = `${ic(isError ? "circle-x" : "check", 14)}<span>${esc(msg)}</span>`;
+            toastEl.classList.add("on");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toastEl.classList.remove("on"), 3000);
+        }
+
+        function copyText(text: string, msg: string) {
+            navigator.clipboard?.writeText(text).catch(() => {});
+            toast(msg);
+        }
+
+        const PK: {
+            open: boolean;
+            dirty: boolean;
+            typing: boolean;
+            h: number;
+            s: number;
+            v: number;
+            a: number;
+            path: string;
+            get: () => string;
+            set: (val: string) => void;
+            reset: () => void;
+        } = {
+            open: false,
+            dirty: false,
+            typing: false,
+            h: 0,
+            s: 0,
+            v: 0,
+            a: 1,
+            path: "",
+            get: () => "#000000",
+            set: () => {},
+            reset: () => {},
+        };
+
+        function place(pop: HTMLElement, anchor: HTMLElement, side: "below" | "side" | "above") {
+            pop.hidden = false;
+            const a = anchor.getBoundingClientRect();
+            const w = pop.offsetWidth;
+            const h = pop.offsetHeight;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            let x = side === "below" || side === "above" ? a.left : a.right + 8;
+            let y = side === "below" ? a.bottom + 6 : side === "above" ? a.top - h - 8 : a.top - 6;
+            if (x + w > vw - 8) x = side === "side" ? a.left - w - 8 : vw - w - 8;
+            if (x < 8) x = 8;
+            if (y + h > vh - 8) y = side === "below" && a.top - h - 6 > 8 ? a.top - h - 6 : vh - h - 8;
+            if (y < 8) y = 8;
+            pop.style.left = `${x}px`;
+            pop.style.top = `${y}px`;
+        }
+
+        function closeMenu() {
+            menu.hidden = true;
+        }
+
+        function closePicker() {
+            if (PK.open) {
+                PK.open = false;
+                pk.hidden = true;
+            }
+        }
+
+        function syncPicker(fromState: boolean) {
+            if (!fromState && !PK.typing) {
+                const c = parseColor(PK.get());
+                const cur = [...fromHsv(PK.h, PK.s, PK.v), PK.a] as [number, number, number, number];
+                if (formatColor(c) !== formatColor(cur)) {
+                    const [h, s, v] = toHsv(c);
+                    if (s > 0 && v > 0) PK.h = h;
+                    PK.s = s;
+                    PK.v = v;
+                    PK.a = c[3];
+                }
+            }
+            const rgb = fromHsv(PK.h, PK.s, PK.v);
+            pk.style.setProperty("--h", String(PK.h));
+            pk.style.setProperty("--solid", formatColor([rgb[0], rgb[1], rgb[2], 1]));
+            const kn = $(".pk-sv i", pk)!;
+            kn.style.left = `${PK.s * 100}%`;
+            kn.style.top = `${(1 - PK.v) * 100}%`;
+            kn.style.background = formatColor([rgb[0], rgb[1], rgb[2], 1]);
+            $<HTMLInputElement>(".pk-hue", pk)!.value = String(PK.h);
+            $<HTMLInputElement>(".pk-al", pk)!.value = String(Math.round(PK.a * 100));
+            const hx = $<HTMLInputElement>(".pk-hex", pk)!;
+            if (document.activeElement !== hx) hx.value = formatColor([rgb[0], rgb[1], rgb[2], PK.a]);
+
+            const cr = $(".pk-cr", pk)!;
+            const p = PK.path;
+            let on: [string, string] | null = null;
+            let label = "";
+            if (p === "chrome.bg") {
+                on = ["chrome.ink", "chrome.bg"];
+                label = "Text on this";
+            } else if (p === "terminal.background") {
+                on = ["terminal.foreground", "terminal.background"];
+                label = "Terminal text on this";
+            } else if (p.startsWith("terminal.") && !/cursor|selection/.test(p)) {
+                on = [p, "terminal.background"];
+                label = "On terminal ground";
+            } else if (/^chrome\.(ink|inkDim|inkMuted|acc|danger)$/.test(p) || p.startsWith("highlight.") || p === "editor.fg") {
+                on = [p, "chrome.bg"];
+                label = "On Ground";
+            }
+            if (on) {
+                const r = contrastRatio(getTok(on[0]), getTok(on[1]));
+                cr.hidden = false;
+                cr.className = `pk-cr ${grade(r)}`;
+                $("span", cr)!.textContent = label;
+                $("b", cr)!.textContent = `${r.toFixed(1)} : 1`;
+            } else {
+                cr.hidden = true;
+            }
+            const seen = new Set<string>();
+            const pal: string[] = [];
+            for (const q of ALL_TOKENS) {
+                const v = formatColor(parseColor(getTok(q)));
+                if (parseColor(v)[3] < 1 || seen.has(v)) continue;
+                seen.add(v);
+                pal.push(v);
+                if (pal.length >= 24) break;
+            }
+            $(".pk-pal", pk)!.innerHTML = pal
+                .map((v) => `<button type="button" data-pal="${v}" style="background:${v}" title="${v}"></button>`)
+                .join("");
+        }
+
+        function pkSet() {
+            if (!PK.dirty) {
+                pushUndo();
+                PK.dirty = true;
+            }
+            const rgb = fromHsv(PK.h, PK.s, PK.v);
+            PK.set(formatColor([rgb[0], rgb[1], rgb[2], PK.a]));
+        }
+
+        function pickTok(anchor: HTMLElement, path: string, side: "below" | "side" | "above" = "side") {
+            closeMenu();
+            const c = parseColor(getTok(path));
+            const [h, s, v] = toHsv(c);
+            PK.open = true;
+            PK.dirty = false;
+            PK.typing = false;
+            PK.h = h;
+            PK.s = s;
+            PK.v = v;
+            PK.a = c[3];
+            PK.path = path;
+            PK.get = () => getTok(path);
+            PK.set = (val) => setTok(path, val);
+            PK.reset = () => {
+                const [g, k] = path.split(".") as [ColorGroup, string];
+                (S.t[g] as unknown as Record<string, string>)[k] = baseGet(path);
+                S.pin.delete(path);
+                apply();
+            };
+            $(".pk-h b", pk)!.textContent = nameOf(path);
+            $(".pk-h code", pk)!.textContent = path;
+            $("[data-pk=reset]", pk)!.textContent = `Reset to ${S.baseName}`;
+            syncPicker(true);
+            place(pk, anchor, side);
+        }
+
+        const sv = $(".pk-sv", pk)!;
+        const svMove = (e: PointerEvent) => {
+            const r = sv.getBoundingClientRect();
+            PK.s = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+            PK.v = 1 - Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+            pkSet();
+            syncPicker(true);
+        };
+        sv.addEventListener("pointerdown", (e) => {
+            sv.setPointerCapture(e.pointerId);
+            svMove(e);
+            sv.onpointermove = svMove;
+        });
+        sv.addEventListener("pointerup", () => {
+            sv.onpointermove = null;
+        });
+        $<HTMLInputElement>(".pk-hue", pk)?.addEventListener("input", (e) => {
+            PK.h = Number((e.target as HTMLInputElement).value);
+            if (PK.s === 0) PK.s = 0.5;
+            if (PK.v === 0) PK.v = 0.6;
+            pkSet();
+            syncPicker(true);
+        });
+        $<HTMLInputElement>(".pk-al", pk)?.addEventListener("input", (e) => {
+            PK.a = Number((e.target as HTMLInputElement).value) / 100;
+            pkSet();
+            syncPicker(true);
+        });
+        $<HTMLInputElement>(".pk-hex", pk)?.addEventListener("input", (e) => {
+            const v = (e.target as HTMLInputElement).value.trim();
+            if (isValidColor(v)) {
+                const c = parseColor(v);
+                [PK.h, PK.s, PK.v] = toHsv(c);
+                PK.a = c[3];
+                PK.typing = true;
+                pkSet();
+                syncPicker(true);
+                PK.typing = false;
+            }
+        });
+        pk.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            const p = target.closest<HTMLElement>("[data-pal]");
+            if (p && p.dataset.pal) {
+                const c = parseColor(p.dataset.pal);
+                [PK.h, PK.s, PK.v] = toHsv(c);
+                PK.a = 1;
+                pkSet();
+                syncPicker(true);
+                return;
+            }
+            const b = target.closest<HTMLElement>("[data-pk]");
+            if (!b) return;
+            if (b.dataset.pk === "reset") {
+                pushUndo();
+                PK.reset();
+                PK.dirty = true;
+                const c = parseColor(PK.get());
+                [PK.h, PK.s, PK.v] = toHsv(c);
+                PK.a = c[3];
+                syncPicker(true);
+            } else {
+                closePicker();
+            }
+        });
+
+        function openMenu(anchor: HTMLElement, html: string) {
+            closePicker();
+            menu.innerHTML = html;
+            place(menu, anchor, "below");
+            $<HTMLInputElement>(".m-s", menu)?.focus({ preventScroll: true });
+        }
+
+        function presetMenuHTML(q = "") {
+            const lq = q.toLowerCase();
+            const f = THEMES.filter(
+                (t) => t.name.toLowerCase().includes(lq) || t.id.includes(lq) || (t.dark ? "dark" : "light").includes(lq)
+            );
+            return `<div class="m-l">Built-in presets (${THEMES.length})</div>${
+                f
+                    .map(
+                        (t) =>
+                            `<button type="button" class="m-i${t.id === S.base ? " on" : ""}" data-preset="${t.id}">${chipOf(t)}<span>${esc(t.name)}</span>${t.dark ? "" : "<em>Light</em>"}</button>`
+                    )
+                    .join("") || '<div class="m-t">No built-in preset matches that name.</div>'
+            }`;
+        }
+
+        const mi = (icn: string, t: string, sub: string, act: string) =>
+            `<button type="button" class="m-i" data-act="${act}">${ic(icn, 14)}<span>${t}${sub ? `<small>${sub}</small>` : ""}</span></button>`;
+
+        function importText(text: string, fallbackName = "Imported Theme"): boolean {
+            const trimmed = text.trim();
+            if (!trimmed) {
+                toast("Paste theme JSON or a Ghostty theme file first", true);
+                return false;
+            }
+            try {
+                const parsed = JSON.parse(trimmed);
+                if (parsed && typeof parsed === "object") {
+                    loadExternalTheme(parsed);
+                    toast(`Loaded ${S.name}`);
+                    return true;
+                }
+            } catch {}
+            const ghostty = parseGhosttyTheme(trimmed, defaultTheme, fallbackName);
+            if (ghostty) {
+                loadExternalTheme(ghostty);
+                toast(`Loaded Ghostty theme “${S.name}”`);
+                return true;
+            }
+            toast("That isn't valid Sikemux JSON or Ghostty theme data", true);
+            return false;
+        }
+
+        function importLink(raw: string): boolean {
+            const trimmed = raw.trim();
+            if (!trimmed) {
+                toast("Paste a sikemux.com/themes or sikemux://theme link", true);
+                return false;
+            }
+            try {
+                const url = new URL(trimmed);
+                if (url.protocol === "sikemux:" && url.hostname === "theme") {
+                    const data = url.searchParams.get("data");
+                    if (data) return importEncodedTheme(data);
+                }
+                if (url.hash.startsWith("#t=")) {
+                    return importEncodedTheme(url.hash.slice(3));
+                }
+                const preset = url.searchParams.get("preset");
+                if (preset && loadPreset(preset)) {
+                    toast(`Loaded ${S.name}`);
+                    return true;
+                }
+            } catch {
+                if (trimmed.startsWith("#t=")) return importEncodedTheme(trimmed.slice(3));
+                if (/^[A-Za-z0-9_-]{32,}$/.test(trimmed)) return importEncodedTheme(trimmed);
+            }
+            toast("Could not read a Sikemux theme from that link", true);
+            return false;
+        }
+
+        function importEncodedTheme(encoded: string, skipHistory = false): boolean {
+            try {
+                const json = decodeBase64UrlUtf8(encoded);
+                const parsed = JSON.parse(json);
+                if (!parsed || typeof parsed !== "object") throw new Error("invalid");
+                loadExternalTheme(parsed, skipHistory);
+                if (!skipHistory) toast(`Loaded ${S.name}`);
+                return true;
+            } catch {
+                if (!skipHistory) toast("That link does not hold valid Sikemux theme data", true);
+                return false;
+            }
+        }
+
+        const acts: Record<string, (el: HTMLElement) => void> = {
+            preset: (b) => openMenu(b, `<input class="m-s" placeholder="Search 12 presets…" aria-label="Search presets"><div data-plist>${presetMenuHTML()}</div>`),
+            import: (b) =>
+                openMenu(
+                    b,
+                    mi("file", "From a file", "Sikemux JSON or Ghostty theme", "impfile") +
+                        mi("code", "Paste JSON", "Full theme or partial diff", "imppaste") +
+                        mi("link", "From a link", "sikemux.com/themes#t=… or sikemux://theme", "implink")
+                ),
+            export: (b) => {
+                const fname = `${slugify(S.name) || S.base}.json`;
+                openMenu(
+                    b,
+                    mi("download", "Download JSON", esc(fname), "dl") +
+                        mi("copy", "Copy JSON", "Full Sikemux theme JSON", "copyjson") +
+                        mi("code", S.json ? "Hide JSON drawer" : "Inspect JSON", "Changed lines are highlighted", "json")
+                );
+            },
+            impfile: () => {
+                closeMenu();
+                const i = document.createElement("input");
+                i.type = "file";
+                i.accept = ".json,application/json,text/plain,*/*";
+                i.onchange = () => {
+                    const f = i.files?.[0];
+                    if (f) f.text().then((txt) => importText(txt, f.name.replace(/\.[^.]+$/, "")));
+                };
+                i.click();
+            },
+            imppaste: () => {
+                menu.innerHTML = `<div class="m-t">Paste a Sikemux JSON or Ghostty theme.</div><textarea class="m-ta" spellcheck="false" placeholder='{ "base": "nord", "chrome": { "acc": "#ff6ac1" } }'></textarea><div class="m-row"><button type="button" class="b pri" data-act="imppaste2">Load</button></div>`;
+                $<HTMLTextAreaElement>(".m-ta", menu)?.focus({ preventScroll: true });
+            },
+            imppaste2: () => {
+                const ta = $<HTMLTextAreaElement>(".m-ta", menu);
+                if (ta && importText(ta.value)) closeMenu();
+            },
+            implink: () => {
+                menu.innerHTML = `<div class="m-t">Paste a theme link (<code>#t=…</code> or <code>sikemux://theme?data=…</code>).</div><textarea class="m-ta" style="height:88px" spellcheck="false" placeholder="https://sikemux.com/themes#t=…"></textarea><div class="m-row"><button type="button" class="b pri" data-act="implink2">Load</button></div>`;
+                $<HTMLTextAreaElement>(".m-ta", menu)?.focus({ preventScroll: true });
+            },
+            implink2: () => {
+                const ta = $<HTMLTextAreaElement>(".m-ta", menu);
+                if (ta && importLink(ta.value)) closeMenu();
+            },
+            dl: () => {
+                closeMenu();
+                const payload = currentPayload();
+                const fname = `${payload.id}.json`;
+                const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = fname;
+                a.click();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                toast(`Downloaded ${fname}`);
+            },
+            copyjson: () => {
+                closeMenu();
+                copyText(JSON.stringify(currentPayload(), null, 2), "Theme JSON copied");
+            },
+            json: () => {
+                closeMenu();
+                S.json = !S.json;
+                drawJson();
+            },
+            share: () => {
+                const encoded = encodeBase64UrlUtf8(JSON.stringify(currentPayload()));
+                const shareUrl = `${location.origin}/themes#t=${encoded}`;
+                try {
+                    history.replaceState(null, "", `/themes#t=${encoded}`);
+                } catch {}
+                copyText(shareUrl, "Shareable theme link copied");
+            },
+            undo: () => {
+                if (U.length) {
+                    R.push(snap());
+                    restoreSnap(U.pop()!);
+                }
+            },
+            redo: () => {
+                if (R.length) {
+                    U.push(snap());
+                    restoreSnap(R.pop()!);
+                }
+            },
+            inspect: () => {
+                S.inspect = !S.inspect;
+                apply();
+                toast(S.inspect ? "Click the preview to jump to any colour" : "Preview click inspection paused");
+            },
+            fix: () => fixText(),
+        };
+
+        document.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            if (target.closest("#picker")) return;
+
+            const openLink = target.closest<HTMLAnchorElement>("[data-open-link]");
+            if (openLink) {
+                const check = validateThemeForApp(S.name, S.base, S.t, S.style, S.bd);
+                if (!check.ok) {
+                    e.preventDefault();
+                    toast(check.error || "Theme failed validation", true);
+                    return;
+                }
+                openLink.href = check.deepLink;
+                toast(`Opening “${S.name.trim()}” in Sikemux…`);
+                return;
+            }
+
+            const pr = target.closest<HTMLElement>("[data-preset]");
+            if (pr && pr.dataset.preset) {
+                closeMenu();
+                closePicker();
+                loadPreset(pr.dataset.preset);
+                return;
+            }
+
+            const a = target.closest<HTMLElement>("[data-act]");
+            if (a && a.dataset.act && acts[a.dataset.act]) {
+                e.preventDefault();
+                acts[a.dataset.act](a);
+                return;
+            }
+
+            const bd = target.closest<HTMLElement>("[data-bd]");
+            if (bd && bd.dataset.bd) {
+                pushUndo();
+                S.bd.kind = bd.dataset.bd as BackdropKind;
+                S.fromHash = true;
+                apply();
+                return;
+            }
+
+            const cv = target.closest<HTMLElement>("[data-cov]");
+            if (cv && cv.dataset.cov) {
+                pushUndo();
+                S.bd.coverage = cv.dataset.cov as BackdropCoverage;
+                S.fromHash = true;
+                apply();
+                return;
+            }
+
+            if (target.closest("#menu")) return;
+
+            const row = target.closest<HTMLElement>("[data-row]");
+            if (row && row.dataset.row) {
+                pickTok(row, row.dataset.row, row.classList.contains("crp") ? "above" : "side");
+                return;
+            }
+
+            const tok = S.inspect ? target.closest<HTMLElement>(".skx [data-tok]") : null;
+            if (tok && tok.dataset.tok) {
+                const toks = tok.dataset.tok.split(",");
+                $$(".hint", edEl).forEach((h) => (h.style.opacity = "0"));
+                const editable = toks.find((x) => !x.startsWith("~"));
+                if (!editable) {
+                    const key = toks[0].slice(1);
+                    const info = DERIVED_TOKENS[key];
+                    if (info) toast(`${info[0]} is worked out by Sikemux (${info[2].toLowerCase()})`);
+                    return;
+                }
+                const jumped = showTokenRow(editable);
+                if (jumped) pickTok(jumped, editable, "side");
+                return;
+            }
+
+            closePicker();
+            closeMenu();
+        });
+
+        let sliderPushed = false;
+        document.addEventListener("input", (e) => {
+            const t = e.target as HTMLInputElement;
+            if (t.matches(".m-s")) {
+                const plist = $("[data-plist]", menu);
+                if (plist) plist.innerHTML = presetMenuHTML(t.value);
+                return;
+            }
+            if (t.matches("[data-style]")) {
+                if (!sliderPushed) {
+                    pushUndo();
+                    sliderPushed = true;
+                }
+                S.style[t.dataset.style as StyleSliderKey] = Number(t.value);
+                S.fromHash = true;
+                apply();
+                return;
+            }
+            if (t.matches("[data-bds]")) {
+                if (!sliderPushed) {
+                    pushUndo();
+                    sliderPushed = true;
+                }
+                S.bd.strength = Number(t.value);
+                S.fromHash = true;
+                apply();
+                return;
+            }
+            if (t.matches("[data-font]")) {
+                S.style[t.dataset.font as "uiFont" | "monoFont"] = t.value;
+                S.fromHash = true;
+                apply();
+                return;
+            }
+            if (t.matches("[data-name]")) {
+                S.name = t.value;
+                S.fromHash = true;
+                apply();
+            }
+        });
+        document.addEventListener("change", (e) => {
+            if ((e.target as HTMLElement).matches("[data-style],[data-bds]")) sliderPushed = false;
+        });
+
+        let hot: HTMLElement | null = null;
+        document.addEventListener("mouseover", (e) => {
+            const t = S.inspect ? (e.target as HTMLElement).closest?.<HTMLElement>(".skx [data-tok]") ?? null : null;
+            if (t === hot) return;
+            hot?.classList.remove("hot");
+            hot = t;
+            if (hot && !hot.classList.contains("skx")) hot.classList.add("hot");
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closePicker();
+                closeMenu();
+                return;
+            }
+            const tag = (e.target as HTMLElement)?.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+                e.preventDefault();
+                if (e.shiftKey) acts.redo(edEl);
+                else acts.undo(edEl);
+            }
+        });
+
+        function initFromLocation() {
+            const hash = location.hash;
+            if (hash.startsWith("#t=") && hash.length > 3) {
+                if (importEncodedTheme(hash.slice(3), true)) return;
+            }
+            const preset = new URLSearchParams(location.search).get("preset");
+            if (preset && loadPreset(preset, true)) return;
+            loadPreset("aura-noir", true);
+        }
+
+        window.addEventListener("hashchange", () => {
+            if (location.hash.startsWith("#t=") && location.hash.length > 3) {
+                importEncodedTheme(location.hash.slice(3), true);
+            }
+        });
+
+        drawPanel();
+        initFromLocation();
+        fit();
+    </script>
+</Obsidian>

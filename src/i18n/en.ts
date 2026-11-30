@@ -290,6 +290,7 @@ export const en = {
         help: "Resources",
         company: "Legal & Company",
         phone: "Phone app",
+        themes: "Theme editor",
         brand: "Brand",
         privacy: "Privacy",
         terms: "Terms",
