@@ -21,7 +21,7 @@ export const COMPARISONS: Comparison[] = [
         what: "T3 Code is a free, MIT-licensed app for driving Claude Code, Codex, OpenCode, Cursor, Grok and other agents from one place, on Mac, Windows and Linux, with a phone app that reaches your computer.",
         difference:
             "Both run the agent CLIs on the plans you already pay for. T3 Code is a chat front end for them, built on Electron. Sikemux is a native app of about 30 MB, drawn on the GPU, that puts each chat in its project with the editor, terminals, Git and a browser tab for each agent.",
-        pickThem: ["You need Windows.", "You want Cursor's or Antigravity's agent in the same list.", "You want a large community and nightly releases."],
+        pickThem: ["You want Cursor's agent in the same list.", "You want a large community."],
         pickSikemux: ["You want a small native app that stays quick with many agents open.", LIMITS, "You want the editor, Git and a browser for each agent on the same project."],
     },
     {
@@ -31,7 +31,7 @@ export const COMPARISONS: Comparison[] = [
         what: "Orca, from Stably, is a free, MIT-licensed app for running a fleet of coding agents such as Claude Code and Codex on your own subscriptions, each in its own Git worktree, with a browser, an iOS Simulator and a phone app beside them. It runs on Apple Silicon and Intel Macs, Windows and Linux.",
         difference:
             "Orca and Sikemux cover much of the same ground: many agents on your own plans, a browser and a Simulator for them, and a phone app. Orca is built around worktrees and a long list of agents, and ships several releases a day. Sikemux is a native app of about 30 MB built around the project and its chats, where a @Chief starts and steers the other agents for you.",
-        pickThem: ["You need Windows or an Intel Mac.", "You want an agent Sikemux doesn't run; Orca lists more than 35.", "You want each task in its own worktree by default."],
+        pickThem: ["You need an Intel Mac.", "You want an agent Sikemux doesn't run; Orca lists more than 35.", "You want each task in its own worktree by default."],
         pickSikemux: ["You want a small native app that stays quick with many agents open.", LIMITS, "You want your Git host, CI, issues, logs and databases on the same project."],
     },
     {
@@ -97,7 +97,7 @@ export const COMPARISONS: Comparison[] = [
         what: "Cursor is an AI code editor built on VS Code. It comes with its own agent, its own models and its own subscription, and it is at its best while you write code by hand with AI completing it.",
         difference:
             "Sikemux has no AI of its own. It runs the coding agents you already pay for, such as Claude Code and Codex, and builds the window around them: each agent gets its own browser tab, an iOS Simulator and your Git, CI, issues and logs on the same project.",
-        pickThem: ["You write most of the code yourself and want AI completions as you type.", "You want one subscription that bundles the editor and the models.", "You need Windows today."],
+        pickThem: ["You write most of the code yourself and want AI completions as you type.", "You want one subscription that bundles the editor and the models."],
         pickSikemux: [
             "Claude Code or Codex does most of the typing, and you want to watch, steer and review it.",
             "You want to keep your Claude or ChatGPT plan instead of paying for another one.",
@@ -129,7 +129,7 @@ export const COMPARISONS: Comparison[] = [
         what: "Warp is a terminal with AI agents built in. Its agents run in the terminal, with Warp's own models and plans.",
         difference:
             "Sikemux is a whole IDE around the agents you already use: chats with Claude Code, Codex and others, a code editor, Git review, a browser per agent and terminals that keep running after you quit.",
-        pickThem: ["You want a terminal first, with AI help on commands.", "You want Warp's own agent and models.", "You need Windows today."],
+        pickThem: ["You want a terminal first, with AI help on commands.", "You want Warp's own agent and models."],
         pickSikemux: [
             "You want the agent's work as a chat you can read, steer and review, not only a terminal scroll.",
             "You want to keep your Claude or ChatGPT plan.",
