@@ -1,0 +1,37 @@
+---
+import type { FeatureId } from "../../../i18n/en";
+import "./feature-cards.css";
+import ChiefVisual from "./ChiefVisual.astro";
+import MemoryVisual from "./MemoryVisual.astro";
+import TuiVisual from "./TuiVisual.astro";
+import HandoffVisual from "./HandoffVisual.astro";
+import LimitsVisual from "./LimitsVisual.astro";
+import BrowserVisual from "./BrowserVisual.astro";
+import VaultVisual from "./VaultVisual.astro";
+import ArtifactsVisual from "./ArtifactsVisual.astro";
+import NotchVisual from "./NotchVisual.astro";
+import PhoneVisual from "./PhoneVisual.astro";
+import ConnectorsVisual from "./ConnectorsVisual.astro";
+
+interface Props {
+    id: FeatureId;
+    alt: string;
+    heroSrc?: string;
+}
+
+const { id, alt, heroSrc } = Astro.props;
+---
+
+<div class="fc-frame" role="img" aria-label={alt}>
+    {id === "chief" && <ChiefVisual />}
+    {id === "memory" && <MemoryVisual />}
+    {id === "tui" && <TuiVisual />}
+    {id === "handoff" && <HandoffVisual />}
+    {id === "limits" && <LimitsVisual />}
+    {id === "browser" && <BrowserVisual />}
+    {id === "vault" && <VaultVisual />}
+    {id === "artifacts" && <ArtifactsVisual />}
+    {id === "notch" && <NotchVisual heroSrc={heroSrc} />}
+    {id === "phone" && <PhoneVisual />}
+    {id === "connectors" && <ConnectorsVisual />}
+</div>

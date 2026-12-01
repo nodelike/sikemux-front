@@ -512,37 +512,12 @@ img {
     position: relative;
     isolation: isolate;
     margin-top: 76px;
-    padding: 96px 84px 84px;
+    padding: 0;
     border-block: 1px solid var(--line);
     overflow: hidden;
+    background: var(--void);
 }
-.dA .hero-stage .art {
-    position: absolute;
-    left: -4%;
-    bottom: 0;
-    z-index: -2;
-    width: 108%;
-    height: 108%;
-    max-width: none;
-    object-fit: cover;
-    object-position: 50% 42%;
-}
-.dA .hero-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(120% 90% at 50% 45%, rgba(6, 6, 7, 0.06) 40%, rgba(6, 6, 7, 0.44) 100%);
-}
-.dA .win {
-    border-radius: min(12px, 1cqi);
-    overflow: hidden;
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.14),
-        0 44px 90px -18px rgba(4, 2, 12, 0.85),
-        0 12px 28px rgba(4, 2, 12, 0.45);
-}
-.dA .win img {
+.dA .hero-stage .hero-framed {
     display: block;
     width: 100%;
     height: auto;
@@ -1263,9 +1238,6 @@ img {
     .dA .body {
         max-width: 44em;
     }
-    .dA .hero-stage {
-        padding: 60px 36px 52px;
-    }
     .dA .frow .fstage {
         padding: 32px;
     }
@@ -1387,7 +1359,7 @@ img {
     }
     .dA .hero-stage {
         margin-top: 48px;
-        padding: 34px 14px 30px;
+        padding: 0;
     }
     .dA .head {
         padding-block: 64px 36px;

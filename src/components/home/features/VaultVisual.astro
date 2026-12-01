@@ -1,0 +1,74 @@
+---
+import { ic, onePasswordIcon } from "./icons";
+---
+
+<div class="fc fc-vault">
+    <div class="fc-vault-top">
+        <h4>Vault</h4>
+        <div class="fc-vault-top-sub">Encrypted details, secrets, payment cards and documents for zero-exposure blind autofill</div>
+    </div>
+
+    <div class="fc-vault-sub">AES-256-GCM · zero-exposure host fill</div>
+
+    <div class="fc-vault-tabs">
+        <span class="fc-vault-tab"><Fragment set:html={ic("user", 0.95)} /> Details <span class="fc-mono" style="color:#6b677c;">1</span></span>
+        <span class="fc-vault-tab is-on"><Fragment set:html={ic("key", 0.95, "#e7e5ef")} /> Secrets <span class="fc-mono" style="color:#b0acc0;">3</span></span>
+        <span class="fc-vault-tab"><Fragment set:html={ic("card", 0.95)} /> Payments <span class="fc-mono" style="color:#6b677c;">1</span></span>
+        <span class="fc-vault-tab"><Fragment set:html={ic("doc", 0.95)} /> Docs <span class="fc-mono" style="color:#6b677c;">0</span></span>
+        <span class="fc-vault-tab"><Fragment set:html={ic("shieldCheck", 0.95)} /> Activity <span class="fc-mono" style="color:#6b677c;">5</span></span>
+    </div>
+
+    <div class="fc-vault-bar">
+        <div class="fc-vault-search">
+            <Fragment set:html={ic("search", 1.05)} />
+            <span>Search vault…</span>
+        </div>
+        <span class="fc-vault-add"><Fragment set:html={ic("plus", 1, "#0d0818")} /> Add secret</span>
+    </div>
+
+    <div class="fc-vault-policy">
+        <span class="fc-pill fc-pill-amber"><Fragment set:html={ic("lock", 0.88, "#ffca85")} /> Ask before filling</span>
+        <span class="fc-pill fc-pill-muted" style="color:#e7e5ef;"><Fragment set:html={onePasswordIcon(1)} /> 1Password</span>
+        <span>Store encrypted in Sikemux Vault or link an <span class="fc-mono" style="color:#b0acc0;">op://</span> reference.</span>
+    </div>
+
+    <div class="fc-vault-info">
+        <Fragment set:html={ic("shieldCheck", 1.25, "#61ffca")} />
+        <span>Encrypted locally with AES-256-GCM. Browser blind-fill keeps values hidden from agents; shell commands and .env files remain readable to local processes.</span>
+    </div>
+
+    <div class="fc-vault-rows">
+        <div class="fc-vault-row">
+            <div class="fc-vault-ico"><Fragment set:html={onePasswordIcon(1.4)} /></div>
+            <div class="fc-vault-meta">
+                <div class="fc-vault-name">
+                    <span>Vercel Production Token</span>
+                    <span class="fc-pill fc-pill-muted" style="font-size:0.78em;color:#e7e5ef;"><Fragment set:html={onePasswordIcon(0.95)} /> 1Password</span>
+                </div>
+                <div class="fc-vault-desc">op://Production/Vercel/deploy-token</div>
+            </div>
+            <span class="fc-domain-pill"><Fragment set:html={ic("lock", 0.85, "#61ffca")} /> vercel.com</span>
+            <span style="display:inline-flex;gap:0.65em;color:#6b677c;"><Fragment set:html={ic("pencil", 1)} /><Fragment set:html={ic("trash", 1)} /></span>
+        </div>
+
+        <div class="fc-vault-row">
+            <div class="fc-vault-ico"><Fragment set:html={ic("key", 1.2, "#ffca85")} /></div>
+            <div class="fc-vault-meta">
+                <div class="fc-vault-name"><span>AWS Staging Deploy Key</span></div>
+                <div class="fc-vault-desc">2 fields · sealed</div>
+            </div>
+            <span class="fc-domain-pill"><Fragment set:html={ic("lock", 0.85, "#61ffca")} /> console.aws.amazon.com</span>
+            <span style="display:inline-flex;gap:0.65em;color:#6b677c;"><Fragment set:html={ic("pencil", 1)} /><Fragment set:html={ic("trash", 1)} /></span>
+        </div>
+
+        <div class="fc-vault-row">
+            <div class="fc-vault-ico"><Fragment set:html={ic("key", 1.2, "#ffca85")} /></div>
+            <div class="fc-vault-meta">
+                <div class="fc-vault-name"><span>Stripe Dashboard</span></div>
+                <div class="fc-vault-desc">o•••@acme-shop.dev</div>
+            </div>
+            <span class="fc-domain-pill"><Fragment set:html={ic("lock", 0.85, "#61ffca")} /> dashboard.stripe.com</span>
+            <span style="display:inline-flex;gap:0.65em;color:#6b677c;"><Fragment set:html={ic("pencil", 1)} /><Fragment set:html={ic("trash", 1)} /></span>
+        </div>
+    </div>
+</div>

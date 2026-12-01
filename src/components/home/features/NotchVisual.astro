@@ -1,0 +1,78 @@
+---
+import wisteriaWallpaper from "../../../assets/revamp/wisteria-wallpaper.webp";
+import heroDark from "../../../assets/revamp/hero-dark.webp";
+import { buddySvg, ic } from "./icons";
+
+interface Props {
+    heroSrc?: string;
+}
+const { heroSrc = heroDark.src } = Astro.props;
+---
+
+<div class="fc fc-notch">
+    <img
+        class="fc-notch-wall"
+        src={wisteriaWallpaper.src}
+        width={wisteriaWallpaper.width}
+        height={wisteriaWallpaper.height}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="sync"
+    />
+    <div class="fc-notch-wash" aria-hidden="true"></div>
+
+    <div class="fc-mac-bar">
+        <div class="fc-mac-bar-l">
+            <strong style="font-weight:700;">Sikemux</strong>
+            <span style="opacity:0.82;">File</span>
+            <span style="opacity:0.82;">Edit</span>
+        </div>
+        <div class="fc-mac-bar-r">
+            <svg viewBox="0 0 26 13" style="width:1.65em;height:0.85em;" fill="none" aria-hidden="true">
+                <rect x="0.75" y="1" width="21.5" height="11" rx="2.6" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" />
+                <rect x="2.8" y="3" width="15.5" height="7" rx="1.2" fill="currentColor" />
+                <path d="M23.8 4.4v4.2a1.4 1.4 0 0 0 0-4.2Z" fill="currentColor" fill-opacity="0.7" />
+            </svg>
+            <span>Mon 9:41 AM</span>
+        </div>
+    </div>
+
+    <div class="fc-island-card">
+        <div class="fc-island-head">
+            <div class="fc-island-who">
+                <Fragment set:html={buddySvg("buddies", "mochi", "waiting", 1.5)} />
+                <span>@Otter</span>
+            </div>
+            <div class="fc-island-status">
+                <span>Needs you</span>
+                <span class="fc-dot fc-dot-amber" style="width:0.55em;height:0.55em;"></span>
+            </div>
+        </div>
+
+        <div>
+            <div style="font-size:1.22em;font-weight:600;color:#f3f2f8;line-height:1.25;">Fix cart rounding flake</div>
+            <div style="display:flex;align-items:center;gap:0.4em;margin-top:0.22em;font-size:0.96em;color:#8f8b9f;">
+                <Fragment set:html={ic("folder", 0.95, "#7c788e")} />
+                <span>storefront</span>
+                <span>·</span>
+                <span>Needs your permission</span>
+            </div>
+        </div>
+
+        <div class="fc-island-cmd">
+            <span style="color:#6b677c;">$</span>
+            <span>pnpm test --filter storefront -- --runInBand</span>
+        </div>
+
+        <div class="fc-island-btns">
+            <span class="fc-island-btn">Deny</span>
+            <span class="fc-island-btn">Always allow</span>
+            <span class="fc-island-btn is-primary">Allow</span>
+        </div>
+    </div>
+
+    <div class="fc-notch-peek">
+        <img src={heroSrc} alt="" aria-hidden="true" loading="eager" decoding="sync" />
+    </div>
+</div>

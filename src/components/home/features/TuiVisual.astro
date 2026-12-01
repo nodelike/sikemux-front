@@ -1,0 +1,94 @@
+---
+import { buddySvg, ic } from "./icons";
+---
+
+<div class="fc fc-tui">
+    <div class="fc-tui-top">
+        <div class="fc-pane-head">
+            <div class="fc-pane-title">
+                <Fragment set:html={buddySvg("glow", "pill", "done", 1.25)} />
+                <span class="fc-trunc">Cart totals a cent off</span>
+                <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "pill", "done", 1.05)} /> @Wren</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75em;">
+                <div class="fc-seg">
+                    <span class="fc-seg-btn is-on"><Fragment set:html={ic("sparkle", 0.95)} /> GUI</span>
+                    <span class="fc-seg-btn"><Fragment set:html={ic("terminal", 0.95)} /> TUI</span>
+                </div>
+                <div class="fc-head-acts">
+                    <Fragment set:html={ic("share", 1.05)} />
+                    <Fragment set:html={ic("more", 1.05)} />
+                    <Fragment set:html={ic("sidebar", 1.05)} />
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-tui-chat">
+            <div class="fc-bubble">
+                Checkout totals are off by a cent on 3× $0.95 items at 19% tax.
+            </div>
+            <div class="fc-worked">
+                <Fragment set:html={buddySvg("glow", "pill", "done", 1.1)} />
+                <span>Worked for 766ms · 1 tool call</span>
+                <Fragment set:html={ic("chevRight", 0.95)} />
+            </div>
+            <div style="font-size:1.08em;line-height:1.5;color:#e7e5ef;">
+                Found the bug: <span class="fc-code-pill">cartTotal</span> multiplies <span class="fc-code-pill">(subtotal - discountCents) * (1 + taxRate)</span> before rounding, which drops a cent on 3× $0.95 items. Patched <span class="fc-code-pill">src/cart.mjs</span> to round tax once.
+            </div>
+        </div>
+    </div>
+
+    <div class="fc-tui-bot">
+        <div class="fc-pane-head">
+            <div class="fc-pane-title">
+                <Fragment set:html={buddySvg("glow", "pill", "done", 1.25)} />
+                <span class="fc-trunc">Cart totals a cent off</span>
+                <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "pill", "done", 1.05)} /> @Wren</span>
+                <span style="color:#a277ff;font-weight:600;margin-left:0.25em;">Done</span>
+                <span style="color:#7c788e;font-weight:400;">· no changes</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75em;">
+                <div class="fc-seg">
+                    <span class="fc-seg-btn"><Fragment set:html={ic("sparkle", 0.95)} /> GUI</span>
+                    <span class="fc-seg-btn is-on"><Fragment set:html={ic("terminal", 0.95)} /> TUI</span>
+                </div>
+                <div class="fc-head-acts">
+                    <Fragment set:html={ic("share", 1.05)} />
+                    <Fragment set:html={ic("more", 1.05)} />
+                    <Fragment set:html={ic("sidebar", 1.05)} />
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-term-body">
+            <div class="fc-cc-box">
+                <span class="fc-cc-box-label">Claude Code</span>
+                <strong style="color:#e7e5ef;">Opus 5.5</strong> <span class="fc-term-dim">· Claude Max · ~/storefront (main)</span>
+            </div>
+
+            <div><span class="fc-term-dim">❯</span> Some orders come out a cent off at checkout. Fix it &amp; test.</div>
+
+            <div>
+                <div><span style="color:#a277ff;">●</span> <strong style="color:#e7e5ef;">Update</strong>(src/cart.mjs)</div>
+                <div style="padding-left:1.3em;">
+                    <div class="fc-term-dim">└ Updated src/cart.mjs with 2 additions and 2 removals</div>
+                    <div class="fc-diff-del">-  const taxed = Math.round((subtotal - disc) * (1 + tax));</div>
+                    <div class="fc-diff-del">-  return Math.max(taxed, 0);</div>
+                    <div class="fc-diff-add">+  const net = Math.max(subtotal - Math.min(disc, subtotal), 0);</div>
+                    <div class="fc-diff-add">+  return net + Math.round(net * taxRate);</div>
+                </div>
+            </div>
+
+            <div>
+                <div><span style="color:#a277ff;">●</span> <strong style="color:#e7e5ef;">Bash</strong>(pnpm test)</div>
+                <div class="fc-term-dim" style="padding-left:1.3em;">└ # tests 8 · pass 8 · fail 0 (142ms)</div>
+            </div>
+
+            <div>
+                <span style="color:#61ffca;">●</span> Fixed tax rounding in <span style="color:#c7b2ff;">src/cart.mjs</span>. All 8 tests pass.
+            </div>
+
+            <div class="fc-term-prompt">❯ Try "add property tests for multi-line discounts"</div>
+        </div>
+    </div>
+</div>

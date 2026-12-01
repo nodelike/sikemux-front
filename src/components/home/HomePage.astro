@@ -18,20 +18,9 @@ import {
     latestRelease,
 } from "../../lib/release";
 
-import wisteriaWallpaper from "../../assets/revamp/wisteria-wallpaper.webp";
+import heroFramed from "../../assets/revamp/hero-framed.webp";
 import heroDark from "../../assets/revamp/hero-dark.webp";
-import fleetShot from "../../assets/revamp/fleet.webp";
-import memoryShot from "../../assets/revamp/memory.webp";
-import tuiShot from "../../assets/revamp/tui.webp";
-import handoffShot from "../../assets/revamp/handoff.webp";
-import limitsShot from "../../assets/revamp/limits.webp";
-import browserShot from "../../assets/revamp/browser.webp";
-import vaultShot from "../../assets/revamp/vault.webp";
-import artifactsShot from "../../assets/revamp/artifacts.webp";
-import notchShot from "../../assets/revamp/notch.webp";
-import phonesShot from "../../assets/revamp/phones.webp";
-import connectorsShot from "../../assets/revamp/connectors.webp";
-import type { FeatureId } from "../../i18n/en";
+import FeatureVisual from "./features/FeatureVisual.astro";
 
 const release = await latestRelease();
 const copy = copyFor(Astro.currentLocale);
@@ -77,7 +66,7 @@ const structuredData = [
         description,
         url: "https://sikemux.com/",
         image: "https://sikemux.com/og.jpg",
-        screenshot: `${origin}${heroDark.src}`,
+        screenshot: `${origin}${heroFramed.src}`,
         featureList: copy.home.featureList,
         applicationCategory: "DeveloperApplication",
         operatingSystem: copy.home.operatingSystem,
@@ -128,20 +117,6 @@ const agentTiles = [
 ];
 
 const DOCS_BASE = "https://docs.sikemux.com/";
-
-const featureShots: Record<FeatureId, ImageMetadata> = {
-    chief: fleetShot,
-    memory: memoryShot,
-    tui: tuiShot,
-    handoff: handoffShot,
-    limits: limitsShot,
-    browser: browserShot,
-    vault: vaultShot,
-    artifacts: artifactsShot,
-    notch: notchShot,
-    phone: phonesShot,
-    connectors: connectorsShot,
-};
 
 const ownBytes = release.dmgBytes ?? 31_890_082;
 const largestBytes = 302_990_563;
@@ -308,26 +283,15 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                     </div>
                     <div class="hero-stage">
                         <img
-                            class="art"
-                            src={wisteriaWallpaper.src}
-                            width={wisteriaWallpaper.width}
-                            height={wisteriaWallpaper.height}
-                            alt=""
-                            aria-hidden="true"
+                            class="hero-framed"
+                            src={heroFramed.src}
+                            width={heroFramed.width}
+                            height={heroFramed.height}
+                            alt={copy.hero.alt}
                             loading="eager"
+                            fetchpriority="high"
                             decoding="async"
                         />
-                        <div class="win">
-                            <img
-                                src={heroDark.src}
-                                width={heroDark.width}
-                                height={heroDark.height}
-                                alt={copy.hero.alt}
-                                loading="eager"
-                                fetchpriority="high"
-                                decoding="async"
-                            />
-                        </div>
                     </div>
                 </section>
 
@@ -378,35 +342,25 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                     </div>
 
                     {
-                        copy.features.items.map((item) => {
-                            const shot = featureShots[item.id];
-                            return (
-                                <article class="frow" id={`f-${item.id}`}>
-                                    <div class="frow-copy">
-                                        <h3>
-                                            <span set:html={item.title} />
-                                            {item.nightly && <span class="nightly">{copy.features.nightly}</span>}
-                                        </h3>
-                                        <p set:html={item.line} />
-                                        <a class="flink" href={`${DOCS_BASE}${item.docs}`} target="_blank" rel="noopener">
-                                            {copy.features.docsLabel} <span aria-hidden="true">→</span>
-                                        </a>
+                        copy.features.items.map((item) => (
+                            <article class="frow" id={`f-${item.id}`}>
+                                <div class="frow-copy">
+                                    <h3>
+                                        <span set:html={item.title} />
+                                        {item.nightly && <span class="nightly">{copy.features.nightly}</span>}
+                                    </h3>
+                                    <p set:html={item.line} />
+                                    <a class="flink" href={`${DOCS_BASE}${item.docs}`} target="_blank" rel="noopener">
+                                        {copy.features.docsLabel} <span aria-hidden="true">→</span>
+                                    </a>
+                                </div>
+                                <div class="fstage">
+                                    <div class="fshot">
+                                        <FeatureVisual id={item.id} alt={item.alt} heroSrc={heroDark.src} />
                                     </div>
-                                    <div class="fstage">
-                                        <div class:list={["fshot", { "fshot-raw": item.raw }]}>
-                                            <img
-                                                src={shot.src}
-                                                width={shot.width}
-                                                height={shot.height}
-                                                alt={item.alt}
-                                                loading="lazy"
-                                                decoding="async"
-                                            />
-                                        </div>
-                                    </div>
-                                </article>
-                            );
-                        })
+                                </div>
+                            </article>
+                        ))
                     }
 
                     <div class="conns">

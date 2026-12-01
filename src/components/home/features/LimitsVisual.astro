@@ -1,0 +1,136 @@
+---
+import { ic, ticksHtml } from "./icons";
+---
+
+<div class="fc fc-limits">
+    <div class="fc-limits-bg" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e1e21;padding-bottom:0.8em;">
+            <span style="font-weight:600;color:#b0acc0;">@Chief · storefront</span>
+            <span style="color:#7c788e;">GUI · TUI</span>
+        </div>
+        <div style="align-self:flex-end;background:#131316;border:1px solid #1e1e21;border-radius:0.8em;padding:0.9em 1.2em;width:28em;">
+            Ship the checkout rounding fix and Stripe webhook retries in parallel worktrees.
+        </div>
+        <div style="color:#b0acc0;line-height:1.7;">
+            Splitting the checkout release across three isolated worktrees:<br />
+            • @Cedar → feat/cart-rounding (Claude Opus 5.5)<br />
+            • @Rowan → feat/stripe-webhooks (Codex)<br />
+            • @Bramble → feat/refund-audit (Gemini 4 Neon)
+        </div>
+        <div style="margin-top:auto;height:5.5em;border-radius:0.8em;background:#131316;border:1px solid #2a243d;"></div>
+    </div>
+
+    <div class="fc-lim-card">
+        <div class="fc-lim-sec">
+            <div class="fc-lim-sec-h">
+                <img src="/icons/agents/claude.svg" alt="" style="width:1.25em;height:1.25em;" />
+                <span>CLAUDE</span>
+                <span style="margin-left:auto;color:#7c788e;order:2;"><Fragment set:html={ic("plus", 1.05)} /></span>
+            </div>
+
+            <div class="fc-lim-acct">
+                <span class="fc-orb" style="background:linear-gradient(135deg,#ffd166,#e67e22);"></span>
+                <span>Personal</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Session</span>
+                <Fragment set:html={ticksHtml(22)} />
+                <span class="fc-lim-pct">22%</span>
+                <span class="fc-lim-reset">2h 57m</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Week</span>
+                <Fragment set:html={ticksHtml(48)} />
+                <span class="fc-lim-pct">48%</span>
+                <span class="fc-lim-reset">4d 19h</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Sonnet · week</span>
+                <Fragment set:html={ticksHtml(14)} />
+                <span class="fc-lim-pct">14%</span>
+                <span class="fc-lim-reset">4d 19h</span>
+            </div>
+
+            <div class="fc-lim-acct" style="margin-top:0.35em;">
+                <span class="fc-orb" style="background:linear-gradient(135deg,#ff9f43,#ee5253);"></span>
+                <span>Work</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Session</span>
+                <Fragment set:html={ticksHtml(18)} />
+                <span class="fc-lim-pct">18%</span>
+                <span class="fc-lim-reset">2h</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Week</span>
+                <Fragment set:html={ticksHtml(74, 20, true)} />
+                <span class="fc-lim-pct is-warn">74%</span>
+                <span class="fc-lim-reset">3d</span>
+            </div>
+
+            <div class="fc-lim-acct" style="margin-top:0.35em;">
+                <span class="fc-orb" style="background:linear-gradient(135deg,#ee5253,#10ac84);"></span>
+                <span>Team</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Session</span>
+                <Fragment set:html={ticksHtml(9)} />
+                <span class="fc-lim-pct">9%</span>
+                <span class="fc-lim-reset">2h</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Week</span>
+                <Fragment set:html={ticksHtml(38)} />
+                <span class="fc-lim-pct">38%</span>
+                <span class="fc-lim-reset">1d</span>
+            </div>
+        </div>
+
+        <div class="fc-lim-sec">
+            <div class="fc-lim-sec-h">
+                <img src="/icons/agents/codex.svg" alt="" style="width:1.25em;height:1.25em;" />
+                <span>CODEX</span>
+                <span class="fc-pill fc-pill-muted" style="font-size:0.85em;letter-spacing:0;text-transform:none;padding:0.1em 0.48em;">Pro</span>
+                <span style="margin-left:auto;color:#7c788e;order:2;"><Fragment set:html={ic("plus", 1.05)} /></span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Session</span>
+                <Fragment set:html={ticksHtml(38)} />
+                <span class="fc-lim-pct">38%</span>
+                <span class="fc-lim-reset">3h 10m</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Week</span>
+                <Fragment set:html={ticksHtml(24)} />
+                <span class="fc-lim-pct">24%</span>
+                <span class="fc-lim-reset">5d</span>
+            </div>
+        </div>
+
+        <div class="fc-lim-sec">
+            <div class="fc-lim-sec-h">
+                <img src="/icons/agents/antigravity.svg" alt="" style="width:1.25em;height:1.25em;" />
+                <span>ANTIGRAVITY</span>
+                <span style="margin-left:auto;color:#7c788e;order:2;"><Fragment set:html={ic("plus", 1.05)} /></span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Session</span>
+                <Fragment set:html={ticksHtml(6)} />
+                <span class="fc-lim-pct">6%</span>
+                <span class="fc-lim-reset">2h 45m</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Week</span>
+                <Fragment set:html={ticksHtml(14)} />
+                <span class="fc-lim-pct">14%</span>
+                <span class="fc-lim-reset">5d 12h</span>
+            </div>
+            <div class="fc-lim-row">
+                <span>Claude &amp; GPT · week</span>
+                <Fragment set:html={ticksHtml(28)} />
+                <span class="fc-lim-pct">28%</span>
+                <span class="fc-lim-reset">6d 1h</span>
+            </div>
+        </div>
+    </div>
+</div>

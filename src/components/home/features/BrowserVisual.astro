@@ -1,0 +1,139 @@
+---
+import { ic } from "./icons";
+---
+
+<div class="fc fc-browser">
+    <div class="fc-br-tabs">
+        <div class="fc-br-tool-pill">
+            <Fragment set:html={ic("bell", 1.05)} />
+            <Fragment set:html={ic("list", 1.05)} />
+        </div>
+        <div class="fc-br-tab">
+            <Fragment set:html={ic("screen", 1, "#61ffca")} />
+            <span>Site</span>
+        </div>
+        <div class="fc-br-tab is-on">
+            <Fragment set:html={ic("globe", 1, "#b0acc0")} />
+            <span>Acme cart</span>
+        </div>
+        <span style="color:#7c788e;margin-left:0.2em;"><Fragment set:html={ic("plus", 1.05)} /></span>
+        <span style="margin-left:auto;color:#7c788e;"><Fragment set:html={ic("expand", 1.05)} /></span>
+    </div>
+
+    <div class="fc-br-urlbar">
+        <div class="fc-br-nav">
+            <Fragment set:html={ic("back", 1.05)} />
+            <Fragment set:html={ic("fwd", 1.05)} />
+            <Fragment set:html={ic("refresh", 1, "#b0acc0")} />
+        </div>
+        <div class="fc-br-address">
+            <span class="fc-prof-trigger">
+                <Fragment set:html={ic("user", 0.98, "#a277ff")} />
+                <span>Default</span>
+            </span>
+            <span class="fc-br-url">http://localhost:5173/cart.html</span>
+        </div>
+        <div class="fc-br-nav" style="color:#8f8b9f;">
+            <Fragment set:html={ic("expand", 1.02)} />
+            <Fragment set:html={ic("annotate", 1.02)} />
+            <Fragment set:html={ic("external", 1.02)} />
+        </div>
+    </div>
+
+    <div class="fc-prof-menu">
+        <div class="fc-prof-item is-on">
+            <Fragment set:html={ic("user", 1.05, "#e7e5ef")} />
+            <span>Default</span>
+            <span style="margin-left:auto;"><Fragment set:html={ic("check", 1.05, "#a277ff")} /></span>
+        </div>
+        <div class="fc-prof-item">
+            <Fragment set:html={ic("briefcase", 1.05, "#8f8b9f")} />
+            <span>Work</span>
+            <span class="fc-prof-sub">signed in</span>
+        </div>
+        <div class="fc-prof-item">
+            <Fragment set:html={ic("home", 1.05, "#8f8b9f")} />
+            <span>Personal</span>
+        </div>
+        <div class="fc-prof-item">
+            <Fragment set:html={ic("flask", 1.05, "#8f8b9f")} />
+            <span>Staging QA</span>
+            <span class="fc-prof-sub">isolated</span>
+        </div>
+        <div class="fc-prof-sep"></div>
+        <div class="fc-prof-item" style="color:#9f9bb0;">
+            <Fragment set:html={ic("plus", 1.05, "#7c788e")} />
+            <span>New profile…</span>
+        </div>
+        <div class="fc-prof-item" style="color:#9f9bb0;">
+            <Fragment set:html={ic("settings", 1.05, "#7c788e")} />
+            <span>Manage profiles…</span>
+        </div>
+    </div>
+
+    <div class="fc-br-page">
+        <div class="fc-cart-top">
+            <div class="fc-cart-brand">
+                <span style="width:1.45em;height:1.45em;border-radius:0.35em;background:linear-gradient(135deg,#61ffca,#a277ff);display:inline-block;"></span>
+                <span>Acme Supply</span>
+                <span style="font-weight:400;color:#6b677c;margin-left:0.6em;font-size:0.9em;">Shop · Desk · Cart</span>
+            </div>
+            <span class="fc-cart-badge"><span class="fc-dot fc-dot-mint" style="width:0.45em;height:0.45em;"></span> staging</span>
+        </div>
+
+        <div style="margin-top:1.15em;">
+            <div style="font-size:1.55em;font-weight:600;letter-spacing:-0.02em;color:#e7e5ef;">Your cart</div>
+            <div style="font-size:0.95em;color:#7c788e;margin-top:0.15em;">6 items · ships tomorrow from Portland</div>
+        </div>
+
+        <div class="fc-cart-grid">
+            <div class="fc-cart-card">
+                <div class="fc-cart-line">
+                    <div>
+                        <div style="color:#e7e5ef;font-weight:500;">HB pencil</div>
+                        <div style="font-size:0.85em;color:#6b677c;">Graphite · cedar × 3</div>
+                    </div>
+                    <span class="fc-mono" style="color:#e7e5ef;">$3.15</span>
+                </div>
+                <div class="fc-cart-line" style="padding-top:0.6em;border-top:1px solid #1a1a20;">
+                    <div>
+                        <div style="color:#e7e5ef;font-weight:500;">Dot-grid notebook</div>
+                        <div style="font-size:0.85em;color:#6b677c;">A5 · 160 pages · charcoal</div>
+                    </div>
+                    <span class="fc-mono" style="color:#e7e5ef;">$14.00</span>
+                </div>
+                <div class="fc-cart-line" style="padding-top:0.6em;border-top:1px solid #1a1a20;">
+                    <div>
+                        <div style="color:#e7e5ef;font-weight:500;">Brass sharpener</div>
+                        <div style="font-size:0.85em;color:#6b677c;">Single blade × 2</div>
+                    </div>
+                    <span class="fc-mono" style="color:#e7e5ef;">$17.00</span>
+                </div>
+            </div>
+
+            <div class="fc-cart-card">
+                <div class="fc-cart-line">
+                    <span>Subtotal</span>
+                    <span class="fc-mono" style="color:#e7e5ef;">$34.15</span>
+                </div>
+                <div class="fc-cart-line">
+                    <span>Discount <span class="fc-code-pill" style="font-size:0.82em;margin-left:0.25em;">WELCOME10</span></span>
+                    <span class="fc-mono" style="color:#61ffca;">−$3.42</span>
+                </div>
+                <div class="fc-cart-line">
+                    <span>Tax, 7.5%</span>
+                    <span class="fc-mono" style="color:#e7e5ef;">$2.30</span>
+                </div>
+                <div class="fc-cart-total">
+                    <span>Total</span>
+                    <span class="fc-mono">$33.03</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4em;padding:0.45em 0.65em;border-radius:0.45em;background:rgba(97,255,202,0.08);border:1px solid rgba(97,255,202,0.22);color:#61ffca;font-size:0.84em;">
+                    <Fragment set:html={ic("check", 0.95, "#61ffca")} />
+                    <span>Receipt matches: $33.03</span>
+                </div>
+                <div class="fc-cart-cta">Check out · $33.03</div>
+            </div>
+        </div>
+    </div>
+</div>

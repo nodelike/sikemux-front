@@ -1,0 +1,158 @@
+---
+import { buddySvg, ic } from "./icons";
+---
+
+<div class="fc fc-art">
+    <div class="fc-art-chat">
+        <div class="fc-pane-head">
+            <div class="fc-pane-title">
+                <Fragment set:html={buddySvg("glow", "pill", "done", 1.2)} />
+                <span class="fc-trunc">Check…</span>
+                <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "pill", "done", 1.02)} /> @Wren</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.65em;">
+                <div class="fc-seg">
+                    <span class="fc-seg-btn is-on"><Fragment set:html={ic("sparkle", 0.9)} /> GUI</span>
+                    <span class="fc-seg-btn"><Fragment set:html={ic("terminal", 0.9)} /> TUI</span>
+                </div>
+                <div class="fc-head-acts">
+                    <Fragment set:html={ic("more", 1)} />
+                    <Fragment set:html={ic("sidebar", 1)} />
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-art-feed">
+            <div class="fc-bubble">
+                Check checkout-api p95 latency in SigNoz.
+            </div>
+            <div class="fc-time">18:08</div>
+
+            <div class="fc-worked">
+                <Fragment set:html={buddySvg("glow", "pill", "done", 1.1)} />
+                <span>Worked for 2s · 2 tool calls</span>
+                <Fragment set:html={ic("chevRight", 0.95)} />
+            </div>
+
+            <div class="fc-art-embed">
+                <div class="fc-art-thumb">
+                    <div style="display:flex;gap:0.25em;">
+                        <span style="flex:1;height:1.1em;border-radius:0.18em;background:#131316;border:1px solid #1e1e24;display:grid;place-items:center;font-size:0.55em;color:#ff6767;font-weight:700;">3.1s</span>
+                        <span style="flex:1;height:1.1em;border-radius:0.18em;background:#131316;border:1px solid #1e1e24;display:grid;place-items:center;font-size:0.55em;color:#61ffca;font-weight:700;">390ms</span>
+                    </div>
+                    <svg viewBox="0 0 100 26" style="width:100%;height:1.6em;" aria-hidden="true">
+                        <path d="M2 22 L28 22 L33 5 L72 6 L78 21 L98 21" fill="none" stroke="#a277ff" stroke-width="2" />
+                        <line x1="76" y1="2" x2="76" y2="24" stroke="#61ffca" stroke-width="1.5" stroke-dasharray="2 2" />
+                    </svg>
+                </div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:1em;font-weight:600;color:#e7e5ef;line-height:1.25;">Checkout p95 latency</div>
+                    <div style="font-size:0.84em;color:#7c788e;margin-top:0.2em;">In a tab on the desk</div>
+                </div>
+                <span class="fc-btn-sm" style="display:inline-flex;align-items:center;gap:0.35em;">
+                    <Fragment set:html={ic("screen", 0.9)} /> Open
+                </span>
+            </div>
+
+            <div style="font-size:1.05em;line-height:1.45;color:#e7e5ef;">
+                Checkout p95 dropped from <strong>3.1 s</strong> to <strong style="color:#61ffca;">390 ms</strong> after the 12:05 deploy. Pinned to Artifacts.
+            </div>
+        </div>
+    </div>
+
+    <div class="fc-art-pane">
+        <div class="fc-br-tabs">
+            <div class="fc-br-tool-pill">
+                <Fragment set:html={ic("bell", 1)} />
+                <Fragment set:html={ic("list", 1)} />
+            </div>
+            <div class="fc-br-tab is-on" style="min-width:0;">
+                <Fragment set:html={ic("screen", 0.95, "#b0acc0")} />
+                <span>Checkout p95 latency</span>
+            </div>
+            <span style="color:#7c788e;"><Fragment set:html={ic("plus", 1)} /></span>
+            <span style="margin-left:auto;color:#7c788e;"><Fragment set:html={ic("expand", 1)} /></span>
+        </div>
+
+        <div class="fc-art-subbar">
+            <span style="display:inline-flex;align-items:center;gap:0.5em;font-weight:500;">
+                <Fragment set:html={ic("screen", 1, "#8f8b9f")} />
+                <span>Checkout p95 latency</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:0.85em;color:#7c788e;">
+                <Fragment set:html={ic("pin", 1, "#a277ff")} />
+                <Fragment set:html={ic("share", 1)} />
+                <Fragment set:html={ic("expand", 1)} />
+                <Fragment set:html={ic("external", 1)} />
+            </span>
+        </div>
+
+        <div class="fc-art-body">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1em;">
+                <div>
+                    <div style="font-size:1.25em;font-weight:600;line-height:1.22;color:#e7e5ef;">Checkout p95 latency, last 24 hours</div>
+                </div>
+                <div style="text-align:right;font-size:0.86em;color:#7c788e;font-family:var(--mono);line-height:1.35;flex:none;">
+                    SigNoz · checkout-api<br />production
+                </div>
+            </div>
+
+            <div class="fc-art-kpis">
+                <div class="fc-kpi">
+                    <span>p95 before the fix</span>
+                    <b style="color:#ff6767;">3.1 s</b>
+                </div>
+                <div class="fc-kpi">
+                    <span>p95 now</span>
+                    <b style="color:#61ffca;">390 ms</b>
+                </div>
+                <div class="fc-kpi">
+                    <span>Failed checkouts</span>
+                    <b style="color:#e7e5ef;">212 → 0</b>
+                </div>
+            </div>
+
+            <div class="fc-chart-box">
+                <svg viewBox="0 0 320 132" style="width:100%;height:100%;display:block;" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="art-spike-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#a277ff" stop-opacity="0.34" />
+                            <stop offset="100%" stop-color="#a277ff" stop-opacity="0.02" />
+                        </linearGradient>
+                    </defs>
+                    <g stroke="#1a1a21" stroke-width="1">
+                        <line x1="34" y1="16" x2="310" y2="16" />
+                        <line x1="34" y1="46" x2="310" y2="46" />
+                        <line x1="34" y1="76" x2="310" y2="76" />
+                        <line x1="34" y1="106" x2="310" y2="106" />
+                    </g>
+                    <rect x="108" y="16" width="114" height="90" fill="rgba(255,103,103,0.09)" />
+                    <path
+                        d="M34 97 L52 96 L70 98 L88 95 L102 97 L112 24 L124 31 L138 26 L152 29 L168 21 L182 33 L196 25 L210 28 L218 22 L225 96 L246 97 L268 96 L290 98 L310 96 L310 106 L34 106 Z"
+                        fill="url(#art-spike-fill)"
+                    />
+                    <path
+                        d="M34 97 L52 96 L70 98 L88 95 L102 97 L112 24 L124 31 L138 26 L152 29 L168 21 L182 33 L196 25 L210 28 L218 22 L225 96 L246 97 L268 96 L290 98 L310 96"
+                        fill="none"
+                        stroke="#a277ff"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                    />
+                    <line x1="222" y1="12" x2="222" y2="106" stroke="#61ffca" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <text x="227" y="24" fill="#61ffca" font-size="8.2" font-family="JetBrains Mono, monospace">fix deployed 12:05</text>
+                    <text x="118" y="99" fill="#ff7b82" font-size="8.5" font-family="JetBrains Mono, monospace">payments timeout</text>
+                    <g fill="#6b677c" font-size="8.5" font-family="JetBrains Mono, monospace">
+                        <text x="4" y="19">3.6 s</text>
+                        <text x="4" y="49">2.4 s</text>
+                        <text x="4" y="79">1.2 s</text>
+                        <text x="20" y="109">0</text>
+                        <text x="34" y="122">17:00</text>
+                        <text x="108" y="122">01:00</text>
+                        <text x="190" y="122">09:00</text>
+                        <text x="278" y="122">17:00</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>

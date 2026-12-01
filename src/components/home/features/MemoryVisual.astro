@@ -1,0 +1,135 @@
+---
+import { ic } from "./icons";
+---
+
+<div class="fc fc-mem">
+    <aside class="fc-mem-nav">
+        <div class="fc-mem-proj">
+            <b>storefront</b>
+            <span>~/code/storefront</span>
+        </div>
+
+        <div class="fc-mem-tab is-on">
+            <Fragment set:html={ic("book", 1.05, "#e7e5ef")} />
+            <span>Rules</span>
+            <span class="fc-cnt">5</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("shield", 1.05)} />
+            <span>Places</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("git", 1.05)} />
+            <span>Landing</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("bolt", 1.05)} />
+            <span>Automation</span>
+        </div>
+
+        <div class="fc-mem-hr"></div>
+
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("settings", 1.05)} />
+            <span>General</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("play", 1.05)} />
+            <span>Processes</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("wrench", 1.05)} />
+            <span>Setup</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("git", 1.05)} />
+            <span>Git</span>
+        </div>
+        <div class="fc-mem-tab">
+            <Fragment set:html={ic("code", 1.05)} />
+            <span class="fc-mono" style="font-size:0.92em;">sikemux.json</span>
+        </div>
+    </aside>
+
+    <div class="fc-mem-main">
+        <div class="fc-dream-strip">
+            <Fragment set:html={ic("moon", 1, "#a277ff")} />
+            <b>Dreamed 14m ago</b>
+            <span>·</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">merged 2 notes, retired 1 stale</span>
+            <span class="fc-dream-btn"><Fragment set:html={ic("moon", 0.9)} /> Dream now</span>
+            <Fragment set:html={ic("chevDown", 0.95)} />
+        </div>
+
+        <div class="fc-mem-body">
+            <div class="fc-mem-card">
+                <div class="fc-mem-card-h">
+                    <div class="fc-mem-card-h-top">
+                        <b>Yours</b>
+                        <em>2</em>
+                    </div>
+                    <div class="fc-mem-card-sub">Kept from your own words. Synced across every project and agent harness.</div>
+                </div>
+
+                <div class="fc-rule-row">
+                    <div class="fc-rule-txt">Keep replies short and direct.</div>
+                    <div class="fc-rule-meta">
+                        <span class="fc-pill fc-pill-violet">Personal</span>
+                        <span>You · 2d ago</span>
+                    </div>
+                </div>
+
+                <div class="fc-rule-row">
+                    <div class="fc-rule-txt">Keep each test in <span class="fc-code-pill">test/</span> beside the file it covers in <span class="fc-code-pill">src/</span>.</div>
+                    <div class="fc-rule-meta">
+                        <span class="fc-pill fc-pill-muted">Personal</span>
+                        <span>You · 18 Nov</span>
+                    </div>
+                    <div class="fc-offer">
+                        <div class="fc-offer-txt">
+                            <b>@Chief</b> · Everyone's agents on storefront would follow this too.
+                        </div>
+                        <div class="fc-offer-acts">
+                            <span class="fc-btn-sm">Move to storefront</span>
+                            <span class="fc-btn-ghost">Not now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-mem-card">
+                <div class="fc-mem-card-h">
+                    <div class="fc-mem-card-h-top">
+                        <b>storefront</b>
+                        <em>3</em>
+                        <span style="margin-left:auto;display:inline-flex;align-items:center;gap:0.4em;opacity:0.85;">
+                            <img src="/icons/agents/claude.svg" alt="" style="width:1em;height:1em;" />
+                            <img src="/icons/agents/codex.svg" alt="" style="width:1em;height:1em;" />
+                            <img src="/icons/agents/antigravity.svg" alt="" style="width:1em;height:1em;" />
+                            <img src="/icons/agents/opencode-dark.svg" alt="" style="width:1em;height:1em;" />
+                        </span>
+                    </div>
+                    <div class="fc-mem-card-sub">Every agent on storefront follows these — survives compaction and handoffs.</div>
+                </div>
+
+                <div class="fc-rule-row">
+                    <div class="fc-rule-txt">Never print Stripe API keys in a reply or log.</div>
+                    <div class="fc-rule-meta">
+                        <span class="fc-pill fc-pill-muted"><Fragment set:html={ic("lock", 0.85)} /> Sensitive</span>
+                        <span class="fc-pill fc-pill-mint">Pinned</span>
+                        <span>You · 18 Nov</span>
+                    </div>
+                </div>
+
+                <div class="fc-rule-row">
+                    <div class="fc-rule-txt">Tax rounds once on the cart subtotal in <span class="fc-code-pill">src/cart.mjs</span>.</div>
+                    <div class="fc-rule-meta">
+                        <span class="fc-pill fc-pill-amber">Stale · file changed</span>
+                        <span>Noted by @Wren</span>
+                        <span style="margin-left:auto;color:#b0acc0;">Still stands</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,196 @@
+---
+import { buddySvg, ic, ticksHtml } from "./icons";
+---
+
+<div class="fc fc-chief">
+    <div class="fc-chief-main">
+        <div class="fc-pane-head">
+            <div class="fc-pane-title">
+                <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:1.25em;height:1.25em;" />
+                <span style="font-weight:600;">@Chief</span>
+                <span style="color:#7c788e;font-weight:400;">storefront</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75em;">
+                <div class="fc-seg">
+                    <span class="fc-seg-btn is-on"><Fragment set:html={ic("sparkle", 0.95)} /> GUI</span>
+                    <span class="fc-seg-btn"><Fragment set:html={ic("terminal", 0.95)} /> TUI</span>
+                </div>
+                <div class="fc-head-acts">
+                    <Fragment set:html={ic("share", 1.1)} />
+                    <Fragment set:html={ic("more", 1.1)} />
+                    <Fragment set:html={ic("sidebar", 1.1)} />
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-chief-feed">
+            <div class="fc-bubble">
+                Ship the checkout rounding fix and Stripe webhook retries in parallel worktrees.
+            </div>
+            <div class="fc-time">18:09</div>
+
+            <div class="fc-worked">
+                <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:1.15em;height:1.15em;" />
+                <span>Worked for 961ms · 1 tool call</span>
+                <Fragment set:html={ic("chevRight", 0.95)} />
+            </div>
+
+            <div class="fc-chief-prose">
+                Splitting the checkout release across three isolated worktrees so every worker ships in parallel:
+            </div>
+
+            <div class="fc-chief-list">
+                <div class="fc-chief-item">
+                    <span style="color:#7c788e;">•</span>
+                    <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "squircle", "working", 1.2)} /> @Cedar</span>
+                    <span>→</span>
+                    <span class="fc-code-pill">feat/cart-rounding</span>
+                    <span style="color:#8f8b9f;">(Claude Opus 5.5)</span>
+                </div>
+                <div class="fc-chief-item">
+                    <span style="color:#7c788e;">•</span>
+                    <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "orb", "working", 1.2)} /> @Rowan</span>
+                    <span>→</span>
+                    <span class="fc-code-pill">feat/stripe-webhooks</span>
+                    <span style="color:#8f8b9f;">(Codex)</span>
+                </div>
+                <div class="fc-chief-item">
+                    <span style="color:#7c788e;">•</span>
+                    <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "pill", "working", 1.2)} /> @Bramble</span>
+                    <span>→</span>
+                    <span class="fc-code-pill">feat/refund-audit</span>
+                    <span style="color:#8f8b9f;">(Gemini 4 Neon)</span>
+                </div>
+            </div>
+
+            <div class="fc-chief-prose" style="color:#9f9bb0;margin-top:0.2em;">
+                All three worktrees are running with their own ports and git branches. I'll land each branch once CI passes.
+            </div>
+
+            <div class="fc-chief-done">
+                <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:1.15em;height:1.15em;" />
+                <span style="color:#a277ff;font-weight:600;">Done</span>
+                <span style="color:#7c788e;">· landed</span>
+            </div>
+        </div>
+
+        <div class="fc-composer">
+            <div class="fc-composer-ph">Tell @Chief what you want, / for commands, $ for skills</div>
+            <div class="fc-composer-bar">
+                <div class="fc-composer-left">
+                    <Fragment set:html={ic("plus", 1.05)} />
+                    <span style="display:inline-flex;align-items:center;gap:0.3em;"><Fragment set:html={ic("layers", 1)} /> Stash</span>
+                    <span style="display:inline-flex;align-items:center;gap:0.25em;color:#a277ff;font-weight:600;"><Fragment set:html={ic("bolt", 0.95, "#a277ff")} /> YOLO</span>
+                    <span style="display:inline-flex;align-items:center;gap:0.35em;color:#d6d3e3;">
+                        <img src="/icons/agents/claude.svg" alt="" style="width:1.05em;height:1.05em;" />
+                        Default · Auto
+                    </span>
+                </div>
+                <span class="fc-send-btn"><Fragment set:html={ic("arrowUp", 1.05)} /></span>
+            </div>
+        </div>
+
+        <div class="fc-foot-strip">
+            <span style="display:inline-flex;align-items:center;gap:0.35em;"><Fragment set:html={ic("laptop", 0.95)} /> This host</span>
+            <span>/</span>
+            <span style="display:inline-flex;align-items:center;gap:0.35em;color:#61ffca;"><Fragment set:html={ic("folder", 0.95, "#61ffca")} /> <span style="color:#b0acc0;">storefront</span></span>
+            <span>/</span>
+            <span style="display:inline-flex;align-items:center;gap:0.35em;"><Fragment set:html={ic("git", 0.95)} /> main</span>
+        </div>
+    </div>
+
+    <div class="fc-chief-rail">
+        <div class="fc-rail-tabs">
+            <span class="is-on">storefront</span>
+            <span>All projects</span>
+        </div>
+
+        <div class="fc-tree">
+            <div class="fc-tree-row is-active">
+                <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:1.1em;height:1.1em;" />
+                <span class="fc-r-title">@Chief</span>
+                <span class="fc-r-who">Chief of staff</span>
+            </div>
+            <div class="fc-tree-kids">
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "squircle", "working", 1.15)} />
+                    <span class="fc-r-title">Fix cart rounding</span>
+                    <span class="fc-r-who">@Cedar</span>
+                </div>
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "orb", "working", 1.15)} />
+                    <span class="fc-r-title">Retry Stripe webhooks</span>
+                    <span class="fc-r-who">@Rowan</span>
+                </div>
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "pill", "working", 1.15)} />
+                    <span class="fc-r-title">Audit refund edge cases</span>
+                    <span class="fc-r-who">@Bramble</span>
+                </div>
+            </div>
+
+            <div class="fc-tree-row" style="margin-top:0.25em;">
+                <Fragment set:html={buddySvg("glow", "monitor", "done", 1.15)} />
+                <span class="fc-r-title">Checkout flow refactor</span>
+                <span class="fc-r-who">@Flint</span>
+            </div>
+            <div class="fc-tree-kids">
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "dome", "working", 1.15)} />
+                    <span class="fc-r-title">Cart totals property t…</span>
+                    <span class="fc-twinkle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "squircle", "working", 1.15)} />
+                    <span class="fc-r-title">Stripe webhook retries</span>
+                    <span class="fc-twinkle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="fc-tree-row">
+                    <Fragment set:html={buddySvg("glow", "orb", "done", 1.15)} />
+                    <span class="fc-r-title">Tax rules per country</span>
+                    <span class="fc-r-who">@Kite</span>
+                </div>
+            </div>
+
+            <div class="fc-tree-row" style="margin-top:0.2em;">
+                <Fragment set:html={buddySvg("glow", "pill", "working", 1.15)} />
+                <span class="fc-r-title">Pre-push hook tests</span>
+                <span class="fc-twinkle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="fc-tree-row">
+                <Fragment set:html={buddySvg("glow", "dome", "idle", 1.15)} />
+                <span class="fc-r-title">Product search ranking</span>
+                <span class="fc-r-who">@Pine</span>
+            </div>
+        </div>
+
+        <div class="fc-rail-sec">Pinned</div>
+        <div class="fc-tree-row">
+            <img src="/icons/agents/claude.svg" alt="" style="width:1.05em;height:1.05em;" />
+            <span class="fc-r-title">Release checklist for v2</span>
+            <Fragment set:html={ic("pin", 0.9, "#7c788e")} />
+        </div>
+
+        <div class="fc-rail-sec">Recent</div>
+        <div class="fc-tree-row">
+            <img src="/icons/agents/claude.svg" alt="" style="width:1.05em;height:1.05em;" />
+            <span class="fc-r-title" style="color:#9f9bb0;">Migrate to Postgres 17</span>
+            <span class="fc-r-who">45m</span>
+        </div>
+
+        <div class="fc-rail-foot">
+            <div class="fc-rail-lim" style="font-size:0.78em;letter-spacing:0.08em;color:#6b677c;font-family:var(--mono);">
+                <span>LIMITS</span>
+                <span style="display:inline-flex;gap:0.5em;"><Fragment set:html={ic("refresh", 1)} /><Fragment set:html={ic("plus", 1)} /></span>
+            </div>
+            <div class="fc-rail-lim">
+                <span style="display:inline-flex;align-items:center;gap:0.45em;">
+                    <span class="fc-orb" style="width:0.95em;height:0.95em;background:linear-gradient(135deg,#ffd166,#e67e22);"></span>
+                    Personal
+                </span>
+                <Fragment set:html={ticksHtml(26, 16, false, true)} />
+                <span class="fc-mono" style="font-size:0.9em;color:#e7e5ef;">22% <span style="color:#7c788e;">48%</span></span>
+            </div>
+        </div>
+    </div>
+</div>

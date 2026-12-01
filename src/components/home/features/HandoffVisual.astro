@@ -1,0 +1,77 @@
+---
+import { buddySvg, ic } from "./icons";
+---
+
+<div class="fc fc-handoff">
+    <div class="fc-pane-head">
+        <div class="fc-pane-title">
+            <span class="fc-at-pill" style="color:#e7e5ef;">
+                <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:1em;height:1em;" />
+                @Chief
+            </span>
+            <Fragment set:html={ic("chevRight", 0.95, "#55526a")} />
+            <Fragment set:html={buddySvg("glow", "squircle", "working", 1.2)} />
+            <span class="fc-trunc">Cart rounding &amp; property tests</span>
+            <span class="fc-at-pill"><Fragment set:html={buddySvg("glow", "squircle", "working", 1.02)} /> @Vega</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75em;">
+            <div class="fc-seg">
+                <span class="fc-seg-btn is-on"><Fragment set:html={ic("sparkle", 0.95)} /> GUI</span>
+                <span class="fc-seg-btn"><Fragment set:html={ic("terminal", 0.95)} /> TUI</span>
+            </div>
+            <div class="fc-head-acts">
+                <Fragment set:html={ic("share", 1.05)} />
+                <Fragment set:html={ic("more", 1.05)} />
+                <Fragment set:html={ic("sidebar", 1.05)} />
+            </div>
+        </div>
+    </div>
+
+    <div class="fc-ho-feed">
+        <div class="fc-bubble">
+            Checkout totals are off by a cent on 3× $0.95 items at 19% tax.
+        </div>
+        <div class="fc-time">18:09</div>
+
+        <div class="fc-worked">
+            <Fragment set:html={buddySvg("glow", "squircle", "done", 1.15)} />
+            <span>Worked for 752ms · 1 tool call</span>
+            <Fragment set:html={ic("chevRight", 0.95)} />
+        </div>
+
+        <div style="font-size:1.14em;line-height:1.54;color:#e7e5ef;">
+            Found the bug: <span class="fc-code-pill">cartTotal</span> multiplies <span class="fc-code-pill">(subtotal - discountCents) * (1 + taxRate)</span> before rounding, which drops a cent on 3× $0.95 items at 19% tax. Patched <span class="fc-code-pill">src/cart.mjs</span> to round tax once.
+        </div>
+
+        <div class="fc-bubble" style="margin-top:0.5em;">
+            Pick up from the rounding patch and add property tests.
+        </div>
+        <div class="fc-time">18:09</div>
+
+        <div class="fc-ho-divider">
+            <div class="fc-ho-chip">
+                <Fragment set:html={ic("handoff", 1.02, "#8f8b9f")} />
+                <span>Context handoff</span>
+                <span style="display:inline-flex;align-items:center;gap:0.35em;color:#e38a6b;font-family:var(--mono);font-size:0.95em;font-weight:500;">
+                    <img src="/icons/agents/claude.svg" alt="" style="width:1.05em;height:1.05em;" />
+                    claude-opus-5-5
+                </span>
+                <span style="color:#7c788e;">→</span>
+                <span style="display:inline-flex;align-items:center;gap:0.35em;color:#66a6ff;font-weight:500;">
+                    <img src="/icons/agents/antigravity.svg" alt="" style="width:1.05em;height:1.05em;" />
+                    Gemini 4 Neon (High)
+                </span>
+            </div>
+        </div>
+
+        <div class="fc-worked">
+            <Fragment set:html={buddySvg("glow", "squircle", "done", 1.15)} />
+            <span>Worked for 1s · 2 tool calls</span>
+            <Fragment set:html={ic("chevRight", 0.95)} />
+        </div>
+
+        <div style="font-size:1.14em;line-height:1.54;color:#e7e5ef;">
+            Picked up right from Claude's patch — added 12 property-based rounding tests across 0–25% tax rates and multi-line discounts. All 20 tests pass.
+        </div>
+    </div>
+</div>

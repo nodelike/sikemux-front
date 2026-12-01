@@ -1,0 +1,119 @@
+---
+import { buddySvg, ic } from "./icons";
+---
+
+<div class="fc fc-conns">
+    <div>
+        <div style="font-size:1.65em;font-weight:600;letter-spacing:-0.02em;color:#e7e5ef;">Connectors</div>
+        <div style="font-size:1em;color:#8f8b9f;margin-top:0.2em;">Services your agents can work in, using your sign-in</div>
+    </div>
+
+    <div class="fc-vault-search" style="max-width:34em;">
+        <Fragment set:html={ic("search", 1)} />
+        <span>Search connectors</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:0.9em;font-size:0.95em;color:#7c788e;">
+        <span class="fc-pill fc-pill-muted" style="color:#e7e5ef;">All <span class="fc-mono" style="color:#8f8b9f;">14</span></span>
+        <span>Code 4</span>
+        <span>Cloud 5</span>
+        <span>Issues &amp; Chat 3</span>
+        <span>Observability 1</span>
+        <span>Data 1</span>
+    </div>
+
+    <div class="fc-host-label" style="padding:0;margin-top:0.2em;">Connected · 6</div>
+
+    <div class="fc-conns-list">
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><img src="/icons/connectors/cloudflare.svg" alt="" style="width:1.25em;height:1.25em;" /></span>
+            <span>Cloudflare</span>
+            <span style="margin-left:auto;font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><img src="/icons/connectors/database.svg" alt="" style="width:1.25em;height:1.25em;" /></span>
+            <span>Database</span>
+            <span class="fc-pill fc-pill-muted" style="font-size:0.8em;margin-left:auto;margin-right:0.6em;">1 database</span>
+            <span style="font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><i class="ico ico-github" style="font-size:1.15em;color:#e7e5ef;"></i></span>
+            <span>GitHub</span>
+            <span style="margin-left:auto;font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><img src="/icons/connectors/jira.svg" alt="" style="width:1.2em;height:1.2em;" /></span>
+            <span>Jira</span>
+            <span style="margin-left:auto;font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><i class="ico ico-linear" style="font-size:1.15em;color:#e7e5ef;"></i></span>
+            <span>Linear</span>
+            <span style="margin-left:auto;font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+        <div class="fc-conn-row">
+            <span class="fc-dot fc-dot-mint"></span>
+            <span class="fc-conn-ico"><img src="/icons/connectors/slack.svg" alt="" style="width:1.2em;height:1.2em;" /></span>
+            <span>Slack</span>
+            <span style="margin-left:auto;font-size:0.9em;color:#6b677c;">Configure</span>
+        </div>
+    </div>
+
+    <div class="fc-host-label" style="padding:0;margin-top:0.2em;">Available · 8</div>
+    <div class="fc-conn-row" style="border-bottom:0;max-width:34em;">
+        <span class="fc-conn-ico"><img src="/icons/connectors/aws.svg" alt="" style="width:1.3em;height:1.3em;" /></span>
+        <div>
+            <div style="color:#e7e5ef;">AWS</div>
+            <div style="font-size:0.82em;color:#6b677c;">Uses your AWS CLI profiles: logs, ECS, S3, Lambda.</div>
+        </div>
+    </div>
+
+    <div class="fc-gate">
+        <div class="fc-gate-bar">
+            <span style="color:#ffca85;"><Fragment set:html={ic("shield", 0.95, "#ffca85")} /></span>
+            <span style="font-weight:500;">Ship checkout v2.4</span>
+        </div>
+        <div class="fc-gate-body">
+            <div style="display:flex;align-items:center;gap:0.55em;font-size:0.92em;color:#8f8b9f;">
+                <span class="fc-at-pill" style="color:#e7e5ef;">
+                    <Fragment set:html={buddySvg("glow", "dome", "waiting", 1.05)} /> @Ash
+                </span>
+                <span>· now</span>
+                <span class="fc-pill fc-pill-amber">Production</span>
+                <span style="margin-left:auto;display:inline-flex;align-items:center;gap:0.3em;color:#9f9bb0;">
+                    <Fragment set:html={ic("chat", 0.92)} /> Open chat
+                </span>
+            </div>
+
+            <div style="font-size:1.38em;font-weight:600;letter-spacing:-0.02em;line-height:1.22;color:#f4f3f9;">
+                Ship checkout v2.4 to production?
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.55em;">
+                <div class="fc-gate-opt is-on">
+                    <span class="fc-radio"></span>
+                    <span>Ship it to everyone</span>
+                    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:0.35em;font-size:0.86em;color:#b0acc0;">
+                        <img class="fc-mark" src="/brand/mark-purple.svg" alt="" style="width:0.95em;height:0.95em;" />
+                        pick
+                    </span>
+                </div>
+                <div class="fc-gate-opt">
+                    <span class="fc-radio"></span>
+                    <span>Ship to 10% first</span>
+                </div>
+                <div class="fc-gate-opt">
+                    <span class="fc-radio"></span>
+                    <span>Not yet</span>
+                </div>
+            </div>
+
+            <span class="fc-gate-go">Go with this</span>
+        </div>
+    </div>
+</div>
