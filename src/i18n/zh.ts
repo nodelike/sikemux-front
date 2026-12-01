@@ -212,6 +212,10 @@ export const zh: Copy = {
         joinTest: "加入 Google Play 测试",
         whatsNew: "更新内容",
         everyRelease: "所有版本",
+        codeSigning: "代码签名政策",
+        signLead: "免费代码签名由",
+        signMid: " 提供，证书由",
+        signEnd: " 颁发。",
     },
     faq: {
         heading: "坦诚问答",
@@ -261,6 +265,7 @@ export const zh: Copy = {
         privacy: "隐私",
         terms: "条款",
         refunds: "退款",
+        codeSigning: "代码签名政策",
         contact: "联系我们",
         free: "免费 · MIT 开源",
     },

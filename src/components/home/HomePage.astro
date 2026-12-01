@@ -578,6 +578,12 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                                 </span>
                                 <a href="/changelog">{copy.get.whatsNew}</a>
                                 <a href={RELEASES_URL}>{copy.get.everyRelease}</a>
+                                <a href="/code-signing-policy">{copy.get.codeSigning}</a>
+                            </p>
+                            <p class="get-sign">
+                                {copy.get.signLead}{" "}
+                                <a href="https://about.signpath.io/">SignPath.io</a>{copy.get.signMid}{" "}
+                                <a href="https://signpath.org/">SignPath Foundation</a>{copy.get.signEnd}
                             </p>
                         </div>
                     </div>
@@ -651,6 +657,7 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                         <a href="/privacy">{copy.footer.privacy}</a>
                         <a href="/terms">{copy.footer.terms}</a>
                         <a href="/refunds">{copy.footer.refunds}</a>
+                        <a href="/code-signing-policy">{copy.footer.codeSigning}</a>
                         <a href="mailto:contact@nodelike.com">{copy.footer.contact}</a>
                         <a href={X_URL}>X</a>
                     </div>

@@ -1043,6 +1043,20 @@ img {
 .get-meta a:hover {
     color: var(--ink);
 }
+.get-sign {
+    margin: 10px 0 0;
+    font: 400 12px / 1.5 var(--mono);
+    color: var(--ink-3);
+}
+.get-sign a {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 3px;
+}
+.get-sign a:hover {
+    color: var(--ink);
+}
 
 .dA .faq-split {
     display: grid;

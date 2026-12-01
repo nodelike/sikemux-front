@@ -1,0 +1,74 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { RELEASES_URL, REPO_URL } from "../lib/release";
+---
+
+<Legal
+    title="Code signing policy"
+    description="How official Sikemux Windows releases are built, reviewed, approved, and code-signed."
+    updated="1 December 2026">
+    <p>
+        Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by{" "}
+        <a href="https://signpath.org/">SignPath Foundation</a>.
+    </p>
+
+    <h2>Scope</h2>
+    <p>
+        This policy applies to official Windows stable releases of Sikemux — the desktop application (<code>sikemux.exe</code>),
+        background core (<code>sikemux-host.exe</code>), and Windows setup installers — published on{" "}
+        <a href={RELEASES_URL}>GitHub Releases</a> and linked from <a href="/#download">sikemux.com</a>. Signed binaries
+        carry the product name <code>Sikemux</code> and matching release version metadata.
+    </p>
+
+    <h2>Team roles</h2>
+    <ul>
+        <li>
+            <strong>Committers and reviewers:</strong> Project maintainers of{" "}
+            <a href={REPO_URL}>nodelike/sikemux</a>, led by Kishore Gunalan (<a href="https://github.com/nodelike">@nodelike</a>).
+            Every change proposed by external contributors via pull request is reviewed by a maintainer before merge.
+        </li>
+        <li>
+            <strong>Approvers:</strong> Repository owner Kishore Gunalan (<a href="https://github.com/nodelike">@nodelike</a>).
+            Every release signing request requires manual approval before a signature is issued.
+        </li>
+    </ul>
+    <p>
+        All team members with commit, review, or signing approval access enforce multi-factor authentication (2FA) on
+        both GitHub and SignPath.
+    </p>
+
+    <h2>Build provenance</h2>
+    <p>
+        Official Windows binaries and installers are built automatically in verifiable GitHub Actions workflows directly
+        from the public <a href={REPO_URL}>github.com/nodelike/sikemux</a> repository. Only Sikemux's own{" "}
+        <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT-licensed</a> source code and build scripts are signed; no
+        proprietary components or local developer builds are signed with this certificate.
+    </p>
+
+    <h2>Privacy policy</h2>
+    <p>
+        Our <a href="/privacy">privacy policy</a> documents every network connection Sikemux makes and the third-party
+        services it communicates with. Optional usage totals (PostHog, EU) and crash reports (Sentry, EU) are disclosed
+        during Windows installation, can be turned off in the installer before launch, and can be changed at any time in
+        Settings.
+    </p>
+    <p>
+        Coding agents you run inside Sikemux (such as Claude Code, Codex, Antigravity, and OpenCode) and any external
+        services you connect operate under their own respective privacy policies.
+    </p>
+
+    <h2>Installation and uninstallation</h2>
+    <p>
+        The Windows setup installer registers a standard Windows uninstaller under Windows Settings → Apps that stops
+        and removes the Sikemux background service and application binaries.
+    </p>
+
+    <h2>Reporting issues</h2>
+    <p>
+        Questions or security concerns about signed Sikemux binaries can be sent to{" "}
+        <a href="mailto:contact@nodelike.com">contact@nodelike.com</a> or reported on{" "}
+        <a href={`${REPO_URL}/issues`}>GitHub Issues</a>. Suspected violations of the{" "}
+        <a href="https://signpath.org/terms">SignPath Foundation Code of Conduct</a> can also be reported directly to
+        SignPath at <a href="mailto:support@signpath.io">support@signpath.io</a>.
+    </p>
+</Legal>

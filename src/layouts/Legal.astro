@@ -16,6 +16,7 @@ const here = Astro.url.pathname;
         <a href="/privacy" aria-current={here.startsWith("/privacy") ? "page" : undefined}>Privacy</a>
         <a href="/terms" aria-current={here.startsWith("/terms") ? "page" : undefined}>Terms</a>
         <a href="/refunds" aria-current={here.startsWith("/refunds") ? "page" : undefined}>Refunds</a>
+        <a href="/code-signing-policy" aria-current={here.startsWith("/code-signing-policy") ? "page" : undefined}>Code signing</a>
         <a href="/delete-account" aria-current={here.startsWith("/delete-account") ? "page" : undefined}>Delete account</a>
     </nav>
     <header class="page-head">
@@ -30,6 +31,7 @@ const here = Astro.url.pathname;
 <style>
     .legal-nav {
         display: flex;
+        flex-wrap: wrap;
         border-bottom: 1px solid var(--rule);
         font-size: 14px;
     }

@@ -212,6 +212,10 @@ export const ja: Copy = {
         joinTest: "Google Play テストに参加",
         whatsNew: "新機能",
         everyRelease: "すべてのリリース",
+        codeSigning: "コード署名ポリシー",
+        signLead: "無料コード署名は",
+        signMid: "、証明書は",
+        signEnd: " により提供されます。",
     },
     faq: {
         heading: "よくある質問",
@@ -261,6 +265,7 @@ export const ja: Copy = {
         privacy: "プライバシー",
         terms: "利用規約",
         refunds: "返金",
+        codeSigning: "コード署名ポリシー",
         contact: "お問い合わせ",
         free: "無料 · MIT",
     },

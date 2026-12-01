@@ -246,6 +246,10 @@ export const en = {
         joinTest: "Join Google Play test",
         whatsNew: "What's new",
         everyRelease: "Every release",
+        codeSigning: "Code signing policy",
+        signLead: "Free code signing provided by",
+        signMid: ", certificate by",
+        signEnd: ".",
     },
     faq: {
         heading: "Honest FAQ",
@@ -295,6 +299,7 @@ export const en = {
         privacy: "Privacy",
         terms: "Terms",
         refunds: "Refunds",
+        codeSigning: "Code signing policy",
         contact: "Contact",
         free: "Free & MIT",
     },
