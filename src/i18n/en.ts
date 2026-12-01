@@ -85,7 +85,7 @@ export const en = {
         star: "Star on GitHub",
         copyLabel: "Copy install command",
         trust: ["~30 MB native Rust", "Your own subscriptions", "Free & MIT open-source", "macOS · Windows · Linux"],
-        alt: "The Sikemux window: @Wren, an Antigravity agent on Gemini 4 Neon, fixing cart totals with its tool calls and diff open beside the live cart page in its browser tab, and @Chief with its workers in the right rail",
+        alt: "The Sikemux window: the GPU cymatics New Chat canvas and composer in the center, multi-host Projects and Hosts on the left, and @Chief orchestrating parallel agents with live quota bars in the right rail",
     },
     agents: {
         eyebrow: "NO AI OF ITS OWN · IT RUNS YOURS",

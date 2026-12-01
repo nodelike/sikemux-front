@@ -51,7 +51,7 @@ export const zh: Copy = {
         star: "在 GitHub 点 Star",
         copyLabel: "复制安装命令",
         trust: ["约 30 MB 原生 Rust", "使用你自己的订阅", "免费且 MIT 开源", "macOS · Windows · Linux"],
-        alt: "Sikemux 窗口：Antigravity 智能体 @Wren 正在修复购物车金额计算，工具调用与代码差异在左侧展开，中间是它的实时浏览器标签页，右侧是 @Chief 及其并行工作节点",
+        alt: "Sikemux 窗口：中央为 GPU 粒子迎新画布与输入框，左侧为多主机项目与主机栏，右侧是 @Chief 及其并行智能体与实时配额条",
     },
     agents: {
         eyebrow: "它自己没有 AI · 它运行你的",

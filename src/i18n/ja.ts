@@ -51,7 +51,7 @@ export const ja: Copy = {
         star: "GitHub で Star",
         copyLabel: "インストールコマンドをコピー",
         trust: ["約 30 MB ネイティブ Rust", "手持ちのサブスクで利用", "無料・MIT オープンソース", "macOS · Windows · Linux"],
-        alt: "Sikemux の画面：Gemini 4 Neon 上の Antigravity エージェント @Wren がツール呼び出しと diff を開きながら隣のライブブラウザでカート計算を修正し、右レールに @Chief と並列ワーカーが並ぶ様子",
+        alt: "Sikemux の画面：中央に GPU シマティクスの新規チャット画面と入力欄、左にマルチホストのプロジェクト・ホスト欄、右レールに並行エージェントを指揮する @Chief とリアルタイム枠バーが並ぶ様子",
     },
     agents: {
         eyebrow: "独自 AI は持たない · あなたの AI を動かす",
