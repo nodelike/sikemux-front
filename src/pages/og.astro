@@ -1,6 +1,6 @@
 ---
-import wisteria from "../assets/revamp/wisteria-wallpaper.webp";
-import heroDark from "../assets/revamp/hero-dark.webp";
+import heroFramed from "../assets/revamp/hero-framed.webp";
+import { en } from "../i18n/en";
 import "../styles/obsidian.css";
 ---
 
@@ -12,109 +12,124 @@ import "../styles/obsidian.css";
         <title>One fast workspace for all your projects and AI coding agents · Sikemux share card</title>
     </head>
     <body>
-        <main class="card">
-            <img class="art" src={wisteria.src} width={wisteria.width} height={wisteria.height} alt="" loading="eager" />
-            <div class="wash"></div>
-            <div class="copy">
-                <img class="lockup" src="/brand/lockup-white.svg" alt="Sikemux" width="150" height="28" />
-                <h1>One fast workspace for all your projects and<br /><span class="hl">AI coding agents.</span></h1>
-                <p class="fine">~30 MB Native Rust · MIT Open Source · sikemux.com</p>
+        <main class="og-card">
+            <div class="og-stage">
+                <img src={heroFramed.src} width={heroFramed.width} height={heroFramed.height} alt="" loading="eager" decoding="sync" />
             </div>
-            <div class="win">
-                <img src={heroDark.src} width={heroDark.width} height={heroDark.height} alt="" loading="eager" />
-            </div>
+            <header class="og-mast">
+                <p><span>~30 MB native Rust</span><i></i></p>
+                <img src="/brand/lockup-white.svg" alt="Sikemux" width="150" height="31" />
+                <p><i></i><span>MIT open source</span></p>
+            </header>
+            <h1>{en.hero.h1Lead}<span class="og-hl">{en.hero.h1Highlight}</span></h1>
         </main>
     </body>
 </html>
 
 <style>
+    /* obsidian.css is here for its fonts and colours. The og- prefix keeps the
+       site's own classes, such as .copy, from styling the card. */
     html,
     body {
         width: 100vw;
         height: 100vh;
         overflow: hidden;
-        background: #060607;
+        background: var(--void);
     }
 
-    .card {
+    .og-card {
+        --u: calc(100vh / 630);
         position: relative;
         width: 100vw;
         height: 100vh;
         overflow: hidden;
-        color: #e7e5ef;
-        background: #060607;
+        background: var(--void);
+        color: var(--ink);
     }
 
-    .art {
+    .og-stage {
         position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 50% 45%;
-        opacity: 0.72;
+        left: 0;
+        bottom: -21vw;
+        width: 100vw;
     }
 
-    .wash {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, rgba(6, 6, 7, 0.94) 0%, rgba(6, 6, 7, 0.84) 48%, rgba(6, 6, 7, 0.32) 100%);
-    }
-
-    .copy {
-        position: absolute;
-        left: 5vw;
-        top: 10vh;
-        width: 48vw;
-        z-index: 2;
-    }
-
-    .lockup {
-        width: 150px;
-        height: auto;
+    .og-stage img {
         display: block;
-        margin: 0 0 30px;
+        width: 100%;
+        height: auto;
     }
 
-    h1 {
+    .og-stage::before {
+        content: "";
+        position: absolute;
+        inset: -1px 0 auto;
+        height: 11%;
+        background: linear-gradient(var(--void) 40%, transparent);
+    }
+
+    .og-mast {
+        position: absolute;
+        inset: calc(36 * var(--u)) calc(64 * var(--u)) auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        column-gap: calc(22 * var(--u));
+        font: 400 calc(14 * var(--u)) / 1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--ink-2);
+    }
+
+    .og-mast p {
+        display: flex;
+        align-items: center;
+        gap: calc(22 * var(--u));
         margin: 0;
-        font: 600 46px / 1.08 var(--ui);
-        letter-spacing: -0.042em;
-        color: #e7e5ef;
     }
 
-    .hl {
+    .og-mast i {
+        flex: 1;
+        height: 1px;
+        background: var(--line-2);
+    }
+
+    .og-mast img {
+        display: block;
+        width: calc(150 * var(--u));
+        height: auto;
+    }
+
+    .og-card h1 {
+        position: absolute;
+        inset: calc(82 * var(--u)) 0 auto;
+        max-width: calc(1000 * var(--u));
+        margin: 0 auto;
+        font: 600 calc(64 * var(--u)) / 1.07 var(--ui);
+        letter-spacing: -0.042em;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .og-hl {
         display: inline-block;
-        margin-top: 6px;
-        padding: 0 0.14em 0.05em;
-        background: #a277ff;
-        color: #0d0818;
-        border-radius: 3px;
+        padding: 0 0.13em 0.05em;
+        margin-inline: -0.03em;
+        background: var(--violet);
+        color: var(--violet-ink);
+        border-radius: calc(4 * var(--u));
         white-space: nowrap;
     }
 
-    .fine {
-        margin-top: 28px;
-        font: 400 16px / 1 var(--mono);
-        color: #b0acc0;
-    }
+    /* og-github.png is 2:1, shorter than the 1200x630 card, so the text sits higher. */
+    @media (min-aspect-ratio: 2/1) {
+        .og-mast {
+            top: calc(30 * var(--u));
+        }
 
-    .win {
-        position: absolute;
-        left: 55vw;
-        top: 11vh;
-        width: 58vw;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow:
-            0 0 0 1px rgba(255, 255, 255, 0.16),
-            0 36px 80px -16px rgba(4, 2, 12, 0.9);
-        z-index: 2;
-    }
-
-    .win img {
-        display: block;
-        width: 100%;
-        height: auto;
+        .og-card h1 {
+            top: calc(72 * var(--u));
+        }
     }
 </style>

@@ -53,7 +53,7 @@ export const en = {
             "On-demand accessibility-first Computer Use and Playbook Dreaming (nightly builds)",
         ],
         shareAlt:
-            "Sikemux: one fast workspace for all your projects and AI coding agents. @Wren working beside its live WebKit browser tab with @Chief orchestrating parallel workers in the right rail.",
+            "Sikemux: one fast workspace for all your projects and AI coding agents. The New Chat canvas and composer in the center, Projects and Hosts on the left, and @Chief orchestrating parallel agents in the right rail.",
         operatingSystem: "macOS 11 or later, Linux, Windows 10 or later",
     },
     nav: {

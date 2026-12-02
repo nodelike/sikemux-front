@@ -19,7 +19,7 @@ export const zh: Copy = {
             "按需无障碍优先的 Computer Use 与 Playbook Dreaming（Nightly 构建）",
         ],
         shareAlt:
-            "Sikemux：为你的所有项目与 AI 编程智能体打造的极速工作区。@Wren 在右侧实时 WebKit 浏览器旁修复购物车问题，@Chief 在边栏编排多个智能体。",
+            "Sikemux：为你的所有项目与 AI 编程智能体打造的极速工作区。中央为迎新画布与输入框，左侧为项目与主机栏，右侧是 @Chief 及其并行智能体。",
         operatingSystem: "macOS 11 及以上，Linux，Windows 10 及以上",
     },
     nav: {

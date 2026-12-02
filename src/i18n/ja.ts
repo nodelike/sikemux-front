@@ -19,7 +19,7 @@ export const ja: Copy = {
             "オンデマンドのアクセシビリティ優先 Computer Use と Playbook Dreaming（Nightly ビルド）",
         ],
         shareAlt:
-            "Sikemux：すべてのプロジェクトと AI コーディングエージェントのための高速ワークスペース。@Wren がライブ WebKit ブラウザの隣でカート集計を修正し、右レールで @Chief が並列ワーカーを束ねている画面。",
+            "Sikemux：すべてのプロジェクトと AI コーディングエージェントのための高速ワークスペース。中央に新規チャット画面と入力欄、左にプロジェクト・ホスト欄、右レールに並行エージェントを指揮する @Chief が並ぶ画面。",
         operatingSystem: "macOS 11 以降、Linux、Windows 10 以降",
     },
     nav: {
