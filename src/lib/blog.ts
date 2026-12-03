@@ -7,6 +7,11 @@ export const postSlug = (entry: BlogEntry): string =>
 
 export const postPath = (entry: BlogEntry): string => `/blog/${postSlug(entry)}`;
 
+/** Raise this when the share cards change look, so apps that kept the old picture fetch the new one. */
+const CARD_VERSION = 2;
+
+export const BLOG_OG_PATH = `/og/blog.jpg?v=${CARD_VERSION}`;
+
 export const postOgPath = (entry: BlogEntry): string => {
     const custom = entry.data.ogImage;
     if (custom) {
@@ -18,7 +23,7 @@ export const postOgPath = (entry: BlogEntry): string => {
         }
         return custom;
     }
-    return `/og/blog/${postSlug(entry)}.jpg`;
+    return `/og/blog/${postSlug(entry)}.jpg?v=${CARD_VERSION}`;
 };
 
 export const postCategory = (entry: BlogEntry): string => {

@@ -6,6 +6,7 @@ import LiveRelease from "../../components/LiveRelease.astro";
 import "../../styles/blog.css";
 import { latestRelease } from "../../lib/release";
 import {
+    BLOG_OG_PATH,
     blogIndexJsonLd,
     breadcrumbJsonLd,
     estimateReadingMinutes,
@@ -28,7 +29,7 @@ const countLabel = String(posts.length).padStart(2, "0");
 <Obsidian
     title="Blog · Sikemux Engineering"
     description="Architecture essays, security invariants, and systems notes from the engineers building Sikemux."
-    ogImage="/og/blog.jpg"
+    ogImage={BLOG_OG_PATH}
     shareAlt="Sikemux Engineering Blog: How Sikemux is built, with the numbers."
     structuredData={structuredData}>
     <div class="site">

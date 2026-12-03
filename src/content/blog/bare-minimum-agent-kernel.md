@@ -2,7 +2,6 @@
 title: "Why We Built a Bare-Minimum Agent Kernel"
 seoTitle: "Why We Built a Bare-Minimum Agent Kernel: Architecture & Benchmarks"
 titleHighlight: "Bare-Minimum Agent Kernel"
-ogDeck: "97.9% Leaner MCP · 99.96% Disk Savings · 0-Token Guardrails"
 description: "How we deleted heuristic scaffolding from Sikemux, cut MCP turn-1 overhead 97.9% vs Anthropic's baseline, saved 99.96% disk on warm worktrees, and enforced 0-token guardrails."
 slug: "bare-minimum-agent-kernel"
 publishedAt: "2026-12-04"

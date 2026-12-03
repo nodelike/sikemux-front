@@ -8,7 +8,6 @@ const blog = defineCollection({
         title: z.string(),
         seoTitle: z.string().optional(),
         titleHighlight: z.string().optional(),
-        ogDeck: z.string().optional(),
         description: z.string(),
         slug: z.string().optional(),
         publishedAt: z.coerce.date(),

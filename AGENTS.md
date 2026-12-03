@@ -31,3 +31,4 @@ Resolve this project with `agentctl context --format env` before context-sensiti
 - Copy must be true of the shipped app. Check claims against the app's README before writing them.
 - Run `pnpm build` before committing; it type-checks and builds.
 - `public/og.jpg` is the share card and `public/og-github.png` is the same card at GitHub's 2:1 social preview size. After changing the hero or the headline, run `pnpm og` to regenerate both from `src/pages/og.astro`, then upload the GitHub one in the sikemux repo's settings.
+- The blog's share cards (`/og/blog.jpg` and `/og/blog/<slug>.jpg`) are drawn at build time by `src/lib/share-card`, a port of the app's share card for an artifact (`server/api/src/pages/preview`). Keep the two alike. After changing how they look, raise `CARD_VERSION` in `src/lib/blog.ts`, so apps that kept the old picture fetch the new one.
