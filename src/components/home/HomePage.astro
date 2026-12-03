@@ -1,8 +1,10 @@
 ---
 import Obsidian from "../../layouts/Obsidian.astro";
+import ObsidianNav from "../obsidian/ObsidianNav.astro";
+import ObsidianFooter from "../obsidian/ObsidianFooter.astro";
 import LiveRelease from "../LiveRelease.astro";
 import { faqStructuredData } from "../../lib/faq";
-import { LANGUAGES, copyFor } from "../../i18n";
+import { copyFor } from "../../i18n";
 import { downloadLink } from "../../lib/download";
 import { APPLE } from "../../lib/marks";
 import {
@@ -24,7 +26,6 @@ import FeatureVisual from "./features/FeatureVisual.astro";
 
 const release = await latestRelease();
 const copy = copyFor(Astro.currentLocale);
-const others = LANGUAGES.filter((language) => language.lang !== copy.lang);
 const origin = Astro.site!.href.replace(/\/$/, "");
 const orgId = "https://sikemux.com/#organization";
 const appId = "https://sikemux.com/#app";
@@ -168,62 +169,7 @@ const downloadLabelsJson = JSON.stringify(copy.download);
 <Obsidian title={copy.home.title} description={description} shareAlt={copy.home.shareAlt} structuredData={structuredData} lang={copy.lang}>
     <div class="site">
         <div class="dA">
-            <header class="nav">
-                <div class="nav-in">
-                    <a class="nav-logo" href={copy.root} aria-label={copy.nav.home}>
-                        <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
-                    </a>
-                    <nav class="nav-links" aria-label={copy.nav.main}>
-                        <a href="#work">{copy.nav.features}</a>
-                        <a href="/agents">{copy.nav.agents}</a>
-                        <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
-                        <a href="/vs">{copy.nav.compare}</a>
-                        <a href="/changelog">{copy.nav.changelog}</a>
-                    </nav>
-                    <div class="nav-right">
-                        <span class="nav-lang" role="group" aria-label={copy.nav.languages}>
-                            {
-                                others.map((language, index) => (
-                                    <>
-                                        {index > 0 && <i aria-hidden="true">·</i>}
-                                        <a href={language.root} lang={language.lang} hreflang={language.lang}>
-                                            {language.langName}
-                                        </a>
-                                    </>
-                                ))
-                            }
-                        </span>
-                        <a class="nav-gh" href={REPO_URL} aria-label="GitHub">
-                            <i class="ico ico-github" aria-hidden="true"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a class="btn btn-primary btn-sm" {...downloadLink(release)}>{copy.nav.download}</a>
-                        <button
-                            type="button"
-                            class="nav-menu-btn"
-                            aria-expanded="false"
-                            aria-controls="obsidian-nav-menu"
-                            aria-label={copy.nav.menu}>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-                        </button>
-                    </div>
-                </div>
-                <nav class="nav-sheet" id="obsidian-nav-menu" aria-label={copy.nav.menu} hidden>
-                    <a href="#work">{copy.nav.features}</a>
-                    <a href="/agents">{copy.nav.agents}</a>
-                    <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
-                    <a href="/vs">{copy.nav.compare}</a>
-                    <a href="/changelog">{copy.nav.changelog}</a>
-                    <a href={REPO_URL}>GitHub</a>
-                    {
-                        others.map((language) => (
-                            <a href={language.root} lang={language.lang} hreflang={language.lang}>
-                                {language.langName}
-                            </a>
-                        ))
-                    }
-                </nav>
-            </header>
+            <ObsidianNav release={release} showLanguages={true} />
 
             <main>
                 <section class="sec hero" id="top">
@@ -630,48 +576,7 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                 </section>
             </main>
 
-            <footer class="footer">
-                <div class="footer-grid">
-                    <div class="footer-brand">
-                        <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
-                        <p>{copy.footer.tagline}</p>
-                        <p class="footer-owner">{copy.footer.productOf}</p>
-                    </div>
-                    <div class="footer-col">
-                        <h4>{copy.footer.product}</h4>
-                        <a href="/agents">{copy.nav.agents}</a>
-                        <a href="/themes">{copy.footer.themes}</a>
-                        <a href="/vs">{copy.nav.compare}</a>
-                        <a href="/changelog">{copy.nav.changelog}</a>
-                        <a href="/phone">{copy.footer.phone}</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>{copy.footer.help}</h4>
-                        <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
-                        <a href={DISCORD_URL}>Discord</a>
-                        <a href={REPO_URL}>GitHub</a>
-                        <a href="/brand">{copy.footer.brand}</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>{copy.footer.company}</h4>
-                        <a href="/privacy">{copy.footer.privacy}</a>
-                        <a href="/terms">{copy.footer.terms}</a>
-                        <a href="/refunds">{copy.footer.refunds}</a>
-                        <a href="/code-signing-policy">{copy.footer.codeSigning}</a>
-                        <a href="mailto:contact@nodelike.com">{copy.footer.contact}</a>
-                        <a href={X_URL}>X</a>
-                    </div>
-                </div>
-                <div class="footer-bar">
-                    <span>
-                        v<span data-release-version>{release.version}</span> · {copy.footer.free}
-                    </span>
-                    <span>© Nodelike</span>
-                </div>
-                <div class="footer-word" aria-hidden="true">
-                    <img src="/brand/wordmark-white.svg" alt="" width="1240" height="190" loading="lazy" />
-                </div>
-            </footer>
+            <ObsidianFooter release={release} />
         </div>
     </div>
 
@@ -731,24 +636,6 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                         if (ico) ico.className = "ico ico-copy";
                     }, 1400)
                 );
-            }
-        });
-
-        const menuBtn = document.querySelector<HTMLButtonElement>(".nav-menu-btn");
-        const sheet = document.querySelector<HTMLElement>("#obsidian-nav-menu");
-        const setMenu = (open: boolean) => {
-            if (!menuBtn || !sheet) return;
-            menuBtn.setAttribute("aria-expanded", String(open));
-            sheet.hidden = !open;
-        };
-        menuBtn?.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
-        sheet?.addEventListener("click", (event) => {
-            if ((event.target as HTMLElement).closest("a")) setMenu(false);
-        });
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && menuBtn?.getAttribute("aria-expanded") === "true") {
-                setMenu(false);
-                menuBtn.focus();
             }
         });
     </script>

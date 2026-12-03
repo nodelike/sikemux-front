@@ -1,0 +1,97 @@
+---
+import { REPO_URL, type Release } from "../../lib/release";
+import { LANGUAGES, copyFor } from "../../i18n";
+import { downloadLink } from "../../lib/download";
+
+interface Props {
+    release: Release;
+    active?: "features" | "agents" | "compare" | "changelog" | "blog";
+    showLanguages?: boolean;
+}
+
+const { release, active, showLanguages = false } = Astro.props;
+const copy = copyFor(Astro.currentLocale);
+const others = showLanguages ? LANGUAGES.filter((language) => language.lang !== copy.lang) : [];
+const featuresHref = active === "blog" ? "/#work" : "#work";
+---
+
+<header class="nav">
+    <div class="nav-in">
+        <a class="nav-logo" href={copy.root} aria-label={copy.nav.home}>
+            <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
+        </a>
+        <nav class="nav-links" aria-label={copy.nav.main}>
+            <a href={featuresHref} aria-current={active === "features" ? "page" : undefined}>{copy.nav.features}</a>
+            <a href="/agents" aria-current={active === "agents" ? "page" : undefined}>{copy.nav.agents}</a>
+            <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+            <a href="/vs" aria-current={active === "compare" ? "page" : undefined}>{copy.nav.compare}</a>
+            <a href="/changelog" aria-current={active === "changelog" ? "page" : undefined}>{copy.nav.changelog}</a>
+            <a href="/blog" aria-current={active === "blog" ? "page" : undefined}>{copy.nav.blog}</a>
+        </nav>
+        <div class="nav-right">
+            {
+                others.length > 0 && (
+                    <span class="nav-lang" role="group" aria-label={copy.nav.languages}>
+                        {others.map((language, index) => (
+                            <>
+                                {index > 0 && <i aria-hidden="true">·</i>}
+                                <a href={language.root} lang={language.lang} hreflang={language.lang}>
+                                    {language.langName}
+                                </a>
+                            </>
+                        ))}
+                    </span>
+                )
+            }
+            <a class="nav-gh" href={REPO_URL} aria-label="GitHub">
+                <i class="ico ico-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+            </a>
+            <a class="btn btn-primary btn-sm" {...downloadLink(release)}>{copy.nav.download}</a>
+            <button
+                type="button"
+                class="nav-menu-btn"
+                aria-expanded="false"
+                aria-controls="obsidian-nav-menu"
+                aria-label={copy.nav.menu}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            </button>
+        </div>
+    </div>
+    <nav class="nav-sheet" id="obsidian-nav-menu" aria-label={copy.nav.menu} hidden>
+        <a href={featuresHref}>{copy.nav.features}</a>
+        <a href="/agents">{copy.nav.agents}</a>
+        <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+        <a href="/vs">{copy.nav.compare}</a>
+        <a href="/changelog">{copy.nav.changelog}</a>
+        <a href="/blog" aria-current={active === "blog" ? "page" : undefined}>{copy.nav.blog}</a>
+        <a href={REPO_URL}>GitHub</a>
+        {
+            others.map((language) => (
+                <a href={language.root} lang={language.lang} hreflang={language.lang}>
+                    {language.langName}
+                </a>
+            ))
+        }
+    </nav>
+</header>
+
+<script>
+    const menuBtn = document.querySelector<HTMLButtonElement>(".nav-menu-btn");
+    const sheet = document.querySelector<HTMLElement>("#obsidian-nav-menu");
+    const setMenu = (open: boolean) => {
+        if (!menuBtn || !sheet) return;
+        menuBtn.setAttribute("aria-expanded", String(open));
+        sheet.hidden = !open;
+    };
+    menuBtn?.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+    sheet?.addEventListener("click", (event) => {
+        if ((event.target as HTMLElement).closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuBtn?.getAttribute("aria-expanded") === "true") {
+            setMenu(false);
+            menuBtn.focus();
+        }
+    });
+</script>

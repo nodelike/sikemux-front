@@ -1,0 +1,291 @@
+---
+import { render } from "astro:content";
+import Obsidian from "../../layouts/Obsidian.astro";
+import ObsidianNav from "../../components/obsidian/ObsidianNav.astro";
+import ObsidianFooter from "../../components/obsidian/ObsidianFooter.astro";
+import LiveRelease from "../../components/LiveRelease.astro";
+import "../../styles/blog.css";
+import { downloadLink } from "../../lib/download";
+import { en } from "../../i18n/en";
+import { faqStructuredData } from "../../lib/faq";
+import { APPLE } from "../../lib/marks";
+import { REPO_URL, latestRelease } from "../../lib/release";
+import {
+    blogPostJsonLd,
+    breadcrumbJsonLd,
+    estimateReadingMinutes,
+    formatDate,
+    formatIsoDate,
+    getPublishedPosts,
+    postCategory,
+    postOgPath,
+    postPath,
+    postSlug,
+    splitTitleHighlight,
+    tagTone,
+    type BlogEntry,
+} from "../../lib/blog";
+
+export async function getStaticPaths() {
+    const posts = await getPublishedPosts();
+    return posts.map((post, index) => ({
+        params: { slug: postSlug(post) },
+        props: {
+            post,
+            newerPost: index > 0 ? posts[index - 1] : null,
+            olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+        },
+    }));
+}
+
+interface Props {
+    post: BlogEntry;
+    newerPost: BlogEntry | null;
+    olderPost: BlogEntry | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const [{ Content }, release] = await Promise.all([render(post), latestRelease()]);
+
+const category = postCategory(post);
+const minutes = estimateReadingMinutes(post);
+const publishedIso = formatIsoDate(post.data.publishedAt);
+const modifiedIso = formatIsoDate(post.data.updatedAt ?? post.data.publishedAt);
+const highlighted = splitTitleHighlight(post.data.title, post.data.titleHighlight);
+const ogImage = postOgPath(post);
+const pageTitle = `${post.data.seoTitle ?? post.data.title} · Sikemux`;
+
+const structuredData: Record<string, unknown>[] = [
+    blogPostJsonLd(post, Astro.site),
+    breadcrumbJsonLd(Astro.site, [
+        { name: "Blog", path: "/blog" },
+        { name: post.data.title, path: postPath(post) },
+    ]),
+];
+
+if (post.data.faq && post.data.faq.length > 0) {
+    structuredData.push(faqStructuredData(post.data.faq));
+}
+
+const tldrItems = post.data.tldr
+    ? Array.isArray(post.data.tldr)
+        ? post.data.tldr
+        : [post.data.tldr]
+    : [];
+
+const navCards: Array<{ label: string; title: string; href: string }> = [];
+if (olderPost) {
+    navCards.push({ label: "Previous essay", title: olderPost.data.title, href: postPath(olderPost) });
+}
+if (newerPost) {
+    navCards.push({ label: "Next essay", title: newerPost.data.title, href: postPath(newerPost) });
+}
+if (navCards.length < 2) {
+    const fallbacks = post.data.relatedDocs ?? [
+        { label: "Docs", title: "Read the Sikemux documentation →", href: "https://docs.sikemux.com" },
+        { label: "Agents", title: "See all supported coding agents →", href: "/agents" },
+    ];
+    for (const item of fallbacks) {
+        if (navCards.length >= 2) break;
+        navCards.push(item);
+    }
+}
+---
+
+<Obsidian
+    title={pageTitle}
+    description={post.data.description}
+    canonical={post.data.canonical}
+    ogImage={ogImage}
+    ogType={post.data.ogType}
+    publishedTime={publishedIso}
+    modifiedTime={modifiedIso}
+    author={post.data.author}
+    articleTags={post.data.tags}
+    shareAlt={post.data.title}
+    structuredData={structuredData}>
+    <div class="site">
+        <div class="dA">
+            <ObsidianNav release={release} active="blog" />
+
+            <main>
+                <article>
+                    <nav class="sec blog-top blog-crumbs" aria-label="Breadcrumb">
+                        <a href="/blog">Blog</a>
+                        <span aria-hidden="true">/</span>
+                        <span>{category}</span>
+                    </nav>
+
+                    <header class="sec blog-ahead">
+                        <span class="blog-pill">
+                            <span class="dot" aria-hidden="true"></span>
+                            <span>{category}</span>
+                        </span>
+                        <h1>
+                            {
+                                highlighted ? (
+                                    <>
+                                        {highlighted.before}
+                                        <span class="hl">{highlighted.match}</span>
+                                        {highlighted.after}
+                                    </>
+                                ) : (
+                                    post.data.title
+                                )
+                            }
+                        </h1>
+                        <p class="blog-lede">{post.data.description}</p>
+                        <div class="blog-ameta blog-meta">
+                            <time datetime={publishedIso}>{formatDate(post.data.publishedAt)}</time>
+                            {
+                                modifiedIso !== publishedIso && (
+                                    <span>Updated {formatDate(post.data.updatedAt ?? post.data.publishedAt)}</span>
+                                )
+                            }
+                            <span>{minutes} min read</span>
+                            <span>{post.data.author}</span>
+                            {post.data.appliesTo && <span>{post.data.appliesTo}</span>}
+                        </div>
+                        {
+                            post.data.tags.length > 0 && (
+                                <div class="blog-atags">
+                                    {post.data.tags.map((tag) => (
+                                        <span class={`blog-tag blog-tag-${tagTone(tag)}`}>{tag}</span>
+                                    ))}
+                                </div>
+                            )
+                        }
+                    </header>
+
+                    <div class="sec blog-abody">
+                        <div class="blog-prose">
+                            {
+                                tldrItems.length > 0 && (
+                                    <aside class="blog-tldr" aria-label="Summary">
+                                        <p class="blog-tldr-label">TL;DR</p>
+                                        {tldrItems.length === 1 ? (
+                                            <p>{tldrItems[0]}</p>
+                                        ) : (
+                                            <ul>
+                                                {tldrItems.map((item) => (
+                                                    <li>{item}</li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </aside>
+                                )
+                            }
+
+                            <Content />
+
+                            {
+                                post.data.faq && post.data.faq.length > 0 && (
+                                    <section class="blog-faq" aria-labelledby="blog-faq-heading">
+                                        <h2 id="blog-faq-heading" class="blog-faq-lab">Frequently asked questions</h2>
+                                        <div class="faq">
+                                            {post.data.faq.map((entry, idx) => (
+                                                <details open={idx === 0}>
+                                                    <summary>
+                                                        <span>{entry.question}</span>
+                                                        <i class="faq-x" aria-hidden="true" />
+                                                    </summary>
+                                                    <p>{entry.answer}</p>
+                                                </details>
+                                            ))}
+                                        </div>
+                                    </section>
+                                )
+                            }
+
+                            {
+                                navCards.length > 0 && (
+                                    <nav class="blog-next" aria-label="Continue reading">
+                                        {navCards.map((card) => (
+                                            <a href={card.href}>
+                                                <small>{card.label}</small>
+                                                <span>{card.title}</span>
+                                            </a>
+                                        ))}
+                                    </nav>
+                                )
+                            }
+                        </div>
+                    </div>
+                </article>
+
+                <section class="sec">
+                    <div class="blog-cta">
+                        <div>
+                            <h2>Run your coding agents on one fast Rust kernel.</h2>
+                            <p>
+                                Free, MIT-licensed desktop workspace for macOS, Linux, and Windows. Use your own subscriptions with zero model resale.
+                            </p>
+                        </div>
+                        <div class="blog-cta-acts">
+                            <a class="btn btn-primary" {...downloadLink(release)} data-labels={JSON.stringify(en.download)}>
+                                <svg class="ico-svg" viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true">
+                                    <path d={APPLE.path}></path>
+                                </svg>
+                                <span>{en.download.mac}</span>
+                            </a>
+                            <a class="btn btn-ghost" href={REPO_URL}>
+                                <i class="ico ico-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <ObsidianFooter release={release} />
+        </div>
+    </div>
+
+    <LiveRelease />
+
+    <script>
+        const prose = document.querySelector(".blog-prose");
+        if (prose) {
+            prose.querySelectorAll("table").forEach((table) => {
+                if (table.parentElement?.classList.contains("blog-table-wrap")) return;
+                const wrap = document.createElement("div");
+                wrap.className = "blog-table-wrap";
+                table.parentNode?.insertBefore(wrap, table);
+                wrap.appendChild(table);
+            });
+
+            prose.querySelectorAll("pre").forEach((pre) => {
+                if (pre.parentElement?.classList.contains("blog-code-box")) return;
+                const box = document.createElement("div");
+                box.className = "blog-code-box";
+                const bar = document.createElement("div");
+                bar.className = "blog-code-bar";
+
+                const lang = document.createElement("span");
+                lang.textContent = pre.dataset.language || "text";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "blog-code-copy";
+                btn.textContent = "copy";
+
+                let timer: number | undefined;
+                btn.addEventListener("click", () => {
+                    const text = pre.textContent ?? "";
+                    if (text) navigator.clipboard?.writeText(text).catch(() => {});
+                    btn.textContent = "copied";
+                    btn.classList.add("is-copied");
+                    if (timer) window.clearTimeout(timer);
+                    timer = window.setTimeout(() => {
+                        btn.textContent = "copy";
+                        btn.classList.remove("is-copied");
+                    }, 1400);
+                });
+
+                bar.append(lang, btn);
+                pre.parentNode?.insertBefore(box, pre);
+                box.append(bar, pre);
+            });
+        }
+    </script>
+</Obsidian>

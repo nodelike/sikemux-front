@@ -10,13 +10,37 @@ export interface Props {
     noindex?: boolean;
     lang?: string;
     shareAlt?: string;
+    canonical?: string;
+    ogImage?: string;
+    ogType?: "website" | "article";
+    publishedTime?: string;
+    modifiedTime?: string;
+    author?: string;
+    articleTags?: string[];
 }
 
-const { title, description, structuredData = [], noindex = false, lang = "en", shareAlt } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
+const {
+    title,
+    description,
+    structuredData = [],
+    noindex = false,
+    lang = "en",
+    shareAlt,
+    canonical: canonicalOverride,
+    ogImage,
+    ogType = "website",
+    publishedTime,
+    modifiedTime,
+    author,
+    articleTags = [],
+} = Astro.props;
+const canonical = canonicalOverride
+    ? new URL(canonicalOverride, Astro.site)
+    : new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
 const card = CARDS.find((card) => card.path === canonical.pathname);
-const ogUrl = new URL(card ? cardImagePath(card.path) : "/og.jpg", Astro.site);
-const ogAlt = card ? `${cardHeadline(card)} ${card.body}` : shareAlt ?? en.home.shareAlt;
+const ogUrl = new URL(ogImage ?? (card ? cardImagePath(card.path) : "/og.jpg"), Astro.site);
+const ogMime = ogUrl.pathname.endsWith(".png") ? "image/png" : "image/jpeg";
+const ogAlt = shareAlt ?? (card ? `${cardHeadline(card)} ${card.body}` : en.home.shareAlt);
 ---
 
 <meta charset="utf-8" />
@@ -24,6 +48,7 @@ const ogAlt = card ? `${cardHeadline(card)} ${card.body}` : shareAlt ?? en.home.
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title="Sikemux Engineering Blog" href={new URL("/rss.xml", Astro.site)} />
 {noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content="#070709" />
 
@@ -34,17 +59,27 @@ const ogAlt = card ? `${cardHeadline(card)} ${card.body}` : shareAlt ?? en.home.
 
 <link rel="preload" href="/fonts/Figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content="Sikemux" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogUrl} />
-<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:type" content={ogMime} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={ogAlt} />
 <meta property="og:locale" content={{ "zh-CN": "zh_CN", ja: "ja_JP" }[lang] ?? "en_US"} />
+{
+    ogType === "article" && (
+        <>
+            {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+            {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+            {author && <meta property="article:author" content={author} />}
+            {articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
+        </>
+    )
+}
 {
     LANGUAGES.some((language) => language.root === canonical.pathname) && (
         <>

@@ -4,8 +4,9 @@ import AgentIcon from "../../components/AgentIcon.astro";
 import Highlights from "../../components/Highlights.astro";
 import { AGENTS, agentPath } from "../../lib/agents";
 
-const description =
-    "Sikemux runs Claude Code, Codex, Antigravity, OpenCode, Hermes, Grok, OMP and Pi on Mac, Windows and Linux, signed in with your own plan. No extra AI subscription.";
+const names = AGENTS.map((agent) => agent.name);
+const agentList = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+const description = `Sikemux runs ${agentList} on Mac, Windows and Linux, signed in with your own plan. No extra AI subscription.`;
 ---
 
 <Article title="Coding agents that run in Sikemux · Claude Code, Codex and more" description={description} crumbs={[{ name: "Agents", path: "/agents" }]}>

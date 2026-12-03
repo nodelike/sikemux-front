@@ -1,0 +1,56 @@
+---
+import { DISCORD_URL, REPO_URL, X_URL, type Release } from "../../lib/release";
+import { copyFor } from "../../i18n";
+
+interface Props {
+    release: Release;
+}
+
+const { release } = Astro.props;
+const copy = copyFor(Astro.currentLocale);
+---
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <img src="/brand/lockup-white.svg" alt="Sikemux" width="118" height="22" />
+            <p>{copy.footer.tagline}</p>
+            <p class="footer-owner">{copy.footer.productOf}</p>
+        </div>
+        <div class="footer-col">
+            <h4>{copy.footer.product}</h4>
+            <a href="/agents">{copy.nav.agents}</a>
+            <a href="/themes">{copy.footer.themes}</a>
+            <a href="/vs">{copy.nav.compare}</a>
+            <a href="/changelog">{copy.nav.changelog}</a>
+            <a href="/phone">{copy.footer.phone}</a>
+        </div>
+        <div class="footer-col">
+            <h4>{copy.footer.help}</h4>
+            <a href="/blog">{copy.nav.blog}</a>
+            <a href="https://docs.sikemux.com">{copy.nav.docs}</a>
+            <a href="/rss.xml">RSS</a>
+            <a href={DISCORD_URL}>Discord</a>
+            <a href={REPO_URL}>GitHub</a>
+            <a href="/brand">{copy.footer.brand}</a>
+        </div>
+        <div class="footer-col">
+            <h4>{copy.footer.company}</h4>
+            <a href="/privacy">{copy.footer.privacy}</a>
+            <a href="/terms">{copy.footer.terms}</a>
+            <a href="/refunds">{copy.footer.refunds}</a>
+            <a href="/code-signing-policy">{copy.footer.codeSigning}</a>
+            <a href="mailto:contact@nodelike.com">{copy.footer.contact}</a>
+            <a href={X_URL}>X</a>
+        </div>
+    </div>
+    <div class="footer-bar">
+        <span>
+            v<span data-release-version>{release.version}</span> · {copy.footer.free}
+        </span>
+        <span>© Nodelike</span>
+    </div>
+    <div class="footer-word" aria-hidden="true">
+        <img src="/brand/wordmark-white.svg" alt="" width="1240" height="190" loading="lazy" />
+    </div>
+</footer>

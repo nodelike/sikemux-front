@@ -1,0 +1,166 @@
+---
+import Obsidian from "../../layouts/Obsidian.astro";
+import ObsidianNav from "../../components/obsidian/ObsidianNav.astro";
+import ObsidianFooter from "../../components/obsidian/ObsidianFooter.astro";
+import LiveRelease from "../../components/LiveRelease.astro";
+import "../../styles/blog.css";
+import { latestRelease } from "../../lib/release";
+import {
+    blogIndexJsonLd,
+    breadcrumbJsonLd,
+    estimateReadingMinutes,
+    formatDate,
+    getPublishedPosts,
+    postCategory,
+    postPath,
+    tagTone,
+} from "../../lib/blog";
+
+const [release, posts] = await Promise.all([latestRelease(), getPublishedPosts()]);
+const featured = posts[0];
+const structuredData = [
+    blogIndexJsonLd(posts, Astro.site),
+    breadcrumbJsonLd(Astro.site, [{ name: "Blog", path: "/blog" }]),
+];
+const countLabel = String(posts.length).padStart(2, "0");
+---
+
+<Obsidian
+    title="Blog · Sikemux Engineering"
+    description="Architecture essays, security invariants, and systems notes from the engineers building Sikemux."
+    ogImage="/og/blog.jpg"
+    shareAlt="Sikemux Engineering Blog — How Sikemux is built, with the numbers."
+    structuredData={structuredData}>
+    <div class="site">
+        <div class="dA">
+            <ObsidianNav release={release} active="blog" />
+
+            <main>
+                <section class="sec blog-top blog-hero">
+                    <div class="blog-hero-top">
+                        <a class="blog-pill" href="/rss.xml">
+                            <span class="dot" aria-hidden="true"></span>
+                            <span>Engineering notes · RSS</span>
+                        </a>
+                    </div>
+                    <h1>
+                        How Sikemux is built, <span class="hl">with the numbers.</span>
+                    </h1>
+                    <p class="blog-lede">
+                        Architecture essays from the engineers writing the core. Measurements, security invariants, and what we threw away.
+                    </p>
+                </section>
+
+                {
+                    featured && (
+                        <section class="sec">
+                            <a class="blog-feat" href={postPath(featured)}>
+                                <div class="blog-feat-copy">
+                                    <div class="blog-meta">
+                                        {formatDate(featured.data.publishedAt)} · {postCategory(featured)} ·{" "}
+                                        {estimateReadingMinutes(featured)} min read
+                                    </div>
+                                    <h2>{featured.data.title}</h2>
+                                    <p>{featured.data.description}</p>
+                                    {featured.data.tags.length > 0 && (
+                                        <div class="blog-feat-tags">
+                                            {featured.data.tags.map((tag) => (
+                                                <span class={`blog-tag blog-tag-${tagTone(tag)}`}>{tag}</span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                                <div class="blog-feat-fig" aria-hidden="true">
+                                    <svg viewBox="0 0 340 176" width="100%">
+                                        <g
+                                            font-family="JetBrains Mono, ui-monospace, monospace"
+                                            font-size="9"
+                                            fill="#7c788e"
+                                            letter-spacing="0.08em">
+                                            <text x="12" y="16">CLIENTS</text>
+                                            <text x="132" y="16">KERNEL</text>
+                                            <text x="262" y="16">AGENTS</text>
+                                        </g>
+                                        <g fill="#0b0b0d" stroke="#1e1e21">
+                                            <rect x="12" y="30" width="72" height="28" rx="6" />
+                                            <rect x="12" y="74" width="72" height="28" rx="6" />
+                                            <rect x="12" y="118" width="72" height="28" rx="6" />
+                                            <rect x="256" y="30" width="72" height="28" rx="6" />
+                                            <rect x="256" y="74" width="72" height="28" rx="6" />
+                                            <rect x="256" y="118" width="72" height="28" rx="6" />
+                                        </g>
+                                        <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#b0acc0">
+                                            <text x="48" y="48" text-anchor="middle">GPUI</text>
+                                            <text x="48" y="92" text-anchor="middle">Phone</text>
+                                            <text x="48" y="136" text-anchor="middle">MCP</text>
+                                            <text x="292" y="48" text-anchor="middle">Claude</text>
+                                            <text x="292" y="92" text-anchor="middle">Codex</text>
+                                            <text x="292" y="136" text-anchor="middle">ACP</text>
+                                        </g>
+                                        <rect
+                                            x="124"
+                                            y="28"
+                                            width="92"
+                                            height="120"
+                                            rx="8"
+                                            fill="#131316"
+                                            stroke="#a277ff"
+                                            stroke-opacity="0.65"
+                                        />
+                                        <g font-family="JetBrains Mono, ui-monospace, monospace" text-anchor="middle">
+                                            <text x="170" y="74" font-size="10.5" fill="#e7e5ef">sikemux</text>
+                                            <text x="170" y="90" font-size="10.5" fill="#a277ff">core</text>
+                                            <text x="170" y="118" font-size="8.5" fill="#7c788e">4 primitives</text>
+                                        </g>
+                                        <path d="M84 44h40M84 88h40M84 132h40" stroke="#a277ff" stroke-width="1.4" />
+                                        <path
+                                            d="M216 44h40M216 88h40M216 132h40"
+                                            stroke="#61ffca"
+                                            stroke-width="1.4"
+                                            stroke-dasharray="3 3"
+                                        />
+                                        <text x="170" y="168" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#55526a">
+                                            space · signed rooms · ledger · sandbox
+                                        </text>
+                                    </svg>
+                                </div>
+                            </a>
+                        </section>
+                    )
+                }
+
+                <section class="sec">
+                    <div class="blog-ledger-head">
+                        <span>Ledger · {countLabel} {posts.length === 1 ? "essay" : "essays"}</span>
+                        <a href="/rss.xml">Subscribe via RSS →</a>
+                    </div>
+                    <div class="blog-rows">
+                        {
+                            posts.map((post) => {
+                                const category = postCategory(post);
+                                const minutes = estimateReadingMinutes(post);
+                                return (
+                                    <a class="blog-row" href={postPath(post)}>
+                                        <span class="blog-meta blog-row-date">{formatDate(post.data.publishedAt)}</span>
+                                        <div>
+                                            <h3>{post.data.title}</h3>
+                                            <p>{post.data.description}</p>
+                                        </div>
+                                        <span class="blog-row-cat">
+                                            <span class={`blog-tag blog-tag-${tagTone(category)}`}>{category}</span>
+                                        </span>
+                                        <span class="blog-meta blog-row-read">{minutes} min</span>
+                                    </a>
+                                );
+                            })
+                        }
+                    </div>
+                </section>
+            </main>
+
+            <ObsidianFooter release={release} />
+        </div>
+    </div>
+
+    <LiveRelease />
+</Obsidian>

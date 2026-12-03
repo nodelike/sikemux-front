@@ -30,7 +30,9 @@ const { nav, footer: t } = copyFor(Astro.currentLocale);
         </nav>
         <nav aria-label={t.help}>
             <h3>{t.help}</h3>
+            <a href="/blog">{nav.blog}</a>
             <a href="https://docs.sikemux.com">{nav.docs}</a>
+            <a href="/rss.xml">RSS</a>
             <a href={DISCORD_URL}>Discord</a>
             <a href={REPO_URL}>GitHub</a>
         </nav>

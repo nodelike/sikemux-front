@@ -267,6 +267,10 @@ img {
     color: var(--ink);
     background: var(--hover);
 }
+.nav-links a[aria-current="page"] {
+    color: var(--ink);
+    background: var(--chosen);
+}
 .nav-right {
     display: flex;
     align-items: center;
