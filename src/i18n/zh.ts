@@ -57,7 +57,7 @@ export const zh: Copy = {
     agents: {
         eyebrow: "它自己没有 AI · 它运行你的",
         heading: "运行你已经在付费的每一个智能体。",
-        body: "像往常一样安装智能体 CLI 并登录。Sikemux 会自动发现它，并用你已有的订阅按原生协议运行——也可以通过 OpenCode 使用免费模型，或接入任意自定义 ACP 智能体。零加价，零额外席位税。",
+        body: "像往常一样安装智能体 CLI 并登录。Sikemux 会自动发现它，并用你已有的订阅按原生协议运行，也可以通过 OpenCode 使用免费模型，或接入任意自定义 ACP 智能体。零加价，零额外席位税。",
         any: "+ 任意 ACP 智能体",
         caption: ["原生驱动", "stream-json", "app-server", "ACP", "零模型转售"],
     },
@@ -72,7 +72,7 @@ export const zh: Copy = {
                 id: "chief",
                 toc: "@Chief 与 worktree",
                 title: '<span class="at">@Chief</span> 与并行 worktree',
-                line: "把目标交给 <code>@Chief</code>，它会将任务拆分给 Claude、Codex 和 Gemini 节点——每个节点都在隔离的 Git worktree 中运行，拥有独立分支与端口。",
+                line: "把目标交给 <code>@Chief</code>，它会将任务拆分给 Claude、Codex 和 Gemini 节点，每个节点都在隔离的 Git worktree 中运行，拥有独立分支与端口。",
                 alt: "@Chief 在隔离 Git worktree 中将结账修复拆分给 Claude、Codex 与 Gemini 节点，右侧展示实时智能体树",
                 docs: "agents/chats#chief",
             },
@@ -81,7 +81,7 @@ export const zh: Copy = {
                 toc: "一份记忆，所有智能体",
                 title: "一份记忆，所有智能体",
                 raw: true,
-                line: 'Rules、Decisions 与 Knowledge 统一沉淀在 Playbook 与 <code>.sikemux/space/memory/</code> 纯 Markdown 目录中，供 Claude Code、Codex、Antigravity 和 OpenCode 共同读取——跨主机同步，压缩、重启与交接后自动回注，并由确定性零 LLM 校验器检查断链与过时条目。',
+                line: 'Rules、Decisions 与 Knowledge 统一沉淀在 Playbook 与 <code>.sikemux/space/memory/</code> 纯 Markdown 目录中，供 Claude Code、Codex、Antigravity 和 OpenCode 共同读取，跨主机同步，压缩、重启与交接后自动回注，并由确定性零 LLM 校验器检查断链与过时条目。',
                 alt: "Playbook Rules 页面，展示跨所有智能体共享的个人规则与项目规则",
                 docs: "agents/memory",
             },
@@ -130,7 +130,7 @@ export const zh: Copy = {
                 id: "artifacts",
                 toc: "交互式产物",
                 title: "交互式产物",
-                line: "智能体在对话旁的标签页直接生成实时 HTML 仪表盘、延迟图表、架构图与交互原型——直接核对真实数据、固定重点，或生成链接分享。",
+                line: "智能体在对话旁的标签页直接生成实时 HTML 仪表盘、延迟图表、架构图与交互原型，方便你直接核对真实数据、固定重点，或生成链接分享。",
                 alt: "@Wren 对话旁打开的交互式结账延迟监控仪表盘产物",
                 docs: "browser/agents-and-pages#artifacts",
             },
@@ -154,7 +154,7 @@ export const zh: Copy = {
                 id: "connectors",
                 toc: "连接器与审批闸门",
                 title: "连接器与生产审批闸门",
-                line: "内置 GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck 与数据库工具——复用你的登录态，生产写入前必须经过显式审批。",
+                line: "内置 GitHub、GitLab、Bitbucket、Linear、Jira、Slack、AWS、Cloudflare、Vercel、SigNoz、Rundeck 与数据库工具，复用你的登录态，生产写入前必须经过显式审批。",
                 alt: "已连接的各类服务与实时生产部署审批闸门",
                 docs: "agents/connectors",
             },
@@ -182,7 +182,7 @@ export const zh: Copy = {
     speed: {
         eyebrow: "RUST · GPUI 原生打造",
         heading: "约 30 MB 原生 Rust。其余产品大多是套壳 Electron 浏览器。",
-        body: "基于 GPUI 直接在 GPU 上绘制，并复用系统自带的 WebKit——绝不捆绑 Chromium。即便二十个智能体同时流式输出，输入、滚动和 Git 差异依然瞬时响应。",
+        body: "基于 GPUI 直接在 GPU 上绘制，并复用系统自带的 WebKit，绝不捆绑 Chromium。即便二十个智能体同时流式输出，输入、滚动和 Git 差异依然瞬时响应。",
         benchLabel: "Apple Silicon 安装包体积对比",
         benchNote: "Apple Silicon 官方安装包体积，核对于 2026 年 11 月 13 日",
         metrics: [
@@ -235,7 +235,7 @@ export const zh: Copy = {
             },
             {
                 question: "免费吗？Sikemux 靠什么持续运转？",
-                answer: "免费。Sikemux 免费且 MIT 开源，在自己的主机上使用无需账号。目前没有任何收费项目。将来推出付费方案时，也只会覆盖我们需要花钱运行的服务——托管智能体主机（<strong>Shed</strong>）与 <strong>Team</strong> 团队组织功能。你在自己主机上运行的一切永久免费且 MIT 开源。",
+                answer: "免费。Sikemux 免费且 MIT 开源，在自己的主机上使用无需账号。目前没有任何收费项目。将来推出付费方案时，也只会覆盖我们需要花钱运行的服务：托管智能体主机（<strong>Shed</strong>）与 <strong>Team</strong> 团队组织功能。你在自己主机上运行的一切永久免费且 MIT 开源。",
                 open: true,
             },
             {

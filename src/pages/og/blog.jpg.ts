@@ -1,15 +1,19 @@
 import type { APIRoute } from "astro";
-import { renderBlogOgJpeg } from "../../lib/blog-og";
-import { getPublishedPosts } from "../../lib/blog";
+import { renderBlogIndexOg, splitTitle } from "../../lib/blog-og";
+import { formatDate, getPublishedPosts } from "../../lib/blog";
 
 export const GET: APIRoute = async () => {
     const posts = await getPublishedPosts();
     const count = posts.length === 1 ? "1 essay" : `${posts.length} essays`;
-    const bytes = await renderBlogOgJpeg({
-        kicker: "Engineering Notes",
-        title: "How Sikemux is built, with the numbers.",
-        description: "Architecture essays, security invariants, and systems notes from the engineers building Sikemux.",
-        meta: `${count} · RSS · MIT Open Source`,
+    const bytes = await renderBlogIndexOg({
+        eyebrow: "Engineering notes",
+        title: "Sikemux Engineering",
+        deck: "How Sikemux is built, with the numbers.",
+        entries: posts.map((post) => ({
+            title: splitTitle(post.data.title).headline,
+            date: formatDate(post.data.publishedAt),
+        })),
+        meta: `${count} · RSS`,
         pathLabel: "sikemux.com/blog",
     });
 

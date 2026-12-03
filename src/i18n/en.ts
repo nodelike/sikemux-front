@@ -41,7 +41,7 @@ export const en = {
     home: {
         title: "Sikemux · One fast workspace for all your projects and AI coding agents",
         description:
-            "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
+            "Run Claude Code, Codex, Antigravity, and more side by side using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
         featureList: [
             "Runs Claude Code, Codex, Antigravity, OpenCode, Grok, Hermes, Pi, OMP and Muse with your own plan, plus any ACP agent",
             "Parallel git worktrees orchestrated by @Chief, with instant Chat UI to raw TUI toggle and live cross-agent handoff",
@@ -82,7 +82,7 @@ export const en = {
         pillMeta: "MIT Open Source · Native Rust",
         h1Lead: "One fast workspace for all your projects and ",
         h1Highlight: "AI coding agents.",
-        sub: "Run Claude Code, Codex, Antigravity, and more side by side — using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
+        sub: "Run Claude Code, Codex, Antigravity, and more side by side using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
         star: "Star on GitHub",
         copyLabel: "Copy install command",
         trust: ["~30 MB native Rust", "Your own subscriptions", "Free & MIT open-source", "macOS · Windows · Linux"],
@@ -91,7 +91,7 @@ export const en = {
     agents: {
         eyebrow: "NO AI OF ITS OWN · IT RUNS YOURS",
         heading: "Every agent you already pay for.",
-        body: "Install any agent CLI and sign in as usual. Sikemux detects it automatically and runs it over its native protocol on your existing subscription — or free models via OpenCode and any custom ACP agent. Zero markup, zero seat tax.",
+        body: "Install any agent CLI and sign in as usual. Sikemux detects it automatically and runs it over its native protocol on your existing subscription, or free models via OpenCode and any custom ACP agent. Zero markup, zero seat tax.",
         any: "+ Any ACP agent",
         caption: ["Native drivers", "stream-json", "app-server", "ACP", "Zero model resale"],
     },
@@ -106,7 +106,7 @@ export const en = {
                 id: "chief",
                 toc: "@Chief & worktrees",
                 title: '<span class="at">@Chief</span> &amp; parallel worktrees',
-                line: "Give <code>@Chief</code> a goal and it fans tasks across Claude, Codex, and Gemini workers — each in an isolated git worktree with its own branch and ports.",
+                line: "Give <code>@Chief</code> a goal and it fans tasks across Claude, Codex, and Gemini workers, each in an isolated git worktree with its own branch and ports.",
                 alt: "@Chief splitting checkout fixes across Claude, Codex, and Gemini workers in isolated git worktrees beside the live agent tree",
                 docs: "agents/chats#chief",
             },
@@ -115,7 +115,7 @@ export const en = {
                 toc: "One memory, every agent",
                 title: "One memory, every agent",
                 raw: true,
-                line: 'Rules, Decisions, and Knowledge live in one Playbook and plain Markdown tree under <code>.sikemux/space/memory/</code> shared across Claude Code, Codex, Antigravity, and OpenCode — synced across hosts, re-injected after compaction and handoffs, and checked by a deterministic zero-LLM linter.',
+                line: 'Rules, Decisions, and Knowledge live in one Playbook and plain Markdown tree under <code>.sikemux/space/memory/</code> shared across Claude Code, Codex, Antigravity, and OpenCode: synced across hosts, re-injected after compaction and handoffs, and checked by a deterministic zero-LLM linter.',
                 alt: "The Playbook Rules view showing personal and project rules shared across every agent harness",
                 docs: "agents/memory",
             },
@@ -123,7 +123,7 @@ export const en = {
                 id: "tui",
                 toc: "Chat UI or raw terminal",
                 title: "Chat UI or raw terminal",
-                line: "Flip any Claude Code or Codex session between Sikemux's structured chat and the agent's own native terminal TUI in one click — unsent draft and full history intact.",
+                line: "Flip any Claude Code or Codex session between Sikemux's structured chat and the agent's own native terminal TUI in one click, with unsent draft and full history intact.",
                 alt: "The same @Wren session shown in Sikemux Chat UI and raw Claude Code terminal TUI",
                 docs: "agents/chats#gui-and-tui",
             },
@@ -139,7 +139,7 @@ export const en = {
                 id: "limits",
                 toc: "Accounts & live limits",
                 title: "All accounts &amp; live limits",
-                line: "Watch live 5-hour session and weekly quota bars across every Personal, Work, and Team account — Claude, Codex, Antigravity, and more — and shift work before hitting a wall.",
+                line: "Watch live 5-hour session and weekly quota bars across every Personal, Work, and Team account (Claude, Codex, Antigravity, and more), and shift work before hitting a wall.",
                 alt: "Live session and weekly quota bars across Personal, Work, and Team Claude accounts, Codex Pro, and Antigravity",
                 docs: "agents/accounts#limits",
             },
@@ -164,7 +164,7 @@ export const en = {
                 id: "artifacts",
                 toc: "Interactive artifacts",
                 title: "Interactive artifacts",
-                line: "Agents build live HTML dashboards, latency charts, diagrams, and interactive UI mockups in a tab beside the chat — inspect real data, pin what matters, or share with a link.",
+                line: "Agents build live HTML dashboards, latency charts, diagrams, and interactive UI mockups in a tab beside the chat. Inspect real data, pin what matters, or share with a link.",
                 alt: "Interactive checkout latency dashboard artifact open in a tab beside @Wren chat",
                 docs: "browser/agents-and-pages#artifacts",
             },
@@ -188,7 +188,7 @@ export const en = {
                 id: "connectors",
                 toc: "Connectors & gates",
                 title: "Connectors &amp; production gates",
-                line: "Native tools for GitHub, GitLab, Bitbucket, Linear, Jira, Slack, AWS, Cloudflare, Vercel, SigNoz, Rundeck, and your databases — on your own sign-in, with explicit approval gates before any production write.",
+                line: "Native tools for GitHub, GitLab, Bitbucket, Linear, Jira, Slack, AWS, Cloudflare, Vercel, SigNoz, Rundeck, and your databases, on your own sign-in, with explicit approval gates before any production write.",
                 alt: "Connected services paired with a live production deployment approval gate",
                 docs: "agents/connectors",
             },
@@ -200,7 +200,7 @@ export const en = {
             },
             {
                 title: "A real workbench",
-                body: "Native code editor, terminals, Git diffs, project search, and 450+ themes — without leaving the window.",
+                body: "Native code editor, terminals, Git diffs, project search, and 450+ themes, without leaving the window.",
             },
             {
                 title: "Nothing stops when you quit",
@@ -216,7 +216,7 @@ export const en = {
     speed: {
         eyebrow: "ENGINEERED IN RUST · GPUI",
         heading: "~30 MB native Rust. Everything else is an Electron browser in a box.",
-        body: "Drawn directly on the GPU with GPUI and using your OS's own WebKit — never bundling Chromium. Typing, scrolling, and Git diffs stay instant with twenty agents streaming at once.",
+        body: "Drawn directly on the GPU with GPUI and using your OS's own WebKit, never bundling Chromium. Typing, scrolling, and Git diffs stay instant with twenty agents streaming at once.",
         benchLabel: "Installer sizes on Apple Silicon",
         benchNote: "Apple Silicon installer sizes, checked 13 Nov 2026",
         metrics: [
@@ -257,11 +257,11 @@ export const en = {
         entries: [
             {
                 question: "What is Sikemux, in one sentence?",
-                answer: "A free, MIT-licensed native Rust desktop workspace where all your AI coding agents — Claude Code, Codex, Antigravity, and more — run side by side on your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
+                answer: "A free, MIT-licensed native Rust desktop workspace where all your AI coding agents (Claude Code, Codex, Antigravity, and more) run side by side on your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",
             },
             {
                 question: "Which coding agents does it work with?",
-                answer: '<a href="/agents/claude-code">Claude Code</a>, <a href="/agents/codex">Codex</a>, <a href="/agents/antigravity">Antigravity</a>, <a href="/agents/opencode">OpenCode</a>, <a href="/agents/grok">Grok</a>, <a href="/agents/hermes">Hermes</a>, <a href="/agents/pi">Pi</a>, <a href="/agents/omp">OMP</a>, and <a href="/agents/muse">Muse</a> — plus any custom ACP (Agent Client Protocol) agent. Install an agent the usual way and sign in; Sikemux finds it and runs it natively on your own plan.',
+                answer: '<a href="/agents/claude-code">Claude Code</a>, <a href="/agents/codex">Codex</a>, <a href="/agents/antigravity">Antigravity</a>, <a href="/agents/opencode">OpenCode</a>, <a href="/agents/grok">Grok</a>, <a href="/agents/hermes">Hermes</a>, <a href="/agents/pi">Pi</a>, <a href="/agents/omp">OMP</a>, and <a href="/agents/muse">Muse</a>, plus any custom ACP (Agent Client Protocol) agent. Install an agent the usual way and sign in; Sikemux finds it and runs it natively on your own plan.',
             },
             {
                 question: "Does Sikemux send my code to its own AI or proxy my keys?",
@@ -269,7 +269,7 @@ export const en = {
             },
             {
                 question: "Is it free? How does Sikemux stay alive?",
-                answer: "Yes. Sikemux is free and MIT-licensed, and needs no account on your own host. Nothing is for sale today. When paid plans open later, they will only cover things that cost us money to run — hosted agent hosts (<strong>Shed</strong>) and <strong>Team</strong> org features. Everything you run on your own hosts stays free and MIT forever.",
+                answer: "Yes. Sikemux is free and MIT-licensed, and needs no account on your own host. Nothing is for sale today. When paid plans open later, they will only cover things that cost us money to run: hosted agent hosts (<strong>Shed</strong>) and <strong>Team</strong> org features. Everything you run on your own hosts stays free and MIT forever.",
                 open: true,
             },
             {

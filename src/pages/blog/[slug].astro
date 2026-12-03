@@ -80,8 +80,12 @@ if (olderPost) {
 if (newerPost) {
     navCards.push({ label: "Next essay", title: newerPost.data.title, href: postPath(newerPost) });
 }
-if (navCards.length < 2) {
-    const fallbacks = post.data.relatedDocs ?? [
+if (post.data.relatedDocs && post.data.relatedDocs.length > 0) {
+    for (const item of post.data.relatedDocs) {
+        navCards.push({ label: item.label ?? "Docs", title: item.title, href: item.href });
+    }
+} else if (navCards.length < 2) {
+    const fallbacks = [
         { label: "Docs", title: "Read the Sikemux documentation →", href: "https://docs.sikemux.com" },
         { label: "Agents", title: "See all supported coding agents →", href: "/agents" },
     ];

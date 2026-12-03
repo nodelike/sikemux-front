@@ -1,114 +1,264 @@
 import sharp from "sharp";
+import figtreeMedium from "../assets/og/Figtree-Medium.ttf?inline";
+import figtreeRegular from "../assets/og/Figtree-Regular.ttf?inline";
+import figtreeSemibold from "../assets/og/Figtree-SemiBold.ttf?inline";
+import lockupPurple from "../../public/brand/lockup-purple.svg?raw";
+import { fontFromDataUrl, loadOutlineFont, measure, textPath, wrapToWidth, type OutlineFont } from "./og-type";
 
-interface BlogOgOptions {
-    kicker: string;
+const W = 1200;
+const H = 630;
+const FRAME_X = 64;
+const TOP_RULE = 96;
+const BOTTOM_RULE = 534;
+const INSET = 112;
+const MEASURE = W - INSET * 2;
+
+const ink = {
+    ground: "#060607",
+    sheet: "#0b0b0d",
+    rule: "#1e1e21",
+    tick: "#4a4658",
+    primary: "#ecebf2",
+    secondary: "#a9a5b8",
+    tertiary: "#74707f",
+    accent: "#a277ff",
+    accentSoft: "#c3a8ff",
+};
+
+let fonts: { regular: OutlineFont; medium: OutlineFont; semibold: OutlineFont } | null = null;
+const loadFonts = () =>
+    (fonts ??= {
+        regular: loadOutlineFont(fontFromDataUrl(figtreeRegular)),
+        medium: loadOutlineFont(fontFromDataUrl(figtreeMedium)),
+        semibold: loadOutlineFont(fontFromDataUrl(figtreeSemibold)),
+    });
+
+const brandSvg = (source: string): { viewBox: string; body: string } => {
+    const viewBox = /viewBox="([^"]+)"/.exec(source)?.[1] ?? "0 0 100 100";
+    const body = source.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+    return { viewBox, body };
+};
+
+const placeBrand = (source: string, x: number, y: number, height: number): string => {
+    const { viewBox, body } = brandSvg(source);
+    const [, , vw, vh] = viewBox.split(/\s+/).map(Number);
+    const width = (height * vw) / vh;
+    return `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${viewBox}">${body}</svg>`;
+};
+
+const label = (font: OutlineFont, text: string, x: number, baseline: number, fill: string, anchor: "start" | "end" = "start") => {
+    const set = { text: text.toUpperCase(), size: 14, tracking: 0.16 };
+    const left = anchor === "end" ? x - measure(font, set) : x;
+    return `<path fill="${fill}" d="${textPath(font, set, left, baseline)}"/>`;
+};
+
+const frame = (): string => {
+    const tick = (x: number, y: number) => `<rect x="${x - 2.5}" y="${y - 2.5}" width="5" height="5" fill="${ink.tick}"/>`;
+    return `
+  <rect width="${W}" height="${H}" fill="${ink.ground}"/>
+  <rect x="${FRAME_X}" y="0" width="${W - FRAME_X * 2}" height="${H}" fill="${ink.sheet}"/>
+  <defs>
+    <radialGradient id="glow" cx="${W - FRAME_X}" cy="${TOP_RULE}" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${ink.accent}" stop-opacity="0.2"/>
+      <stop offset="0.45" stop-color="${ink.accent}" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="${ink.accent}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fieldFade" cx="${W - FRAME_X}" cy="${TOP_RULE}" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" x="${FRAME_X + 12}" y="${TOP_RULE + 12}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="1.1" fill="${ink.accent}"/>
+    </pattern>
+    <mask id="fieldMask"><rect width="${W}" height="${H}" fill="url(#fieldFade)"/></mask>
+    <clipPath id="sheet"><rect x="${FRAME_X}" y="${TOP_RULE}" width="${W - FRAME_X * 2}" height="${BOTTOM_RULE - TOP_RULE}"/></clipPath>
+  </defs>
+  <rect x="${FRAME_X}" y="0" width="${W - FRAME_X * 2}" height="${H}" fill="url(#glow)"/>
+  <rect x="0" y="${TOP_RULE}" width="${W}" height="1" fill="${ink.rule}"/>
+  <rect x="0" y="${BOTTOM_RULE}" width="${W}" height="1" fill="${ink.rule}"/>
+  <rect x="${FRAME_X}" y="0" width="1" height="${H}" fill="${ink.rule}"/>
+  <rect x="${W - FRAME_X - 1}" y="0" width="1" height="${H}" fill="${ink.rule}"/>
+  ${tick(FRAME_X + 0.5, TOP_RULE + 0.5)}${tick(W - FRAME_X - 0.5, TOP_RULE + 0.5)}
+  ${tick(FRAME_X + 0.5, BOTTOM_RULE + 0.5)}${tick(W - FRAME_X - 0.5, BOTTOM_RULE + 0.5)}`;
+};
+
+const field = (): string =>
+    `<g clip-path="url(#sheet)" mask="url(#fieldMask)" opacity="0.5"><rect width="${W}" height="${H}" fill="url(#dots)"/></g>`;
+
+const header = (right: string): string => {
+    const { medium } = loadFonts();
+    return `${placeBrand(lockupPurple, INSET, 32, 32)}
+  ${label(medium, right, W - INSET, 53, ink.tertiary, "end")}`;
+};
+
+const footer = (left: string, right: string): string => {
+    const { medium, regular } = loadFonts();
+    const path = { text: right, size: 18, tracking: 0 };
+    return `${label(medium, left, INSET, 588, ink.tertiary)}
+  <path fill="${ink.secondary}" d="${textPath(regular, path, W - INSET - measure(regular, path), 588)}"/>`;
+};
+
+const toJpeg = async (svg: string): Promise<Uint8Array> => {
+    const buffer = await sharp(new TextEncoder().encode(svg), { density: 72 })
+        .jpeg({ quality: 92, chromaSubsampling: "4:4:4", mozjpeg: true })
+        .toBuffer();
+    return new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+};
+
+interface Headline {
+    lines: string[][];
+    size: number;
+    lineHeight: number;
+}
+
+const fitHeadline = (title: string, sizes: number[], maxLines: number): Headline => {
+    const { semibold } = loadFonts();
+    for (const size of sizes) {
+        const set = { text: title, size, tracking: -0.028 };
+        const lines = wrapToWidth(semibold, set, MEASURE);
+        if (lines.length <= maxLines) {
+            return { lines: lines.map((line) => line.split(" ")), size, lineHeight: Math.round(size * 1.06) };
+        }
+    }
+    const size = sizes[sizes.length - 1];
+    const lines = wrapToWidth(semibold, { text: title, size, tracking: -0.028 }, MEASURE).slice(0, maxLines);
+    return { lines: lines.map((line) => line.split(" ")), size, lineHeight: Math.round(size * 1.06) };
+};
+
+const paintHeadline = (headline: Headline, highlight: Set<number>, top: number): string => {
+    const { semibold } = loadFonts();
+    const capHeight = (semibold.capHeight / semibold.unitsPerEm) * headline.size;
+    const space = measure(semibold, { text: " ", size: headline.size });
+    let wordIndex = 0;
+    const out: string[] = [];
+    headline.lines.forEach((words, row) => {
+        const baseline = top + capHeight + row * headline.lineHeight;
+        let x = INSET;
+        for (const word of words) {
+            const set = { text: word, size: headline.size, tracking: -0.028 };
+            const fill = highlight.has(wordIndex) ? ink.accentSoft : ink.primary;
+            out.push(`<path fill="${fill}" d="${textPath(semibold, set, x, baseline)}"/>`);
+            x += measure(semibold, set) + space - 0.028 * headline.size;
+            wordIndex++;
+        }
+    });
+    return out.join("");
+};
+
+const highlightWords = (title: string, highlight?: string): Set<number> => {
+    const marked = new Set<number>();
+    if (!highlight) return marked;
+    const start = title.indexOf(highlight);
+    if (start < 0) return marked;
+    const before = title.slice(0, start).trim();
+    const first = before ? before.split(/\s+/).length : 0;
+    const count = highlight.trim().split(/\s+/).length;
+    for (let i = first; i < first + count; i++) marked.add(i);
+    return marked;
+};
+
+const headlineBlockHeight = (headline: Headline, font: OutlineFont) =>
+    (font.capHeight / font.unitsPerEm) * headline.size + (headline.lines.length - 1) * headline.lineHeight;
+
+export const splitTitle = (title: string): { headline: string; aside: string | null } => {
+    const match = /^(.*?)\s*\(([^()]+)\)\s*$/.exec(title);
+    if (!match) return { headline: title, aside: null };
+    const aside = match[2].trim();
+    return { headline: match[1].trim(), aside: aside.charAt(0).toUpperCase() + aside.slice(1) };
+};
+
+export interface BlogPostOg {
+    eyebrow: string;
     title: string;
-    description: string;
+    highlight?: string;
+    deck: string;
+    date: string;
     meta: string;
     pathLabel: string;
 }
 
-const escapeXml = (value: string): string =>
-    value
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
+export const renderBlogPostOg = async (post: BlogPostOg): Promise<Uint8Array> => {
+    const { semibold, regular, medium } = loadFonts();
+    const headline = fitHeadline(post.title, [76, 68, 60, 54], 3);
+    const deckSet = { text: post.deck, size: 28, tracking: -0.01 };
+    const deckLines = wrapToWidth(regular, deckSet, MEASURE - 120).slice(0, 2);
+    const deckLineHeight = 38;
 
-const wrapLines = (text: string, maxChars: number, maxLines: number): string[] => {
-    const words = text.trim().split(/\s+/).filter(Boolean);
-    const lines: string[] = [];
-    let current = "";
-    let truncated = false;
+    const eyebrowGap = 40;
+    const deckGap = 42;
+    const headlineHeight = headlineBlockHeight(headline, semibold);
+    const blockHeight = 10 + eyebrowGap + headlineHeight + deckGap + (deckLines.length - 1) * deckLineHeight + 20;
+    const top = Math.round(TOP_RULE + (BOTTOM_RULE - TOP_RULE - blockHeight) / 2);
 
-    for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        const candidate = current ? `${current} ${word}` : word;
-        if (candidate.length <= maxChars) {
-            current = candidate;
-            continue;
-        }
-        if (lines.length === maxLines - 1) {
-            truncated = true;
-            break;
-        }
-        if (current) lines.push(current);
-        current = word;
-    }
+    const eyebrowBaseline = top + 10;
+    const headlineTop = eyebrowBaseline + eyebrowGap - 10;
+    const deckBaseline = headlineTop + headlineHeight + deckGap + 20;
 
-    if (current) {
-        if (truncated) {
-            const trimmed = current.length >= maxChars ? current.slice(0, maxChars - 1) : current;
-            lines.push(`${trimmed.replace(/[.,;:!?—-]+$/, "")}…`);
-        } else {
-            lines.push(current);
-        }
-    }
+    const deck = deckLines
+        .map(
+            (line, i) =>
+                `<path fill="${ink.secondary}" d="${textPath(regular, { ...deckSet, text: line }, INSET, deckBaseline + i * deckLineHeight)}"/>`,
+        )
+        .join("");
 
-    return lines;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  ${frame()}
+  ${field()}
+  ${header(post.date)}
+  <rect x="${INSET}" y="${eyebrowBaseline - 6}" width="20" height="2" fill="${ink.accent}"/>
+  ${label(medium, post.eyebrow, INSET + 34, eyebrowBaseline, ink.accent)}
+  ${paintHeadline(headline, highlightWords(post.title, post.highlight), headlineTop)}
+  ${deck}
+  ${footer(post.meta, post.pathLabel)}
+</svg>`;
+    return toJpeg(svg);
 };
 
-export const renderBlogOgJpeg = async (opts: BlogOgOptions): Promise<Uint8Array> => {
-    const titleLines = wrapLines(opts.title, 34, 3);
-    const descLines = wrapLines(opts.description, 68, 2);
+export interface BlogIndexOg {
+    eyebrow: string;
+    title: string;
+    deck: string;
+    entries: Array<{ title: string; date: string }>;
+    meta: string;
+    pathLabel: string;
+}
 
-    const titleSize = titleLines.length >= 3 ? 46 : 54;
-    const titleLineHeight = Math.round(titleSize * 1.15);
-    const titleStartY = 232;
-    const descStartY = titleStartY + titleLines.length * titleLineHeight + 28;
-
-    const titleMarkup = titleLines
-        .map(
-            (line, idx) =>
-                `<text x="96" y="${titleStartY + idx * titleLineHeight}" font-family="Figtree, Helvetica Neue, Arial, sans-serif" font-size="${titleSize}" font-weight="600" letter-spacing="-1.2" fill="#e7e5ef">${escapeXml(line)}</text>`,
-        )
+export const renderBlogIndexOg = async (index: BlogIndexOg): Promise<Uint8Array> => {
+    const { semibold, regular, medium } = loadFonts();
+    const headline = fitHeadline(index.title, [96, 84, 72], 1);
+    const capHeight = (semibold.capHeight / semibold.unitsPerEm) * headline.size;
+    const rowHeight = 52;
+    const entries = index.entries.slice(0, 2);
+    const blockHeight = capHeight + 66 + 48 + entries.length * rowHeight;
+    const top = Math.round(TOP_RULE + (BOTTOM_RULE - TOP_RULE - blockHeight) / 2);
+    const deckBaseline = top + capHeight + 66;
+    const ledgerTop = deckBaseline + 48;
+    const ledger = entries
+        .map((entry, i) => {
+            const y = ledgerTop + i * rowHeight;
+            const number = String(i + 1).padStart(2, "0");
+            const dateWidth = measure(medium, { text: entry.date.toUpperCase(), size: 14, tracking: 0.16 });
+            const titleSet = { text: entry.title, size: 22, tracking: -0.01 };
+            const room = MEASURE - 64 - dateWidth - 40;
+            let text = entry.title;
+            while (measure(medium, { ...titleSet, text }) > room && text.length > 4) text = `${text.slice(0, -2).trimEnd()}…`;
+            return `<rect x="${INSET}" y="${y}" width="${MEASURE}" height="1" fill="${ink.rule}"/>
+  ${label(medium, number, INSET, y + 33, ink.accent)}
+  <path fill="${ink.primary}" d="${textPath(medium, { ...titleSet, text }, INSET + 64, y + 34)}"/>
+  ${label(medium, entry.date, W - INSET, y + 33, ink.tertiary, "end")}`;
+        })
         .join("");
+    const ledgerEnd = ledgerTop + entries.length * rowHeight;
 
-    const descMarkup = descLines
-        .map(
-            (line, idx) =>
-                `<text x="96" y="${descStartY + idx * 34}" font-family="Figtree, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#b0acc0">${escapeXml(line)}</text>`,
-        )
-        .join("");
-
-    const kickerText = opts.kicker.toUpperCase();
-    const kickerWidth = Math.max(120, kickerText.length * 10 + 34);
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#060607" />
-  <rect x="56" y="0" width="1088" height="630" fill="#060607" />
-  <line x1="56" y1="0" x2="56" y2="630" stroke="#1e1e21" stroke-width="1" />
-  <line x1="1144" y1="0" x2="1144" y2="630" stroke="#1e1e21" stroke-width="1" />
-  <line x1="0" y1="116" x2="1200" y2="116" stroke="#1e1e21" stroke-width="1" />
-  <line x1="0" y1="528" x2="1200" y2="528" stroke="#1e1e21" stroke-width="1" />
-  <rect x="54" y="114" width="5" height="5" fill="#55526a" />
-  <rect x="1142" y="114" width="5" height="5" fill="#55526a" />
-  <rect x="54" y="526" width="5" height="5" fill="#55526a" />
-  <rect x="1142" y="526" width="5" height="5" fill="#55526a" />
-
-  <svg x="96" y="45" width="28" height="28" viewBox="82 24 265 265">
-    <g fill="#a277ff">
-      <polygon points="257,72 331,29 331,114" />
-      <polygon points="98,199 172,241 98,284" />
-      <path d="M108 54 C100 72, 96 90, 98 104 C100 119, 106 133, 121 144 C129 151, 139 158, 151 164 L286 223 C297 228, 306 236, 313 245 C317 250, 320 255, 321 259 C327 246, 331 229, 331 209 C330 201, 328 194, 324 189 C319 181, 314 175, 308 169 C300 162, 290 155, 278 149 L143 90 C137 87, 132 84, 128 80 C122 76, 117 71, 108 54 Z" />
-    </g>
-  </svg>
-  <text x="136" y="66" font-family="Figtree, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.4" fill="#e7e5ef">Sikemux</text>
-  <text x="234" y="65" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#7c788e">/ ENGINEERING</text>
-
-  <rect x="${1104 - kickerWidth}" y="44" width="${kickerWidth}" height="32" rx="16" fill="#a277ff" fill-opacity="0.14" stroke="#a277ff" stroke-opacity="0.45" />
-  <text x="${1104 - kickerWidth / 2}" y="65" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="13" font-weight="500" letter-spacing="1.2" fill="#a277ff">${escapeXml(kickerText)}</text>
-
-  <rect x="96" y="156" width="44" height="4" rx="2" fill="#a277ff" />
-  ${titleMarkup}
-  ${descMarkup}
-
-  <rect x="57" y="529" width="1086" height="101" fill="#0b0b0d" />
-  <text x="96" y="586" font-family="JetBrains Mono, Menlo, monospace" font-size="16" fill="#b0acc0">${escapeXml(opts.meta)}</text>
-  <text x="1104" y="586" text-anchor="end" font-family="JetBrains Mono, Menlo, monospace" font-size="16" fill="#7c788e">${escapeXml(opts.pathLabel)}</text>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  ${frame()}
+  ${field()}
+  ${header(index.eyebrow)}
+  ${paintHeadline(headline, highlightWords(index.title, "Engineering"), top)}
+  <path fill="${ink.secondary}" d="${textPath(regular, { text: index.deck, size: 30, tracking: -0.01 }, INSET, deckBaseline)}"/>
+  ${ledger}
+  ${entries.length ? `<rect x="${INSET}" y="${ledgerEnd}" width="${MEASURE}" height="1" fill="${ink.rule}"/>` : ""}
+  ${footer(index.meta, index.pathLabel)}
 </svg>`;
-
-    const buffer = await sharp(new TextEncoder().encode(svg)).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
-    return new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+    return toJpeg(svg);
 };

@@ -8,6 +8,7 @@ const blog = defineCollection({
         title: z.string(),
         seoTitle: z.string().optional(),
         titleHighlight: z.string().optional(),
+        ogDeck: z.string().optional(),
         description: z.string(),
         slug: z.string().optional(),
         publishedAt: z.coerce.date(),
@@ -30,7 +31,7 @@ const blog = defineCollection({
         relatedDocs: z
             .array(
                 z.object({
-                    label: z.string(),
+                    label: z.string().default("Docs"),
                     title: z.string(),
                     href: z.string(),
                 }),

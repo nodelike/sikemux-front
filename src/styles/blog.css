@@ -1,4 +1,4 @@
-/* Direction A · Frame ledger — extends obsidian.css inside .site > .dA */
+/* Direction A · Frame ledger: extends obsidian.css inside .site > .dA */
 
 .dA .blog-top {
     border-top: 0;
@@ -464,22 +464,21 @@
     margin-top: 52px;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 1px;
     border: 1px solid var(--line);
     border-radius: 10px;
     overflow: hidden;
-    background: var(--sunken);
+    background: var(--line);
 }
 .dA .blog-next a {
     display: block;
     padding: 18px 20px;
+    background: var(--sunken);
     text-decoration: none;
     transition: background 0.14s;
 }
 .dA .blog-next a:hover {
     background: var(--hover);
-}
-.dA .blog-next a + a {
-    border-left: 1px solid var(--line);
 }
 .dA .blog-next small {
     display: block;
@@ -563,10 +562,6 @@
     }
     .dA .blog-next {
         grid-template-columns: minmax(0, 1fr);
-    }
-    .dA .blog-next a + a {
-        border-left: 0;
-        border-top: 1px solid var(--line);
     }
     .dA .blog-cta {
         padding: 44px var(--pad);
