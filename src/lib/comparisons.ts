@@ -1,3 +1,10 @@
+export interface ComparisonFact {
+    label: string;
+    sikemux: string;
+    them: string;
+    liveSize?: boolean;
+}
+
 export interface Comparison {
     slug: string;
     name: string;
@@ -9,6 +16,8 @@ export interface Comparison {
     bytes?: number;
     checked?: string;
     measuredAs?: string;
+    facts?: ComparisonFact[];
+    verifiedProof?: string[];
 }
 
 const LIMITS = "You want each plan's limit in view, and a chat that carries on in Codex when Claude runs out.";
@@ -20,9 +29,45 @@ export const COMPARISONS: Comparison[] = [
         kind: "agent chat app",
         what: "T3 Code is a free, MIT-licensed app for driving Claude Code, Codex, OpenCode, Cursor, Grok and other agents from one place, on Mac, Windows and Linux, with a phone app that reaches your computer.",
         difference:
-            "Both run the agent CLIs on the plans you already pay for. T3 Code is a chat front end for them, built on Electron. Sikemux is a native app of about 30 MB, drawn on the GPU, that puts each chat in its project with the editor, terminals, Git and a browser tab for each agent.",
+            "Both run the agent CLIs on the plans you already pay for. T3 Code is an Electron chat front end for them. Sikemux is a signed and notarized native Rust app drawn on the GPU with GPUI (about 33 MB on macOS vs T3 Code's 195.4 MB Apple Silicon installer), putting each chat in its project alongside the code editor, terminals, Git review, a WebKit browser tab per agent, 13 native service connectors, and live mid-chat handoffs across harnesses.",
         pickThem: ["You want Cursor's agent in the same list.", "You want a large community."],
-        pickSikemux: ["You want a small native app that stays quick with many agents open.", LIMITS, "You want the editor, Git and a browser for each agent on the same project."],
+        pickSikemux: [
+            "You want a ~33 MB native Rust and GPUI app that stays responsive with many agents streaming at once.",
+            LIMITS,
+            "You want native iPhone (Live Activities) and Android (Live Updates and HyperIsland) apps with a swipeable Ask decision deck and encrypted live browser tab takeover.",
+            "You want the editor, Git diff review, a WebKit browser per agent, and 13 connectors on the same project.",
+        ],
+        bytes: 195_374_334,
+        checked: "13 November 2026",
+        facts: [
+            {
+                label: "Apple Silicon DMG",
+                sikemux: "signed and notarized native GPUI DMG",
+                them: "195.4 MB installer (checked 13 Nov 2026)",
+                liveSize: true,
+            },
+            {
+                label: "Desktop architecture",
+                sikemux: "Native Rust, GPUI, OS WebKit (no bundled Chromium)",
+                them: "Electron desktop app",
+            },
+            {
+                label: "License",
+                sikemux: "MIT open source, free on your own hosts",
+                them: "MIT open source",
+            },
+            {
+                label: "Workspace scope",
+                sikemux: "Chats, code editor, Git review, per-agent WebKit browser, iOS Simulator, 13 connectors",
+                them: "Agent chat front end (includes Cursor agent)",
+            },
+        ],
+        verifiedProof: [
+            "Signed and notarized Apple Silicon macOS DMG (~33 MB), 29.3 MB Windows x64 installer, and 37.7 MB Linux amd64 .deb (v0.6.4).",
+            "Native iPhone (App Store, iOS 17+, Live Activities, Dynamic Island) and Android (Google Play beta, Android 16 Live Updates and Xiaomi HyperIsland) companion apps with swipeable Ask decision deck and full-screen encrypted live browser tab takeover over E2EE iroh QUIC.",
+            "Live mid-chat cross-harness handoff across Claude Code, Codex, Antigravity (Gemini), OpenCode, and any ACP agent with deterministic window-relative context selection (16K to 64K tokens) plus resumable Batons.",
+            "Parallel APFS copy-on-write git worktrees orchestrated by @Chief (~2 s / ~103 MB warm start), Shared Space CRDT with zero-LLM Markdown memory linting, and E2EE P2P multi-host / Team org sync (Nightly).",
+        ],
     },
     {
         slug: "orca",
@@ -30,9 +75,49 @@ export const COMPARISONS: Comparison[] = [
         kind: "agent development environment",
         what: "Orca, from Stably, is a free, MIT-licensed app for running a fleet of coding agents such as Claude Code and Codex on your own subscriptions, each in its own Git worktree, with a browser, an iOS Simulator and a phone app beside them. It runs on Apple Silicon and Intel Macs, Windows and Linux.",
         difference:
-            "Orca and Sikemux cover much of the same ground: many agents on your own plans, a browser and a Simulator for them, and a phone app. Orca is built around worktrees and a long list of agents, and ships several releases a day. Sikemux is a native app of about 30 MB built around the project and its chats, where a @Chief starts and steers the other agents for you.",
-        pickThem: ["You need an Intel Mac.", "You want an agent Sikemux doesn't run; Orca lists more than 35.", "You want each task in its own worktree by default."],
-        pickSikemux: ["You want a small native app that stays quick with many agents open.", LIMITS, "You want your Git host, CI, issues, logs and databases on the same project."],
+            "Orca and Sikemux cover much of the same ground: many agents on your own plans, a browser and an iOS Simulator for them, and a phone app. Orca focuses on worktrees and a catalog of 35+ agents across both Intel and Apple Silicon Macs. Sikemux is a signed and notarized native Rust and GPUI app (about 33 MB vs Orca's 282.2 MB Apple Silicon installer), built around one persistent agent kernel where @Chief coordinates parallel APFS copy-on-write worktrees, live mid-chat cross-harness handoffs, and 13 native service connectors.",
+        pickThem: [
+            "You need an Intel Mac.",
+            "You want an agent Sikemux doesn't run; Orca lists more than 35.",
+            "You want each task in its own worktree by default.",
+        ],
+        pickSikemux: [
+            "You want a ~33 MB native Rust and GPUI app instead of a 282.2 MB download, staying fast with dozens of streaming agents.",
+            LIMITS,
+            "You want live mid-chat handoffs and resumable Batons across Claude Code, Gemini (Antigravity), Codex, and OpenCode.",
+            "You want native iPhone (Live Activities) and Android (Live Updates and HyperIsland) apps with encrypted live browser tab takeover, plus GitHub, GitLab, Bitbucket, Linear, Jira, AWS, Cloudflare, Vercel, SigNoz, Rundeck, and database connectors on the same project.",
+        ],
+        bytes: 282_164_836,
+        checked: "13 November 2026",
+        facts: [
+            {
+                label: "Apple Silicon DMG",
+                sikemux: "signed and notarized native GPUI DMG",
+                them: "282.2 MB installer (checked 13 Nov 2026)",
+                liveSize: true,
+            },
+            {
+                label: "Mac support",
+                sikemux: "Apple Silicon (macOS 11+), native Rust + GPUI + OS WebKit",
+                them: "Apple Silicon and Intel Macs",
+            },
+            {
+                label: "License",
+                sikemux: "MIT open source, free on your own hosts",
+                them: "MIT open source",
+            },
+            {
+                label: "Orchestration & handoff",
+                sikemux: "@Chief parallel CoW worktrees, linear landing queue, live mid-chat cross-harness handoffs and Batons",
+                them: "Worktree-per-task runner listing 35+ coding agents",
+            },
+        ],
+        verifiedProof: [
+            "Over 8x smaller Apple Silicon download: live ~33 MB signed and notarized native GPUI DMG vs Orca's 282.2 MB Apple Silicon installer (checked 13 November 2026).",
+            "Native iPhone (App Store, Live Activities, Dynamic Island) and Android (Google Play beta, Android 16 Live Updates and Xiaomi HyperIsland) apps with swipeable Ask decision deck, 0.8s Hold-to-confirm on risky actions, and encrypted live browser tab takeover over E2EE iroh QUIC.",
+            "Live mid-chat cross-harness handoff across Claude Code, Codex, Antigravity (Gemini), OpenCode, and any ACP agent, plus resumable Batons that move uncommitted edits and task context across accounts or linked hosts.",
+            "Thin Rust agent kernel: 26 canonical MCP syscalls (1,164-token gateway), Shared Space CRDT with zero-LLM .sikemux/space/memory/ linting under 10 ms, APFS copy-on-write worktrees warmed in ~2 s and ~103 MB, and E2EE P2P multi-host / Team org coordination (Nightly).",
+        ],
     },
     {
         slug: "conductor",

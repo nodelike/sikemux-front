@@ -51,9 +51,66 @@ const description = `Sikemux vs ${comparison.name}: how a free, MIT-licensed nat
             <section>
                 <h2>Download size</h2>
                 <p>
-                    Sikemux is <span data-release-size>{formatSize(release.dmgBytes)}</span> to download. {comparison.name}'s Apple Silicon installer{comparison.measuredAs && `, then called ${comparison.measuredAs},`} was{" "}
-                    {formatSize(comparison.bytes)} when we checked on {comparison.checked}. Sikemux is drawn natively on the GPU, and its browser tabs use the
+                    Sikemux is <span data-release-size>{formatSize(release.dmgBytes)}</span> to download (signed and notarized Apple Silicon DMG). {comparison.name}'s Apple Silicon installer{comparison.measuredAs && `, then called ${comparison.measuredAs},`} was{" "}
+                    {formatSize(comparison.bytes)} when we checked on {comparison.checked} (about {(comparison.bytes / release.dmgBytes).toFixed(1)}x larger). Sikemux is drawn natively on the GPU with Rust and GPUI, and its browser tabs use the
                     WebKit already built into macOS instead of shipping a browser of its own.
+                </p>
+            </section>
+        )
+    }
+
+    {
+        comparison.facts && comparison.facts.length > 0 && (
+            <section>
+                <h2>Verified comparison</h2>
+                <div class="fact-table-wrap">
+                    <table class="fact-table">
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Sikemux</th>
+                                <th>{comparison.name}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {comparison.facts.map((row) => (
+                                <tr>
+                                    <td>{row.label}</td>
+                                    <td>
+                                        {row.liveSize && release.dmgBytes !== null ? (
+                                            <>
+                                                <span data-release-size>{formatSize(release.dmgBytes)}</span> {row.sikemux}
+                                            </>
+                                        ) : (
+                                            row.sikemux
+                                        )}
+                                    </td>
+                                    <td>{row.them}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        )
+    }
+
+    {
+        comparison.verifiedProof && comparison.verifiedProof.length > 0 && (
+            <section>
+                <h2>Measured and shipped in Sikemux</h2>
+                <ul>
+                    {comparison.verifiedProof.map((item) => (
+                        <li>{item}</li>
+                    ))}
+                </ul>
+                <p>
+                    Read the architecture benchmarks in{" "}
+                    <a href="/blog/bare-minimum-agent-kernel">Why We Built a Bare-Minimum Agent Kernel</a>, or explore{" "}
+                    <a href="/claude-code-gui">Claude Code GUI</a>,{" "}
+                    <a href="/control-claude-code-from-phone">phone remote control</a>,{" "}
+                    <a href="/cross-agent-handoff">cross-agent handoff</a>, and{" "}
+                    <a href="/multi-agent-workspace">multi-agent workspaces</a>.
                 </p>
             </section>
         )
@@ -103,6 +160,52 @@ const description = `Sikemux vs ${comparison.name}: how a free, MIT-licensed nat
 
     .pick h2 {
         font-size: 20px;
+    }
+
+    .fact-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--rule);
+        background: var(--paper-2);
+    }
+
+    .fact-table {
+        width: 100%;
+        min-width: 560px;
+        border-collapse: collapse;
+        font-size: 14.5px;
+        line-height: 1.55;
+    }
+
+    .fact-table th {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--rule);
+        font: 500 11.5px/1.2 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        background: var(--field);
+    }
+
+    .fact-table td {
+        padding: 14px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+        color: var(--ink-2);
+    }
+
+    .fact-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .fact-table td:first-child {
+        color: var(--ink);
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .fact-table td:nth-child(2) {
+        color: var(--ink);
     }
 
     @media (max-width: 640px) {
