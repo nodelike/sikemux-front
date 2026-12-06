@@ -1,0 +1,416 @@
+---
+import Obsidian from "../../layouts/Obsidian.astro";
+import ObsidianNav from "./ObsidianNav.astro";
+import ObsidianFooter from "./ObsidianFooter.astro";
+import LiveRelease from "../LiveRelease.astro";
+import FeatureVisual from "../home/features/FeatureVisual.astro";
+import "../../styles/blog.css";
+import { en } from "../../i18n/en";
+import { downloadLink } from "../../lib/download";
+import { faqStructuredData } from "../../lib/faq";
+import { breadcrumbJsonLd, splitTitleHighlight } from "../../lib/blog";
+import { guidePath, type GuidePageData } from "../../lib/guides";
+import { APPLE } from "../../lib/marks";
+import {
+    APP_STORE_URL,
+    BREW_COMMAND,
+    INSTALL_COMMAND,
+    REPO_URL,
+    SCOOP_COMMAND,
+    formatSize,
+    latestRelease,
+} from "../../lib/release";
+import heroDark from "../../assets/revamp/hero-dark.webp";
+
+interface Props {
+    guide: GuidePageData;
+}
+
+const { guide } = Astro.props;
+const release = await latestRelease();
+const path = guidePath(guide);
+const pageUrl = new URL(path, Astro.site ?? "https://sikemux.com").href;
+const highlighted = splitTitleHighlight(guide.title, guide.titleHighlight);
+const downloadLabelsJson = JSON.stringify(en.download);
+
+const installTabs = [
+    { key: "brew", os: "macos", cmd: BREW_COMMAND },
+    { key: "curl", os: "macos-linux", cmd: INSTALL_COMMAND },
+    { key: "scoop", os: "windows", cmd: SCOOP_COMMAND },
+];
+
+const structuredData: Record<string, unknown>[] = [
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: guide.seoTitle,
+        description: guide.description,
+        url: pageUrl,
+        inLanguage: "en",
+        keywords: guide.keywords.join(", "),
+        about: {
+            "@type": "SoftwareApplication",
+            "@id": "https://sikemux.com/#app",
+            name: "Sikemux",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: en.home.operatingSystem,
+            softwareVersion: release.version,
+            downloadUrl: release.dmgUrl,
+            ...(release.dmgBytes !== null && { fileSize: formatSize(release.dmgBytes) }),
+            license: `${REPO_URL}/blob/main/LICENSE`,
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        },
+        publisher: {
+            "@type": "Organization",
+            "@id": "https://sikemux.com/#organization",
+            name: "Sikemux",
+            url: "https://sikemux.com/",
+        },
+    },
+    breadcrumbJsonLd(Astro.site, [{ name: guide.shortTitle, path }]),
+    faqStructuredData(guide.faq),
+];
+---
+
+<Obsidian
+    title={`${guide.seoTitle} · Sikemux`}
+    description={guide.description}
+    shareAlt={guide.title}
+    structuredData={structuredData}>
+    <div class="site">
+        <div class="dA">
+            <ObsidianNav release={release} />
+
+            <main>
+                <nav class="sec blog-top blog-crumbs" aria-label="Breadcrumb">
+                    <a href="/">Sikemux</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">{guide.shortTitle}</span>
+                </nav>
+
+                <section class="sec blog-ahead guide-hero">
+                    <span class="blog-pill">
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>{guide.pill}</span>
+                    </span>
+                    <h1>
+                        {
+                            highlighted ? (
+                                <>
+                                    {highlighted.before}
+                                    <span class="hl">{highlighted.match}</span>
+                                    {highlighted.after}
+                                </>
+                            ) : (
+                                guide.title
+                            )
+                        }
+                    </h1>
+                    <p class="blog-lede">{guide.heroLede}</p>
+
+                    <div class="guide-actions">
+                        <a class="btn btn-primary" {...downloadLink(release)} data-labels={downloadLabelsJson}>
+                            <svg class="ico-svg" viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true">
+                                <path d={APPLE.path}></path>
+                            </svg>
+                            <span>{en.download.mac}</span>
+                        </a>
+                        {
+                            guide.slug === "control-claude-code-from-phone" ? (
+                                <a class="btn btn-ghost" href={APP_STORE_URL}>
+                                    <span>iOS App Store</span>
+                                </a>
+                            ) : (
+                                <a class="btn btn-ghost" href={REPO_URL}>
+                                    <i class="ico ico-github" aria-hidden="true"></i>
+                                    <span>Star on GitHub</span>
+                                </a>
+                            )
+                        }
+                        <a class="btn btn-ghost" href="/blog/bare-minimum-agent-kernel">
+                            <i class="ico ico-book" aria-hidden="true"></i>
+                            <span>Read Architecture Post</span>
+                        </a>
+                    </div>
+
+                    <div class="install tabset guide-install" data-install-bar>
+                        <div class="install-tabs" role="tablist">
+                            {
+                                installTabs.map((item, index) => (
+                                    <button
+                                        type="button"
+                                        class="tab"
+                                        role="tab"
+                                        aria-selected={index === 0 ? "true" : "false"}
+                                        data-tab={String(index)}
+                                        data-install-key={item.key}>
+                                        {item.key}
+                                    </button>
+                                ))
+                            }
+                        </div>
+                        <div class="install-cmds">
+                            {
+                                installTabs.map((item, index) => (
+                                    <div
+                                        class="pane install-cmd"
+                                        data-pane={String(index)}
+                                        data-install-method={item.key}
+                                        data-install-os={item.os}
+                                        hidden={index !== 0}>
+                                        <span class="prompt" aria-hidden="true">$</span>
+                                        <code>{item.cmd}</code>
+                                    </div>
+                                ))
+                            }
+                        </div>
+                        <button
+                            type="button"
+                            class="copy"
+                            data-copy-pane
+                            data-install-copy={`guide-${guide.slug}`}
+                            aria-label={en.hero.copyLabel}>
+                            <i class="ico ico-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="sec">
+                    <div class="cells cells-3 guide-metrics">
+                        {
+                            guide.metrics.map((metric) => (
+                                <div class="guide-metric">
+                                    <b data-release-size={metric.liveSize ? "" : undefined}>
+                                        {metric.liveSize && release.dmgBytes !== null
+                                            ? formatSize(release.dmgBytes)
+                                            : metric.value}
+                                    </b>
+                                    <h3>{metric.label}</h3>
+                                    <p>{metric.detail}</p>
+                                </div>
+                            ))
+                        }
+                    </div>
+                </section>
+
+                <section class="sec">
+                    {
+                        guide.visuals.map((item) => (
+                            <article class="frow guide-frow">
+                                <div class="frow-copy">
+                                    <h3>
+                                        <span>{item.title}</span>
+                                        {item.nightly && <span class="nightly">Nightly</span>}
+                                    </h3>
+                                    <p>{item.body}</p>
+                                    <a class="flink" href={item.docsHref} target="_blank" rel="noopener">
+                                        {item.docsLabel} <span aria-hidden="true">→</span>
+                                    </a>
+                                </div>
+                                <div class="fstage">
+                                    <div class="fshot">
+                                        <FeatureVisual id={item.id} alt={item.alt} heroSrc={heroDark.src} />
+                                    </div>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </section>
+
+                <section class="sec blog-abody">
+                    <div class="blog-prose">
+                        <h2>{guide.table.heading}</h2>
+                        <p>{guide.table.intro}</p>
+                        <div class="blog-table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        {guide.table.headers.map((header) => <th>{header}</th>)}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {
+                                        guide.table.rows.map((row) => (
+                                            <tr>
+                                                <td>{row[0]}</td>
+                                                <td>{row[1]}</td>
+                                                <td>{row[2]}</td>
+                                            </tr>
+                                        ))
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {
+                            guide.sections.map((section) => (
+                                <>
+                                    <h2>{section.heading}</h2>
+                                    {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                                    {section.bullets && section.bullets.length > 0 && (
+                                        <ul>
+                                            {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                                        </ul>
+                                    )}
+                                </>
+                            ))
+                        }
+
+                        <section class="blog-faq" aria-labelledby="guide-faq-heading">
+                            <h2 id="guide-faq-heading" class="blog-faq-lab">Frequently asked questions</h2>
+                            <div class="faq">
+                                {
+                                    guide.faq.map((entry) => (
+                                        <details open={entry.open}>
+                                            <summary>
+                                                <span>{entry.question}</span>
+                                                <i class="faq-x" aria-hidden="true"></i>
+                                            </summary>
+                                            <p>{entry.answer}</p>
+                                        </details>
+                                    ))
+                                }
+                            </div>
+                        </section>
+
+                        <nav class="blog-next" aria-label="Related guides">
+                            {
+                                guide.related.map((item) => (
+                                    <a href={item.href}>
+                                        <small>{item.label}</small>
+                                        <span>{item.title}</span>
+                                    </a>
+                                ))
+                            }
+                        </nav>
+                    </div>
+                </section>
+
+                <section class="sec">
+                    <div class="blog-cta">
+                        <div>
+                            <h2>{guide.ctaHeading}</h2>
+                            <p>{guide.ctaBody}</p>
+                        </div>
+                        <div class="blog-cta-acts">
+                            <a class="btn btn-primary" {...downloadLink(release)} data-labels={downloadLabelsJson}>
+                                <svg class="ico-svg" viewBox={APPLE.viewBox} fill="currentColor" aria-hidden="true">
+                                    <path d={APPLE.path}></path>
+                                </svg>
+                                <span>{en.download.mac}</span>
+                            </a>
+                            <a class="btn btn-ghost" href="/vs/orca">
+                                <span>Compare vs Orca</span>
+                            </a>
+                            <a class="btn btn-ghost" href="/vs/t3code">
+                                <span>Compare vs T3 Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <ObsidianFooter release={release} />
+        </div>
+    </div>
+
+    <LiveRelease />
+
+    <script>
+        import { visitorPlatform } from "../../lib/download";
+
+        const site = document.querySelector(".site");
+        const timers = new WeakMap<HTMLElement, number>();
+
+        const selectTab = (tab: HTMLButtonElement) => {
+            const tabset = tab.closest(".tabset");
+            if (!tabset) return;
+            const idx = tab.dataset.tab;
+            tab.parentElement?.querySelectorAll<HTMLButtonElement>(".tab").forEach((t) => {
+                t.setAttribute("aria-selected", String(t === tab));
+            });
+            tabset.querySelectorAll<HTMLElement>(".pane").forEach((pane) => {
+                pane.hidden = pane.dataset.pane !== idx;
+            });
+        };
+
+        const installBar = document.querySelector<HTMLElement>("[data-install-bar]");
+        if (installBar) {
+            const platform = visitorPlatform();
+            const wantedKey = platform === "windows" ? "scoop" : platform === "linux" ? "curl" : "brew";
+            const target = installBar.querySelector<HTMLButtonElement>(`[data-install-key="${wantedKey}"]`);
+            if (target) selectTab(target);
+        }
+
+        site?.addEventListener("click", (event) => {
+            const target = event.target as HTMLElement | null;
+            const tab = target?.closest<HTMLButtonElement>(".tab");
+            if (tab) {
+                selectTab(tab);
+                return;
+            }
+            const copyBtn = target?.closest<HTMLButtonElement>(".copy");
+            if (copyBtn) {
+                const text =
+                    copyBtn.dataset.copy ??
+                    copyBtn.closest(".install")?.querySelector<HTMLElement>(".pane:not([hidden]) code")?.textContent ??
+                    "";
+                if (text) {
+                    navigator.clipboard?.writeText(text).catch(() => {});
+                }
+                const ico = copyBtn.querySelector<HTMLElement>(".ico");
+                copyBtn.classList.add("is-copied");
+                if (ico) ico.className = "ico ico-check";
+                const prev = timers.get(copyBtn);
+                if (prev) window.clearTimeout(prev);
+                timers.set(
+                    copyBtn,
+                    window.setTimeout(() => {
+                        copyBtn.classList.remove("is-copied");
+                        if (ico) ico.className = "ico ico-copy";
+                    }, 1400)
+                );
+            }
+        });
+    </script>
+</Obsidian>
+
+<style>
+    .guide-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .guide-install {
+        margin-top: 14px;
+    }
+
+    .guide-metrics {
+        border-top: 0;
+    }
+
+    .guide-metric b {
+        display: block;
+        margin-bottom: 10px;
+        font: 600 clamp(26px, 3cqi, 38px) / 1 var(--ui);
+        letter-spacing: -0.04em;
+        color: var(--ink);
+    }
+
+    .guide-metric:first-child b {
+        color: var(--violet);
+    }
+
+    .guide-frow:first-child {
+        border-top: 0;
+    }
+
+    @container site (max-width: 720px) {
+        .guide-actions .btn {
+            flex: 1 1 100%;
+        }
+    }
+</style>

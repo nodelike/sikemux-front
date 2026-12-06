@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { AGENTS, agentPath } from "../lib/agents";
 import { COMPARISONS, comparisonPath } from "../lib/comparisons";
+import { GUIDES, guidePath } from "../lib/guides";
 import { LANGUAGES } from "../i18n";
 import { formatIsoDate, getPublishedPosts, postPath } from "../lib/blog";
 
@@ -36,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
             lastmod: formatIsoDate(post.data.updatedAt ?? post.data.publishedAt),
         })),
         ...[
+            ...GUIDES.map(guidePath),
             "/themes",
             "/phone",
             "/changelog",

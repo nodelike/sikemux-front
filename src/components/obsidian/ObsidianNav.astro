@@ -12,7 +12,7 @@ interface Props {
 const { release, active, showLanguages = false } = Astro.props;
 const copy = copyFor(Astro.currentLocale);
 const others = showLanguages ? LANGUAGES.filter((language) => language.lang !== copy.lang) : [];
-const featuresHref = active === "blog" ? "/#work" : "#work";
+const featuresHref = showLanguages ? "#work" : "/#work";
 ---
 
 <header class="nav">

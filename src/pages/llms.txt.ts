@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { AGENTS, agentPath } from "../lib/agents";
 import { COMPARISONS, comparisonPath } from "../lib/comparisons";
+import { GUIDES, guidePath } from "../lib/guides";
 import { formatIsoDate, getPublishedPosts, postPath } from "../lib/blog";
 import { en } from "../i18n/en";
 import { APP_STORE_URL, DISCORD_URL, INSTALL_COMMAND, REPO_URL, X_URL } from "../lib/release";
@@ -51,7 +52,11 @@ export const GET: APIRoute = async ({ site }) => {
 - **Encrypted Vault (Blind-Fill):** AES-256-GCM local encryption + 1Password \`op://\` references. Agents blind-fill logins, 2FA codes, API keys, and payment cards through your approval gate without raw values ever entering model context.
 - **Computer Use (\`desktop_drive\`):** On-demand lean Rust helper (0 bytes added to the DMG) providing accessibility-first Computer Use with fail-closed approvals across macOS, Linux, and Windows.
 
-${blogSection}## Documentation Guides
+${blogSection}## Guides
+
+${GUIDES.map((guide) => `- [${guide.shortTitle}](${url(guidePath(guide))}): ${guide.description}`).join("\n")}
+
+## Documentation Guides
 
 - [Chats, @Chief & Handoffs](https://docs.sikemux.com/agents/chats)
 - [Shared Memory & Playbook](https://docs.sikemux.com/agents/memory)

@@ -1,0 +1,8 @@
+---
+import GuidePage from "../components/obsidian/GuidePage.astro";
+import { guideBySlug } from "../lib/guides";
+
+const guide = guideBySlug("cross-agent-handoff");
+---
+
+<GuidePage guide={guide} />

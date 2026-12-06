@@ -1,5 +1,6 @@
 ---
 import { DISCORD_URL, REPO_URL, X_URL, type Release } from "../../lib/release";
+import { GUIDES, guidePath } from "../../lib/guides";
 import { copyFor } from "../../i18n";
 
 interface Props {
@@ -23,6 +24,7 @@ const { nav, footer: t } = copyFor(Astro.currentLocale);
         <nav aria-label={t.product}>
             <h3>{t.product}</h3>
             <a href="/agents">{nav.agents}</a>
+            {GUIDES.map((guide) => <a href={guidePath(guide)}>{guide.shortTitle}</a>)}
             <a href="/themes">{t.themes}</a>
             <a href="/vs">{nav.compare}</a>
             <a href="/changelog">{nav.changelog}</a>

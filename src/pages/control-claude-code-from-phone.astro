@@ -1,0 +1,8 @@
+---
+import GuidePage from "../components/obsidian/GuidePage.astro";
+import { guideBySlug } from "../lib/guides";
+
+const guide = guideBySlug("control-claude-code-from-phone");
+---
+
+<GuidePage guide={guide} />
