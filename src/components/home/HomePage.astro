@@ -100,9 +100,9 @@ const structuredData = [
 ];
 
 const installTabs = [
-    { key: "brew", cmd: BREW_COMMAND },
-    { key: "curl", cmd: INSTALL_COMMAND },
-    { key: "scoop", cmd: SCOOP_COMMAND },
+    { key: "brew", os: "macos", cmd: BREW_COMMAND },
+    { key: "curl", os: "macos-linux", cmd: INSTALL_COMMAND },
+    { key: "scoop", os: "windows", cmd: SCOOP_COMMAND },
 ];
 
 const agentTiles = [
@@ -148,10 +148,10 @@ const connectors: Array<{ name: string; icon?: string; src?: string }> = [
 ];
 
 const terminalCommands = [
-    { comment: copy.get.comments.brew, cmd: BREW_COMMAND },
-    { comment: copy.get.comments.curl, cmd: INSTALL_COMMAND },
-    { comment: copy.get.comments.scoop, cmd: SCOOP_COMMAND },
-    { comment: copy.get.comments.host, cmd: `${INSTALL_COMMAND} -s -- --host` },
+    { method: "brew", os: "macos", comment: copy.get.comments.brew, cmd: BREW_COMMAND },
+    { method: "curl", os: "macos-linux", comment: copy.get.comments.curl, cmd: INSTALL_COMMAND },
+    { method: "scoop", os: "windows", comment: copy.get.comments.scoop, cmd: SCOOP_COMMAND },
+    { method: "host", os: "linux", comment: copy.get.comments.host, cmd: `${INSTALL_COMMAND} -s -- --host` },
 ];
 
 const buildBySuffix = (suffix: string) => release.builds.find((b) => b.suffix === suffix);
@@ -212,14 +212,19 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                             <div class="install-cmds">
                                 {
                                     installTabs.map((item, index) => (
-                                        <div class="pane install-cmd" data-pane={String(index)} hidden={index !== 0}>
+                                        <div
+                                            class="pane install-cmd"
+                                            data-pane={String(index)}
+                                            data-install-method={item.key}
+                                            data-install-os={item.os}
+                                            hidden={index !== 0}>
                                             <span class="prompt" aria-hidden="true">$</span>
                                             <code>{item.cmd}</code>
                                         </div>
                                     ))
                                 }
                             </div>
-                            <button type="button" class="copy" data-copy-pane aria-label={copy.hero.copyLabel}>
+                            <button type="button" class="copy" data-copy-pane data-install-copy="hero" aria-label={copy.hero.copyLabel}>
                                 <i class="ico ico-copy" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -414,6 +419,9 @@ const downloadLabelsJson = JSON.stringify(copy.download);
                                                 type="button"
                                                 class="copy"
                                                 data-copy={entry.cmd}
+                                                data-install-copy="download-terminal"
+                                                data-install-method={entry.method}
+                                                data-install-os={entry.os}
                                                 aria-label={`${copy.hero.copyLabel}: ${entry.comment}`}>
                                                 <i class="ico ico-copy" aria-hidden="true"></i>
                                             </button>

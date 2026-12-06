@@ -1,12 +1,35 @@
 <script>
     import { capture, startAnalytics } from "../lib/analytics";
+    import { visitorPlatform } from "../lib/download";
 
     if (document.readyState === "complete") startAnalytics();
     else addEventListener("load", startAnalytics, { once: true });
 
     document.addEventListener("click", (event) => {
-        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-download], a[data-release-build]") : null;
-        if (link) capture("download_clicked", { url: link.href, platform: link.dataset.platform, build: link.dataset.releaseBuild });
-        if (event.target instanceof Element && event.target.closest("[data-install-copy]")) capture("install_command_copied");
+        if (!(event.target instanceof Element)) return;
+
+        const link = event.target.closest<HTMLAnchorElement>("a[data-download], a[data-release-build]");
+        if (link) {
+            capture("download_clicked", { url: link.href, platform: link.dataset.platform, build: link.dataset.releaseBuild });
+        }
+
+        const installCopy = event.target.closest<HTMLElement>("[data-install-copy], [data-copy-pane]");
+        if (installCopy) {
+            const activePane = installCopy.hasAttribute("data-copy-pane")
+                ? installCopy.closest(".install")?.querySelector<HTMLElement>(".pane:not([hidden])")
+                : null;
+            const method =
+                installCopy.dataset.installMethod ??
+                activePane?.dataset.installMethod ??
+                installCopy.closest(".install")?.querySelector<HTMLElement>('.tab[aria-selected="true"]')?.dataset.installKey;
+            const os = installCopy.dataset.installOs ?? activePane?.dataset.installOs;
+            const location = installCopy.dataset.installCopy || (installCopy.hasAttribute("data-copy-pane") ? "hero" : undefined);
+            capture("install_command_copied", {
+                method,
+                os,
+                platform: visitorPlatform(),
+                ...(location ? { location } : {}),
+            });
+        }
     });
 </script>
