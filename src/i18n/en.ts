@@ -79,7 +79,7 @@ export const en = {
         android: "Get the Android app",
     },
     hero: {
-        pillMeta: "MIT Open Source · Native Rust",
+        pillMeta: "MIT Open Source · Fully Native",
         h1Lead: "One fast workspace for all your projects and ",
         h1Highlight: "AI coding agents.",
         sub: "Run Claude Code, Codex, Antigravity, and more side by side using your own subscriptions, with one shared memory, a built-in browser, MacBook notch island, and native phone apps.",

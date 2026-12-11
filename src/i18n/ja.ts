@@ -45,7 +45,7 @@ export const ja: Copy = {
         android: "Android アプリを入手",
     },
     hero: {
-        pillMeta: "MIT オープンソース · ネイティブ Rust",
+        pillMeta: "MIT オープンソース · フルネイティブ",
         h1Lead: "すべてのプロジェクトと ",
         h1Highlight: "AI コーディングエージェントをひとつの高速ワークスペースに。",
         sub: "Claude Code、Codex、Antigravity などを手持ちのサブスクリプションで並べて実行。共通メモリ、内蔵ブラウザ、MacBook ノッチアイランド、ネイティブスマホアプリ付き。",

@@ -45,7 +45,7 @@ export const zh: Copy = {
         android: "获取 Android 应用",
     },
     hero: {
-        pillMeta: "MIT 开源 · 原生 Rust",
+        pillMeta: "MIT 开源 · 完全原生",
         h1Lead: "为你的所有项目与",
         h1Highlight: "AI 编程智能体打造的极速工作区。",
         sub: "用你自己的订阅并排运行 Claude Code、Codex、Antigravity 等智能体，共享同一份持久记忆，内置原生浏览器、MacBook 刘海岛与原生手机应用。",
