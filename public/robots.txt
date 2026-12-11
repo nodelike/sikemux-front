@@ -1,3 +1,78 @@
+User-agent: Google-Extended
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: GoogleAgent-URLContext
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Anthropic-AI
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /og$
+Disallow: /card/
+
 User-agent: *
 Allow: /
 Disallow: /og$

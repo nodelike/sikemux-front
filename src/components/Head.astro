@@ -49,7 +49,7 @@ const ogAlt = shareAlt ?? (card ? `${cardHeadline(card)} ${card.body}` : en.home
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title="Sikemux Engineering Blog" href={new URL("/rss.xml", Astro.site)} />
-{noindex && <meta name="robots" content="noindex" />}
+<meta name="robots" content={noindex ? "noindex" : "index, follow, max-snippet:-1, max-image-preview:large"} />
 <meta name="theme-color" content="#070709" />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
